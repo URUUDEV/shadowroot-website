@@ -21,8 +21,26 @@
   let step=0,briefText='',draftReference='',lastOpener,token='',tokenLoaded=0,loadingToken=null,received=false,sending=false;
   const submissionLabels={GENERAL_INQUIRY:'General enquiry',SECURITY_ASSESSMENT:'Security assessment enquiry',INCIDENT_RESPONSE:'Incident response enquiry',PARTNERSHIP:'Partnership enquiry'};
   const genericError='Unable to submit right now. Please try again shortly.';
-  async function loadToken(){if(loadingToken)return loadingToken;loadingToken=(async()=>{if(!/^https?:$/.test(location.protocol))throw Error('Online submission needs the hosted website. Use WhatsApp or email from this preview.');const response=await fetch('/api/submissions/token',{cache:'no-store',credentials:'same-origin'});if(!response.ok)throw Error('Online submission is not connected yet. Please use WhatsApp or email.');const data=await response.json();if(typeof data.token!=='string')throw Error('Could not open the secure form.');token=data.token;tokenLoaded=Date.now();})();try{await loadingToken;}finally{loadingToken=null;}}
-  discovery.addEventListener('focusin',()=>{if(!token&&!loadingToken)loadToken().catch(()=>{});},{once:true});
+  let availability='checking',checkingAvailability=null;
+  function showAvailability(state){
+    availability=state;const online=state==='online',checking=state==='checking';
+    $('[data-availability]',discovery).dataset.availability=state;
+    $('[data-availability-note]',discovery).textContent=checking?'Checking your sending options…':online?'Send your enquiry here, or choose WhatsApp or email.':state==='direct'?'Online sending is unavailable right now. You can prepare your brief and send it through WhatsApp or email.':'Online sending could not be checked. You can still prepare your brief and use WhatsApp or email.';
+    const button=$('[data-submit-enquiry]',discovery),retry=$('[data-check-online]',discovery);
+    if(!received){button.hidden=!online&&!sending;button.disabled=checking||!online||sending;retry.hidden=online;retry.disabled=checking;retry.textContent=checking?'Checking sending options…':'Check online sending';$('[data-submit-help]',discovery).hidden=!online;$('[data-send-legend]',discovery).textContent=online?'Send your enquiry':'Choose how to send';$('[data-send-intro]',discovery).textContent=online?'Your brief is ready. Send it here for review, or continue through your preferred app.':'Your brief is ready. Choose WhatsApp or email below, then review and send it in your app.';}
+  }
+  async function refreshAvailability(){
+    if(checkingAvailability)return checkingAvailability;
+    showAvailability('checking');
+    checkingAvailability=(async()=>{
+      if(!/^https?:$/.test(location.protocol)){showAvailability('direct');return false;}
+      try{const response=await fetch('/api/submissions/status',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(5000)});if(!response.ok)throw Error();const result=await response.json();if(typeof result.onlineSubmissionEnabled!=='boolean')throw Error();showAvailability(result.onlineSubmissionEnabled?'online':'direct');if(result.onlineSubmissionEnabled&&!token&&!loadingToken)loadToken().catch(()=>{});return result.onlineSubmissionEnabled;}catch{showAvailability('unknown');return false;}
+    })();
+    try{return await checkingAvailability;}finally{checkingAvailability=null;}
+  }
+  async function loadToken(){if(loadingToken)return loadingToken;loadingToken=(async()=>{if(!/^https?:$/.test(location.protocol))throw Error('Online submission needs the hosted website. Use WhatsApp or email from this preview.');const response=await fetch('/api/submissions/token',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(5000)});if(!response.ok)throw Error('Online submission is not connected yet. Please use WhatsApp or email.');const data=await response.json();if(typeof data.token!=='string')throw Error('Could not open the secure form.');token=data.token;tokenLoaded=Date.now();})();try{await loadingToken;}finally{loadingToken=null;}}
+  discovery.addEventListener('focusin',()=>refreshAvailability(),{once:true});
+  $('[data-check-online]',discovery).addEventListener('click',()=>refreshAvailability());
   const labelForService=id=>serviceMap.get(id)?.name||'Let’s work it out together';
   const getData=()=>Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,String(value).trim()]));
   function prepareBrief(){if(!draftReference){const suffix=Array.from(crypto.getRandomValues(new Uint8Array(3)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();draftReference=`SR-DRAFT-${new Date().toISOString().slice(0,10).replaceAll('-','')}-${suffix}`;}const d=getData(),academy=d.service==='academy';briefText=[academy?'Hello Shadowroot Academy, I’d like to register interest.':'Hello Shadowroot, I’d like to discuss a project.','',`Draft reference: ${draftReference}`,`Enquiry type: ${submissionLabels[d.submissionType]}`,`Subject: ${d.subject}`,`Service: ${labelForService(d.service)}`,`Name: ${d.name}`,`Email: ${d.email}`,...(d.phone?[`Phone: ${d.phone}`]:[]),...(d.business?[`Organisation: ${d.business}`]:[]),...(d.industry?[`Industry: ${d.industry}`]:[]),`Preferred contact: ${d.channel==='email'?'Email':'WhatsApp'}`,'','Objective:',d.objective,...(d.existing?['','Current systems / experience:',d.existing]:[]),...(d.requirements?['','Requirements / goals:',d.requirements]:[]),'',`Timeline: ${d.timeline}`,...(d.budget?[`Budget / constraints: ${d.budget}`]:[])].join('\n');$('[data-brief-preview]',discovery).textContent=briefText;$('[data-brief-whatsapp]',discovery).href=`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(briefText)}`;$('[data-brief-email]',discovery).href=`mailto:${contact.email}?subject=${encodeURIComponent(`${academy?'Academy interest':'Project enquiry'} — ${draftReference}`)}&body=${encodeURIComponent(briefText)}`;$('[data-brief-whatsapp]',discovery).classList.toggle('is-preferred',d.channel==='whatsapp');$('[data-brief-email]',discovery).classList.toggle('is-preferred',d.channel==='email');}
@@ -46,6 +64,7 @@
   }
   $('[data-submit-enquiry]',discovery).addEventListener('click',async()=>{
     if(sending||received)return;
+    if(availability!=='online'){await refreshAvailability();if(availability!=='online')return;}
     const status=$('[data-submission-status]',discovery),button=$('[data-submit-enquiry]',discovery),back=$('[data-wizard-back]',discovery);
     if(!form.elements.consent.checked){showStep(reviewStep);form.elements.consent.reportValidity();return;}
     const payload=submissionBody();
@@ -67,7 +86,7 @@
       status.textContent='Enquiry received. Thank you.'+(confirmation?'\n'+confirmation:'')+'\nThe Shadowroot team will review your enquiry and respond using your contact details.';
       button.textContent='Enquiry received';back.hidden=true;$('[data-submit-help]',discovery).hidden=true;$('.wizard-privacy',discovery).firstChild.textContent='Your enquiry has been sent to the Shadowroot team. ';if(confirmation)briefText=confirmation+'\n\n'+briefText;$('[data-send-intro]',discovery).textContent='Your enquiry has been received by Shadowroot.';status.focus({preventScroll:true});
     }catch{status.dataset.state='error';status.textContent=genericError+' Your brief is still here. WhatsApp and email are also available.';button.textContent='Retry submission';token='';status.focus({preventScroll:true});}
-    finally{sending=false;button.disabled=received;back.disabled=false;form.setAttribute('aria-busy','false');}
+    finally{sending=false;button.disabled=received||availability!=='online';back.disabled=false;form.setAttribute('aria-busy','false');}
   });
   $('[data-wizard-back]',discovery).addEventListener('click',()=>showStep(Math.max(0,step-1)));
   $('[data-download-brief]',discovery).addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([briefText],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`${draftReference.toLowerCase()}.txt`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
@@ -77,9 +96,9 @@
   form.elements.submissionType.addEventListener('change',refreshEnquiryContext);
   form.elements.service.addEventListener('change',refreshEnquiryContext);
   function applyContext(service,product){if(service==='not-sure'||serviceMap.has(service))form.elements.service.value=service;if(service==='cybersecurity')form.elements.submissionType.value='SECURITY_ASSESSMENT';if(product&&!form.elements.objective.value.trim())form.elements.objective.value=`I’d like to know more about ${product}.`;refreshEnquiryContext();}
-  $$('[data-open-brief]').forEach(button=>button.addEventListener('click',()=>{lastOpener=button;closeMenu();servicesMenu.open=false;if(!received&&!sending)applyContext(button.dataset.service,button.dataset.product);showStep(received||sending?lastStep:0,{focus:false});if(dialog){dialog.showModal();dialog.scrollTop=0;lockScroll();(received||sending?$('[data-submission-status]',discovery):form.elements.submissionType).focus();}else{discovery.scrollIntoView({block:'start',behavior:'instant'});form.elements.service.focus();}}));
+  $$('[data-open-brief]').forEach(button=>button.addEventListener('click',()=>{lastOpener=button;if(!received)refreshAvailability();closeMenu();servicesMenu.open=false;if(!received&&!sending)applyContext(button.dataset.service,button.dataset.product);showStep(received||sending?lastStep:0,{focus:false});if(dialog){dialog.showModal();dialog.scrollTop=0;lockScroll();(received||sending?$('[data-submission-status]',discovery):form.elements.submissionType).focus();}else{discovery.scrollIntoView({block:'start',behavior:'instant'});form.elements.service.focus();}}));
   if(dialog){$('[data-close-dialog]',dialog).addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();});dialog.addEventListener('close',()=>{lockScroll();lastOpener?.focus();});}
-  const queryService=new URL(location.href).searchParams.get('service');if(queryService)applyContext(queryService);const queryType=new URL(location.href).searchParams.get('type');if(Object.hasOwn(submissionLabels,queryType))form.elements.submissionType.value=queryType;refreshEnquiryContext();showStep(0,{focus:false});
+  const queryService=new URL(location.href).searchParams.get('service');if(queryService)applyContext(queryService);const queryType=new URL(location.href).searchParams.get('type');if(Object.hasOwn(submissionLabels,queryType))form.elements.submissionType.value=queryType;refreshEnquiryContext();showStep(0,{focus:false});if(!dialog)refreshAvailability();
   const demo=$('#workflow-demo');if(demo){const nodes=$$('[data-flow-node]');demo.addEventListener('click',async()=>{if(demo.disabled)return;demo.disabled=true;nodes.forEach(n=>n.classList.remove('is-running','is-done'));for(const node of nodes){node.classList.add('is-running');await new Promise(resolve=>setTimeout(resolve,reducedMotion.matches?0:500));node.classList.remove('is-running');node.classList.add('is-done');}$('#workflow-status').textContent='Illustrative workflow complete. No information was submitted.';demo.textContent='Play it again';demo.disabled=false;});}
   $('#year').textContent=new Date().getFullYear();
 })();

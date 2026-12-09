@@ -6,7 +6,7 @@ const handleSubmission = createSubmissionHandler();
 
 /** Preserve the raw bounded stream; Vercel's parsed request.body helper is never used.
  * @param {Request} request
- * @param {'/api/submissions' | '/api/submissions/token'} pathname
+ * @param {'/api/submissions' | '/api/submissions/token' | '/api/submissions/status'} pathname
  */
 export async function handleVercelSubmission(request, pathname) {
   const headers = new Headers();

@@ -3,13 +3,13 @@
 !.env.example
 .git
 node_modules
-docs
-tests
 preview-*.png
 submission-*.png
 submission-*.json
 verification.json
 *.zip
-*.md
 
 dist/
+
+readiness-*.png
+readiness-*.json

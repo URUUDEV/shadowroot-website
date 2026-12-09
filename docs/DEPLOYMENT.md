@@ -4,7 +4,7 @@ Use Node.js 24 LTS (the deployed runtime is pinned to 24.x). Runtime dependencie
 
 ## Required checks
 
-Run npm run typecheck, npm run lint, npm test, npm run build and npm run check. The generator emits 23 public pages and referenced assets into dist/. Server-side submission code runs directly in Node and uses Zod from the pinned runtime dependencies.
+Run npm run verify:release: it performs typecheck, lint, tests, build and static validation. GitHub Actions and the Vercel build command run this same gate. The generator emits 23 public pages and referenced assets into dist/. Server-side submission code runs directly in Node and uses Zod from the pinned runtime dependencies.
 
 ## Local preview
 
@@ -26,8 +26,10 @@ Business content: content.mjs. Page generator: scripts/build.mjs. Shared enquiry
 
 ## Vercel
 
-The linked project is shadowrootsec-5679/shadowroot-website. vercel.json builds dist/ and deploys the two web-standard API functions at /api/submissions and /api/submissions/token. server/vercel-submissions.mjs preserves the bounded request stream and uses Vercel’s provider-overwritten IP header for the per-instance client limit. The platform function timeout is 30 seconds, leaving room for the pipeline’s 10-second OS timeout.
+The linked project is shadowrootsec-5679/shadowroot-website. vercel.json builds dist/ and deploys the three web-standard API functions at /api/submissions, /api/submissions/token and /api/submissions/status. server/vercel-submissions.mjs preserves the bounded request stream and uses Vercel’s provider-overwritten IP header for the per-instance client limit. The platform function timeout is 30 seconds, leaving room for the pipeline’s 10-second OS timeout.
 
 Only production SITE_ORIGIN and SITE_URL are configured during publication. The real SHADOWROOT_OS_BASE_URL and SHADOWROOT_WEBSITE_INTAKE_SECRET must be added as private production values before online submission can forward. Requests fail closed with a clean 503 until then; WhatsApp/email alternatives remain available. No placeholder shared key is deployed.
 
-.vercelignore excludes environment files (including the CLI-generated OIDC .env.local), documentation, tests, screenshots, dependencies and generated dist/ from uploads; Vercel builds fresh public output. Private server code is bundled only into API functions. Production security headers are configured in vercel.json. Local .vercel metadata is ignored by Git.
+.vercelignore excludes environment files (including the CLI-generated OIDC .env.local), screenshots, dependencies and generated dist/ from uploads; Vercel builds fresh public output. Private server code is bundled only into API functions. Production security headers are configured in vercel.json. Local .vercel metadata is ignored by Git.
+
+Version 3.3 includes tests and required documentation as private Vercel build inputs so the full release gate can run. These are not static web content. The public sending-status endpoint returns one boolean; operator diagnostics remain private. See PRODUCTION-READINESS.md.

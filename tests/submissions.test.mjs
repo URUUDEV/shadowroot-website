@@ -172,3 +172,15 @@ test('Missing server config fails closed with the generic response and no upstre
   const response = await f.post(f.body()); assert.equal(response.status, 503); assert.deepEqual(await response.json(), { ok: false, error: SUBMISSION_ERROR });
   assert.equal(f.calls.length, 0); assert(f.logs.every(entry => entry.reason === 'configuration')); assert(!JSON.stringify(f.logs).includes('https://'));
 });
+
+test('Public sending status returns one boolean with no internal diagnostics, upstream call or failure log', async t => {
+  for (const [env, enabled] of [[{}, true], [{ SHADOWROOT_WEBSITE_INTAKE_SECRET: undefined }, false]]) {
+    const f = await fixture(t, { env }); f.logs.length = 0;
+    const response = await fetch(f.base + '/api/submissions/status');
+    assert.equal(response.status, 200); assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await response.json(), { onlineSubmissionEnabled: enabled });
+    assert.equal(f.calls.length, 0); assert.equal(f.logs.length, 0);
+    const invalidMethod = await fetch(f.base + '/api/submissions/status', { method: 'POST' });
+    assert.equal(invalidMethod.status, 405);
+  }
+});

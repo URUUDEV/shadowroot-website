@@ -20,6 +20,10 @@ test('Vercel web-standard routes preserve bounded raw JSON, signed forwarding an
     };
     const { default: tokenRoute } = await import('../api/submissions/token.mjs');
     const { default: submissionRoute } = await import('../api/submissions.mjs');
+    const { default: statusRoute } = await import('../api/submissions/status.mjs');
+    const status = await statusRoute.fetch(new Request('https://shadowroot-website.vercel.app/api/submissions/status'));
+    assert.equal(status.status, 200); assert.deepEqual(await status.json(), { onlineSubmissionEnabled: true });
+    assert.equal(forwarded.length, 0);
     const response = await tokenRoute.fetch(new Request('https://shadowroot-website.vercel.app/api/submissions/token', { headers: { 'x-vercel-forwarded-for': '198.51.100.2' } }));
     assert.equal(response.status, 200); const { token } = await response.json(); time += 2000;
     const body = { submissionType: 'GENERAL_INQUIRY', fullName: 'Test Visitor', email: 'test@example.invalid', subject: 'Vercel adapter test', message: 'This is a controlled test of raw Unicode: é 🌱.', sourcePath: '/contact/', consent: true, website: '', token };

@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
+import { readSubmissionConfiguration, normalizeIP } from './submission-config.mjs';
 import { SubmissionFieldsSchema, SubmissionFormSchema, IntakePayloadSchema } from './submission-schema.mjs';
 import { forwardShadowrootSubmission, logSubmissionFailure, SUBMISSION_ERROR } from './shadowroot-intake.mjs';
 
@@ -18,8 +19,6 @@ const fieldMessages = {
   phone: 'Use up to 40 characters for your phone number.', subject: 'Enter a subject (3–200 characters).',
   message: 'Enter a message (10–5,000 characters).', consent: 'Please agree to be contacted about this enquiry.',
 };
-/** @param {string} ip */
-function normalizeIP(ip) { return ip.startsWith('::ffff:') && isIP(ip.slice(7)) === 4 ? ip.slice(7) : ip.toLowerCase(); }
 /** @param {SubmissionRequest} request @param {Set<string>} trustedProxies */
 function clientIP(request, trustedProxies) {
   const peer = normalizeIP(request.socket.remoteAddress || 'unknown');
@@ -39,21 +38,7 @@ function equalHex(a, b) { return /^[a-f0-9]{64}$/.test(a) && timingSafeEqual(Buf
  * @param {{ fetcher?: typeof fetch, now?: () => number, logger?: typeof logSubmissionFailure }} [options]
  */
 export function createSubmissionHandler(env = process.env, { fetcher = fetch, now = Date.now, logger = logSubmissionFailure } = {}) {
-  /** @type {{ endpoint: URL, secret: string, origin: string, trustedProxies: Set<string> } | undefined} */
-  let config;
-  try {
-    const baseText = env.SHADOWROOT_OS_BASE_URL || '', base = new URL(baseText);
-    const originText = env.SITE_ORIGIN || '', origin = new URL(originText);
-    /** @param {URL} url */
-    const local = (url) => ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
-    if (baseText.endsWith('/') || base.pathname !== '/' || base.search || base.hash || base.username || base.password || (base.protocol !== 'https:' && !(base.protocol === 'http:' && local(base)))) throw Error();
-    if (originText !== origin.origin || (origin.protocol !== 'https:' && !(origin.protocol === 'http:' && local(origin)))) throw Error();
-    const secret = env.SHADOWROOT_WEBSITE_INTAKE_SECRET || '';
-    if (!/^[a-fA-F0-9]{64}$/.test(secret)) throw Error();
-    const proxyIPs = (env.TRUSTED_PROXY_IPS || '').split(',').map(ip => ip.trim()).filter(Boolean);
-    if (proxyIPs.some(ip => !isIP(ip))) throw Error();
-    config = { endpoint: new URL('/api/v1/intake/website-submissions', base), secret, origin: origin.origin, trustedProxies: new Set(proxyIPs.map(normalizeIP)) };
-  } catch { /* Missing configuration fails closed with the same safe browser error. */ }
+  const config = readSubmissionConfiguration(env);
   /** @type {Map<string, { until: number, attempts: number, tokens: number }>} */
   const buckets = new Map();
   /** @param {string} value */
@@ -66,6 +51,10 @@ export function createSubmissionHandler(env = process.env, { fetcher = fetch, no
     const send = (status, body, extra = {}) => {
       response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extra }).end(JSON.stringify(body));
     };
+    if (pathname === '/api/submissions/status') {
+      if (request.method !== 'GET') { send(405, { ok: false, error: SUBMISSION_ERROR }, { Allow: 'GET' }); return; }
+      send(200, { onlineSubmissionEnabled: Boolean(config) }); return;
+    }
     if (!config) {
       logger({ event: 'website_submission.unavailable', reason: 'configuration', requestId });
       send(503, { ok: false, error: SUBMISSION_ERROR }); return;

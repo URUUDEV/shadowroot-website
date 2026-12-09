@@ -1,4 +1,4 @@
-# Shadowroot website — version 3.2
+# Shadowroot website — version 3.3
 
 A cohesive graphite-and-cyan technology ecosystem with Professional and Explorer presentations of the same business website. The supplied logo, original image files, business records and working contact channels are preserved.
 
@@ -21,6 +21,7 @@ Visit **http://127.0.0.1:4173**. The header’s **Explorer** switch changes pres
 - Six deterministic mission-to-service recommendations.
 - An optional public terminal: `/help`, `/about`, `/services`, `/projects`, `/labs`, `/academy`, `/trust`, `/contact` and `/clear`. Commands only reveal public information and links.
 - Names-only client dossiers, development-stage Labs pages and a proposed Academy skill path without fake achievements.
+- Early sending-availability guidance, a usable manual contact path, and no-JavaScript contact links.
 - Seven enquiry stages: objective, business problem, requirements, budget/timeline, contact, review with permission to contact, and explicit online submission.
 - Safe text review, a draft reference, clipboard/download alternatives and the existing WhatsApp/email links.
 - Reduced-motion and lower-powered-device static fallbacks, mobile navigation and keyboard dismissal/focus handling.
@@ -54,3 +55,7 @@ See `verification.json` for executed browser results and actual local performanc
 The root art-direction, colour, grid, motion, design, generation, asset and visual-QA documents describe the decisions and limitations. `docs/asset-register.json` audits every source asset, and `docs/original-asset-integrity.json` verifies that all 21 pre-existing asset files remain unchanged. Client case-study details and genuine screenshots for other Labs products remain pending; none were fabricated.
 
 The current exact-contract tests and browser evidence are in submission-contract-verification.json. See docs/INTEGRATION.md for the server-only environment variables, signature, payload, retry semantics and production limitations. Earlier verification files are historical.
+
+## Production readiness
+
+Use npm run verify:release for the complete release gate. GitHub Actions and Vercel run this before a release is accepted. npm run readiness:check is a separate private configuration check that never prints URLs or secrets and does not verify live delivery. See docs/PRODUCTION-READINESS.md for the visitor fallback behavior, executed checks and remaining OS activation steps.

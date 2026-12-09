@@ -1,6 +1,6 @@
-# Project status — version 3.2
+# Project status — version 3.3
 
-Prepared 8 December 2026. The public website adapter is implemented for the owner-provided Shadowroot OS intake contract. Published to https://shadowroot-website.vercel.app on 9 December 2026. Vercel reports production READY with 23 static pages and two Node API functions. No real OS credentials have been set.
+Updated 9 December 2026. The public website adapter is implemented for the owner-provided Shadowroot OS intake contract. Published to https://shadowroot-website.vercel.app on 9 December 2026. Vercel reports production READY with 23 static pages and two Node API functions. No real OS credentials have been set.
 
 ## Implemented
 
@@ -27,3 +27,9 @@ Follow docs/INTEGRATION.md and docs/DEPLOYMENT.md. Configure the private SITE_OR
 ## Production deployment — 9 December 2026
 
 Project: shadowrootsec-5679/shadowroot-website. Runtime pinned to Node 24.x. Production SITE_ORIGIN and SITE_URL are set to the Vercel domain. The two real OS intake settings remain unset, so online submissions fail closed while WhatsApp/email remain available. Vercel cloud build and READY state are verified. Public HTTP/browser verification timed out from this environment and remains inconclusive. See vercel-deployment.json.
+
+## Production-readiness phase — version 3.3
+
+Added early, safe sending-status guidance; explicit direct-contact fallback; rechecking without losing answers; file/no-JavaScript handling; and a private boolean-only configuration checker. Online delivery remains unconfigured. The exact receiver route was not found in the supplied OS project; no OS credentials or deployment were created.
+
+GitHub Actions and Vercel now use verify:release to gate releases. The full local gate passed with 22 tests and 23 pages. Both the configured contract regression and unavailable/offline manual-flow browser suite passed nine groups each. See docs/PRODUCTION-READINESS.md and readiness-flow-verification.json. The earlier Vercel deployment record describes version 3.2; current CI/deployment state is verified separately when this change is pushed.

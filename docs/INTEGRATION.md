@@ -1,6 +1,6 @@
 # Public website → Shadowroot OS intake
 
-Version 3.2 · 8 December 2026. This replaces the earlier version 3.1 draft/receipt protocol on the website. The owner-provided OS contract is the integration target; no OS source or database changes are made by this website release.
+Version 3.3 · 9 December 2026. This replaces the earlier version 3.1 draft/receipt protocol on the website. The owner-provided OS contract is the integration target; no OS source or database changes are made by this website release.
 
 ## Request path and isolation
 
@@ -51,3 +51,7 @@ Run npm run typecheck, npm run lint, npm test, npm run build and npm run check. 
 submission-contract-verification.json records browser checks against a controlled HTTP receiver that verifies the exact supplied contract. Its screenshots show desktop and mobile confirmations. It does not assert delivery to a live OS. Earlier v3/v3.1 reports describe historical checks.
 
 Before live use, set real server-only configuration and run a controlled enquiry against the intended OS instance, verifying its internal record and returned reference. Confirm OS record ownership, notification behavior, retention/deletion handling and hosting logs separately. No notification email, automatic WhatsApp message, payment or AI-agent execution is added by the website adapter.
+
+## Sending availability and release readiness
+
+GET /api/submissions/status returns only onlineSubmissionEnabled, derived from validated private configuration without calling OS. The visitor sees manual sending options early when online sending is disabled or cannot be checked. No internal reason is exposed. Configuration readiness is not a live-delivery guarantee. See PRODUCTION-READINESS.md for release gates and the separate private readiness:check command.

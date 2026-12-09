@@ -23,7 +23,7 @@ export const server = http.createServer(async (request, response) => {
   let apiPath;
   try { apiPath = new URL(request.url || '/', 'http://localhost').pathname; }
   catch { response.writeHead(400, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({ok:false,error:'Unable to submit right now. Please try again shortly.'})); return; }
-  if (apiPath === '/api/submissions' || apiPath === '/api/submissions/token') {
+  if (apiPath === '/api/submissions' || apiPath === '/api/submissions/token' || apiPath === '/api/submissions/status') {
     try { await handleSubmission(request, response, apiPath); }
     catch { console.error(JSON.stringify({event:'website_submission.unexpected_failure'})); if(!response.headersSent)response.writeHead(503,{'Content-Type':'application/json','Cache-Control':'no-store'}); response.end(JSON.stringify({ok:false,error:'Unable to submit right now. Please try again shortly.'})); }
     return;

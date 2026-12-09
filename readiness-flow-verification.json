@@ -1,0 +1,18 @@
+{
+  "version": "3.3.0",
+  "date": "2026-12-09",
+  "checks": [
+    "Sending options are explained before any personal details are entered",
+    "Unconfigured sender exposes no dead Send button and never creates a receipt",
+    "WhatsApp/email drafts and downloaded brief retain the entered text",
+    "Rechecking availability preserves the completed brief",
+    "Professional desktop and Explorer mobile remain usable without horizontal overflow",
+    "Network failure retains the manual enquiry path and modal keyboard focus behavior",
+    "File preview uses direct contact without trying to call a server",
+    "No-JavaScript visitors receive direct contact links; answers cannot enter a GET query string",
+    "No POST was made, no browser runtime error occurred, and private diagnostics stay inaccessible"
+  ],
+  "posts": 0,
+  "runtimeErrors": [],
+  "liveOSDeliveryVerified": false
+}
