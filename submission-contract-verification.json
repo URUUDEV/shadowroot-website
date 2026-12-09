@@ -1,8 +1,8 @@
 {
-  "version": "3.3.0",
+  "version": "3.4.0",
   "date": "2026-12-09",
   "checks": [
-    "All four enquiry types complete through the preserved seven-stage form",
+    "All four enquiry types complete through the compact three-stage form",
     "Accessible required permission, loading, focus and reference confirmations",
     "Professional desktop and Explorer mobile layouts have no overflow",
     "Exact endpoint, signature over transmitted bytes, whole-second timestamp and matching server UUID verified",

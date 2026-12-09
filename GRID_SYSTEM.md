@@ -1,5 +1,7 @@
 # Layout and spacing system
 
+Version 3.4 adds the final `compact.css` composition layer: section spacing scales from 52–88px on larger screens and uses 42px on phones; mobile gutters are 22px. The header is 76/72/68px across desktop/tablet/mobile. Service cards use shorter content-driven heights. Mobile process cards use two explicit minmax columns with full-width text inside each card to prevent narrow-screen overflow. The full-page enquiry stacks on tablets and phones. See `docs/COMPACT-REFRESH.md`.
+
 The shared shell is 1440px including gutters, with approximately 1280px of content at its maximum width. All major sections align to the same fluid gutter token, bounded by 24px and 80px. Existing editorial splits and grouped service columns retain these alignment lines.
 
 New ecosystem and preferences compositions use the shared column token directly:

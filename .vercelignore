@@ -13,3 +13,6 @@ dist/
 
 readiness-*.png
 readiness-*.json
+
+compact-*.png
+compact-*.json

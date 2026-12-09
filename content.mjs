@@ -61,7 +61,7 @@ export const services = [
     id: 'cloud-infrastructure', name: 'Cloud & Infrastructure', short: 'A stronger foundation.',
     headline: 'The foundation behind<br><em>your digital business.</em>',
     description: 'Bring domains, hosting, business email and technical care into a practical plan, with clear ownership, responsibilities and renewal terms.',
-    image: 'engineering-systems.webp', icon: 'hosting', eyebrow: 'HOSTING + EMAIL + OPERATIONS',
+    image: 'cloud-foundations.svg', icon: 'hosting', eyebrow: 'HOSTING + EMAIL + OPERATIONS',
     goal: 'Set up hosting, a domain or email', recommendation: 'Build a clear picture of your domain, hosting, email and support needs. We can then agree the setup, third-party costs and ongoing responsibilities.',
     offerings: ['Domain & renewal management', 'DNS configuration', 'Business email setup', 'Website hosting management', 'Cloud deployment', 'SSL configuration', 'Technical maintenance', 'Migration & backup planning'],
     outcomes: [
@@ -77,7 +77,7 @@ export const services = [
     id: 'consulting-creative', name: 'Consulting & Creative', short: 'Clarity, then direction.',
     headline: 'Technology decisions.<br><em>Real business objectives.</em>',
     description: 'Turn a broad idea into a clear next step. Bring business thinking, user experience and visual design into the same conversation.',
-    image: 'architecture.webp', icon: 'development', eyebrow: 'STRATEGY + DESIGN',
+    image: 'strategy-pathways.svg', icon: 'development', eyebrow: 'STRATEGY + DESIGN',
     goal: 'Plan a technology or design direction', recommendation: 'Start with your business objective, current challenges and audience. Build a practical roadmap before committing to the technology.',
     offerings: ['Technology consulting', 'Digital transformation planning', 'Business process analysis', 'Implementation roadmaps', 'UI & UX design', 'Graphic design', 'Digital branding', 'Digital experience direction'],
     outcomes: [

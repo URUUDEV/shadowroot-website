@@ -1,10 +1,10 @@
 {
-  "version": "3.3.0",
+  "version": "3.4.0",
   "date": "2026-12-09",
   "checks": [
     "Sending options are explained before any personal details are entered",
     "Unconfigured sender exposes no dead Send button and never creates a receipt",
-    "WhatsApp/email drafts and downloaded brief retain the entered text",
+    "WhatsApp/email drafts and generated download text retain the entered text",
     "Rechecking availability preserves the completed brief",
     "Professional desktop and Explorer mobile remain usable without horizontal overflow",
     "Network failure retains the manual enquiry path and modal keyboard focus behavior",
@@ -14,5 +14,9 @@
   ],
   "posts": 0,
   "runtimeErrors": [],
+  "downloadEventVerified": true,
+  "generatedDownloadTextVerified": true,
+  "downloadPersistenceVerified": false,
+  "downloadEnvironmentLimitation": "Headless browser cancels all tested download types, including an unchanged same-origin text file. Download event and generated brief contents verified; file persistence not verified.",
   "liveOSDeliveryVerified": false
 }

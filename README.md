@@ -1,4 +1,4 @@
-# Shadowroot website — version 3.3
+# Shadowroot website — version 3.4
 
 A cohesive graphite-and-cyan technology ecosystem with Professional and Explorer presentations of the same business website. The supplied logo, original image files, business records and working contact channels are preserved.
 
@@ -22,9 +22,12 @@ Visit **http://127.0.0.1:4173**. The header’s **Explorer** switch changes pres
 - An optional public terminal: `/help`, `/about`, `/services`, `/projects`, `/labs`, `/academy`, `/trust`, `/contact` and `/clear`. Commands only reveal public information and links.
 - Names-only client dossiers, development-stage Labs pages and a proposed Academy skill path without fake achievements.
 - Early sending-availability guidance, a usable manual contact path, and no-JavaScript contact links.
-- Seven enquiry stages: objective, business problem, requirements, budget/timeline, contact, review with permission to contact, and explicit online submission.
+- Three enquiry stages: Your needs, Your details, Review & send. Optional project context expands inside the details stage.
 - Safe text review, a draft reference, clipboard/download alternatives and the existing WhatsApp/email links.
 - Reduced-motion and lower-powered-device static fallbacks, mobile navigation and keyboard dismissal/focus handling.
+
+- Compact layouts, self-hosted variable typography, coordinated service artwork and a mobile contact bar.
+- Supplied Virtual Ink design preview with desktop/mobile/complete-board views and full-size inspection.
 
 ## Enquiry boundaries
 
@@ -46,7 +49,9 @@ For the visual site alone, publish **only `dist/`** after the public deployment 
 
 ## Editing
 
-Business records: `content.mjs`. Shared pages: `scripts/build.mjs`. Experience composition: `scripts/experience.mjs`. Enquiry interface: `site.js`. Private bridge: `server/` and `server.mjs`. Modes, map and terminal: `experience.js`. Active semantic theme: `experience.css`, over the retained base sheets. Rebuild after editing source; generated HTML will be replaced.
+Business records: `content.mjs`. Shared pages: `scripts/build.mjs`. Experience composition: `scripts/experience.mjs`. Enquiry interface: `site.js`. Private bridge: `server/` and `server.mjs`. Modes, map and terminal: `experience.js`. Active semantic theme: `experience.css`, over the retained base sheets. Compact composition: `compact.css` and `compact.js`; form markup: `scripts/enquiry.mjs`; product preview: `scripts/showcase.mjs`. Rebuild after editing source; generated HTML will be replaced.
+
+See `docs/COMPACT-REFRESH.md` for the version 3.4 visitor changes, asset provenance and verification boundaries. Local screenshots and `compact-ui-verification.json` record the current visual checks.
 
 ## Evidence and handover
 

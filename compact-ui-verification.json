@@ -1,0 +1,26 @@
+{
+  "version": "3.4.0",
+  "date": "2026-12-09",
+  "checks": [
+    "Self-hosted variable font loads with the correct MIME type under the site CSP",
+    "All five services have artwork; product preview switches views, opens full-size and restores keyboard focus",
+    "Finder selection carries into the three-stage brief; required fields and email validation work; optional details survive Back and review renders untrusted input as text",
+    "Mobile contact actions, menu focus restoration and enquiry dialog work at 390px",
+    "Inline mobile enquiry has no competing sticky action; product concept preview remains usable",
+    "All 23 routes fit at 320, 768, 1024 and 1440 pixels",
+    "Professional and Explorer retain their shared responsive layout",
+    "No-JavaScript contact fallback remains available with a POST-only form",
+    "Section entrances reveal on scroll and reduced-motion changes release pending content",
+    "No runtime/CSP errors, missing requests or accidental submissions during UI verification"
+  ],
+  "desktopHeight": 7537,
+  "mobileHeight": 9862,
+  "previousDesktopHeight": 10215,
+  "previousMobileHeight": 13090,
+  "desktopReduction": 0.2621634850709741,
+  "mobileReduction": 0.2466004583651642,
+  "runtimeErrors": [],
+  "posts": 0,
+  "liveOSDeliveryVerified": false,
+  "existingAssetsPreserved": 27
+}

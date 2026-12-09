@@ -24,7 +24,7 @@ for(const page of pages){
   assert(html.includes('id="experience-data"'));
   assert(html.includes('data-mode-toggle'));
   assert(html.includes('name="submissionType"'),'Four enquiry types share the styled form');
-  assert.equal((html.match(/data-wizard-step="[0-9]+"/g)||[]).length,7,'Seven real enquiry stages');
+  assert.equal((html.match(/data-wizard-step="[0-9]+"/g)||[]).length,3,'Three complete enquiry stages');
   for(const a of html.matchAll(/<a\b([^>]+)>/g))if(a[1].includes('target="_blank"'))assert(a[1].includes('noopener noreferrer'));
 }
 assert.equal(services.find(service=>service.id==='cybersecurity').regulatedServicesAvailable,false);

@@ -44,3 +44,10 @@ No independent accessibility certification, production security audit, verified 
 | explorer | 46ms | 51ms |
 
 These are three samples per presentation on local loopback without production-network throttling. They do not establish field Core Web Vitals or comparative production performance.
+
+
+## Version 3.4 refresh — 9 December 2026
+
+Current local UI verification passed ten check groups, including all 23 routes at four widths, both presentation modes, font loading, gallery view changes, full-size dialog focus restoration, finder-to-form context, three-stage field validation, optional answer retention, motion preferences and no-JavaScript contact. No runtime/CSP errors, missing requests or accidental submissions occurred. Homepage height changed from 10,215 to 7,537px at 1440px wide and from 13,090 to 9,862px at 390px wide.
+
+The controlled-receiver regression passed nine groups: all four categories, exact signatures, safe errors, genuine references and duplicate retries. The fallback regression passed nine groups; download event and generated text were verified, but file persistence was blocked by the local headless environment for every tested download type. See docs/COMPACT-REFRESH.md and current verification JSON files. Earlier results above describe previous versions. Live OS delivery remains unverified.

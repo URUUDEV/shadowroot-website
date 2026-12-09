@@ -7,10 +7,10 @@ import path from 'node:path';
 const root = path.resolve(fileURLToPath(new URL('.', import.meta.url)));
 const port = Number(process.env.PORT || 4173);
 /** @type {Record<string, string>} */
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8' };
 /** @type {Array<{file: string}>} */
 const manifest = JSON.parse(await readFile(path.join(root, 'build-manifest.json'), 'utf8'));
-const publicFiles = new Set([...manifest.map(page => page.file), 'styles.css', 'enhancements.css', 'experience.css', 'site.js', 'experience.js', 'robots.txt', 'sitemap.xml']);
+const publicFiles = new Set([...manifest.map(page => page.file), 'styles.css', 'enhancements.css', 'experience.css', 'compact.css', 'site.js', 'experience.js', 'compact.js', 'robots.txt', 'sitemap.xml']);
 const publicAssets = new Set((await readdir(path.join(root, 'dist/assets'))).map(file => 'assets/' + file));
 const handleSubmission = createSubmissionHandler();
 export const server = http.createServer(async (request, response) => {

@@ -1,4 +1,4 @@
-# Production readiness and enquiry flow — version 3.3
+# Production readiness and enquiry flow — version 3.4
 
 Prepared 9 December 2026. This phase improves visitor handling and release checks while real OS delivery remains disabled.
 
@@ -8,7 +8,7 @@ GET /api/submissions/status returns only {onlineSubmissionEnabled:boolean}. This
 
 When online sending is enabled, the existing signed form/token/receipt pipeline is unchanged. When it is disabled, the form explains this before asking for personal details, keeps the guided brief and offers WhatsApp/email, copy and download. A check-again control preserves all entered answers. If availability cannot be checked, or the site is opened as a file, manual contact remains usable. No manual handoff is described as a received online submission.
 
-All seven stages and both Professional/Explorer modes remain. No-JavaScript visitors receive direct contact links. The form has an explicit POST action, so its data cannot accidentally be submitted through a browser GET query string. Security controls, consent and the exact OS payload contract remain intact.
+The enquiry now uses three stages (Your needs, Your details, Review & send), with optional context in the details stage. Both Professional/Explorer modes remain. No-JavaScript visitors receive direct contact links. The form has an explicit POST action, so its data cannot accidentally be submitted through a browser GET query string. Security controls, consent and the exact OS payload contract remain intact.
 
 ## Release gates
 
@@ -30,6 +30,10 @@ On the local project this command correctly reports not ready. Vercel production
 4. Confirm record ownership, retention/deletion handling, HTTPS, hosting logs and a shared edge rate limit if there are multiple website instances.
 
 These operational steps remain pending. No live OS acceptance, automatic outbound message, payment, enrolment or AI execution is claimed.
+
+## Compact refresh
+
+Version 3.4 preserves the exact intake contract while tightening presentation and shortening the enquiry. See [COMPACT-REFRESH.md](COMPACT-REFRESH.md). All 23 routes passed responsive checks at 320, 768, 1024 and 1440 pixels. The local homepage is 26% shorter on desktop and approximately 25% shorter on mobile than the previous screenshots at the same widths. These are page-height measurements, not loading-performance claims.
 
 ## Executed checks
 

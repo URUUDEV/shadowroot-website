@@ -1,0 +1,58 @@
+import { company, services } from '../content.mjs';
+
+// The presentation has three stages; field names and the signed intake contract
+// stay identical. Answers are kept in the current page, never local storage.
+export function renderDiscovery(p, inline = false) {
+  const stages = ['Your needs', 'Your details', 'Review & send'];
+  const body = `<div data-discovery class="discovery" data-step="0">
+    <span class="eyebrow"><span class="professional-label">A GOOD PLACE TO START</span><span class="explorer-label">PROJECT INITIALIZATION / PUBLIC ENQUIRY</span></span>
+    <h2 id="discovery-title">A good idea.<br><em>A clear next step.</em></h2>
+    <p class="dialog-intro">Tell us what you have in mind. Review your brief, then choose how to send it.</p>
+    <p class="enquiry-context-chip" data-enquiry-context></p>
+    <div class="enquiry-availability" data-availability="checking"><p data-availability-note role="status" aria-live="polite">You can prepare a brief and share it through WhatsApp or email.</p></div>
+    <noscript><p class="field-help">Please enable JavaScript for the guided brief, or contact us directly on <a href="https://wa.me/${company.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a> or <a href="mailto:${company.email}">email</a>.</p></noscript>
+    <ol class="discovery-progress" aria-label="Project enquiry stages">${stages.map((label, i) => `<li data-progress="${i}" aria-label="${i + 1}. ${label}"${i === 0 ? ' aria-current="step"' : ''}><span>${label}</span></li>`).join('')}</ol>
+    <p class="discovery-announcement sr-only" role="status" aria-live="polite"></p>
+    <form class="discovery-form" method="post" action="/api/submissions" novalidate>
+      <div class="enquiry-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <fieldset data-wizard-step="0">
+        <legend>What do you have in mind?</legend>
+        <div class="form-row"><label>Enquiry type<select name="submissionType" required><option value="GENERAL_INQUIRY">General enquiry</option><option value="SECURITY_ASSESSMENT">Security assessment enquiry</option><option value="INCIDENT_RESPONSE">Incident response enquiry</option><option value="PARTNERSHIP">Partnership enquiry</option></select></label>
+        <label>What can we help with?<select name="service" required><option value="">Choose a service</option>${services.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}<option value="academy">Shadowroot Academy</option><option value="not-sure">Let’s work it out together</option></select></label></div>
+        <p class="field-help" data-incident-note hidden>This is an initial enquiry channel, with no guaranteed response time. Please do not send passwords, evidence files or confidential incident details.</p>
+        <label>Subject<input name="subject" minlength="3" maxlength="200" required placeholder="A clear title for your enquiry"></label>
+        <label>What would you like to achieve?<textarea name="objective" rows="3" minlength="10" maxlength="1800" required placeholder="Tell us what you want to build, improve or learn."></textarea></label>
+        <p class="field-help">A short description is enough to start. Security enquiries begin with a scope discussion and do not authorize testing.</p>
+      </fieldset>
+      <fieldset data-wizard-step="1" hidden>
+        <legend>How can we reach you?</legend>
+        <label>Your name<input name="name" autocomplete="name" minlength="2" maxlength="120" placeholder="Full name" required></label>
+        <div class="form-row"><label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label><label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Include country code"></label></div>
+        <div class="form-row"><label>Business or organisation <span>(optional)</span><input name="business" maxlength="160" autocomplete="organization" placeholder="Your organisation"></label><label>Preferred contact<select name="channel"><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select></label></div>
+        <details class="brief-options"><summary>Add project context <span>Optional</span></summary><div class="brief-options-content">
+          <div class="form-row"><label>Desired timeline<select name="timeline"><option>Let’s discuss a realistic timeline</option><option>As soon as practical</option><option>Within 1–3 months</option><option>Within 3–6 months</option><option>Exploring for a future project</option><option>Academy programme dates when confirmed</option></select></label><label>Budget or constraints <span>(optional)</span><input name="budget" maxlength="200" placeholder="A range, limit or other constraint"></label></div>
+          <label>Industry <span>(optional)</span><input name="industry" maxlength="100" placeholder="Your area of business"></label>
+          <label>Current systems or experience <span>(optional)</span><textarea name="existing" rows="2" maxlength="1000" placeholder="What do you already use? Academy enquiries: tell us about your coding experience."></textarea></label>
+          <label>Features or requirements <span>(optional)</span><textarea name="requirements" rows="2" maxlength="1200" placeholder="Features, connections, learning goals or other requirements."></textarea></label>
+        </div></details>
+        <p class="field-help">Please do not include passwords, financial credentials or confidential documents. No booking, payment or enrolment is created.</p>
+      </fieldset>
+      <fieldset data-wizard-step="2" hidden>
+        <legend>Review your brief</legend>
+        <p class="review-intro">Check your details below. Use Back to edit. <strong>Nothing has been submitted.</strong></p>
+        <div class="brief-preview" data-brief-preview tabindex="0" role="region" aria-label="Your draft enquiry"></div>
+        <label class="enquiry-consent"><input type="checkbox" name="consent" required><span class="consent-copy">I agree that Shadowroot may store this brief and contact me about my enquiry. <a href="${p.link('privacy')}">Privacy information</a>.</span></label>
+        <div class="send-options"><h3 class="sr-only" data-send-legend>Choose how to send</h3><p class="review-intro" data-send-intro>Your brief is ready. Choose WhatsApp or email below, then review and send it in your app.</p>
+          <button type="button" class="button button-lime" data-submit-enquiry hidden disabled>Send enquiry to Shadowroot</button><button type="button" class="inline-button" data-check-online hidden>Check online sending</button>
+          <p class="submission-status" data-submission-status role="status" aria-live="polite" tabindex="-1"></p><p class="field-help" data-submit-help hidden>You’ll see a receipt here once your enquiry has been saved.</p>
+          <p class="draft-handoff-reference" data-handoff-reference></p>
+          <div class="brief-result-actions"><a class="button button-lime" data-brief-whatsapp href="https://wa.me/${company.whatsapp}" target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a><a class="button button-outline" data-brief-email href="mailto:${company.email}">Open email draft</a><button class="inline-button" type="button" data-download-brief>Download your brief</button><button class="inline-button" type="button" data-copy-brief>Copy your brief</button></div>
+          <p class="form-note">Your app opens a draft for you to send. A draft reference is not a receipt. If the full draft does not open, copy or download it.</p>
+        </div>
+      </fieldset>
+      <div class="wizard-controls"><button class="button button-outline" type="button" data-wizard-back hidden>Back</button><span data-step-label>Step 1 of 3</span><button class="button button-lime" type="submit" data-wizard-next>Continue</button></div>
+      <p class="wizard-privacy">Your answers stay here until you choose to send. <a href="${p.link('privacy')}">How your information is handled</a>.</p>
+    </form>
+  </div>`;
+  return inline ? `<div class="discovery-inline">${body}</div>` : `<dialog id="brief-dialog" class="brief-dialog discovery-dialog" aria-labelledby="discovery-title"><button class="dialog-close" type="button" aria-label="Close project brief" data-close-dialog>×</button>${body}</dialog>`;
+}

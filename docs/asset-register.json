@@ -1,6 +1,6 @@
 {
-  "version": "3.0.0",
-  "reviewDate": "2026-12-07",
+  "version": "3.4.0",
+  "reviewDate": "2026-12-09",
   "assets": [
     {
       "id": "ASSET-ARCHITECTURE",
@@ -541,6 +541,80 @@
       "optimizationStatus": "Integrated with the shared frame and semantic theme.",
       "publicExport": true,
       "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-CLOUD-FOUNDATIONS-SVG",
+      "filename": "cloud-foundations.svg",
+      "source": "Original vector artwork created for the compact refresh",
+      "owner": "Shadowroot / commissioned site artwork",
+      "licence": "Original artwork",
+      "publicationPermission": "Created for the owner-authorized website refresh",
+      "intendedPage": "Shared compact experience / relevant service page",
+      "visualClassification": "Decorative cloud infrastructure concept",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 5425,
+      "sha256": "1a668c705d7685d81016941b2364661651110431236f938f310d47d174e9b06f",
+      "classification": "APPROVED",
+      "optimizationStatus": "Served locally; no external browser requests",
+      "publicExport": true,
+      "approvalStatus": "Reviewed locally for the requested compact visual direction"
+    },
+    {
+      "id": "ASSET-STRATEGY-PATHWAYS-SVG",
+      "filename": "strategy-pathways.svg",
+      "source": "Original vector artwork created for the compact refresh",
+      "owner": "Shadowroot / commissioned site artwork",
+      "licence": "Original artwork",
+      "publicationPermission": "Created for the owner-authorized website refresh",
+      "intendedPage": "Shared compact experience / relevant service page",
+      "visualClassification": "Decorative consulting and strategy concept",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 3466,
+      "sha256": "d4bcab482fdb57d624e426c5093c4519869b4e04949e90477a6a7f8d7a83455e",
+      "classification": "APPROVED",
+      "optimizationStatus": "Served locally; no external browser requests",
+      "publicExport": true,
+      "approvalStatus": "Reviewed locally for the requested compact visual direction"
+    },
+    {
+      "id": "ASSET-MANROPE-VARIABLE-TTF",
+      "filename": "manrope-variable.ttf",
+      "source": "https://github.com/google/fonts/tree/main/ofl/manrope",
+      "owner": "The Manrope Project Authors",
+      "licence": "SIL Open Font License 1.1; assets/manrope-license.txt",
+      "publicationPermission": "OFL redistribution with complete licence retained",
+      "intendedPage": "Shared compact experience / relevant service page",
+      "visualClassification": "Locally served variable interface font",
+      "dimensions": null,
+      "bytes": 164700,
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "classification": "APPROVED",
+      "optimizationStatus": "Served locally; no external browser requests",
+      "publicExport": true,
+      "approvalStatus": "Reviewed locally for the requested compact visual direction"
+    },
+    {
+      "id": "ASSET-MANROPE-LICENSE-TXT",
+      "filename": "manrope-license.txt",
+      "source": "https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt",
+      "owner": "The Manrope Project Authors",
+      "licence": "SIL Open Font License 1.1",
+      "publicationPermission": "OFL redistribution with complete licence retained",
+      "intendedPage": "Shared compact experience / relevant service page",
+      "visualClassification": "Unmodified font licence distributed alongside font",
+      "dimensions": null,
+      "bytes": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "classification": "APPROVED",
+      "optimizationStatus": "Served locally; no external browser requests",
+      "publicExport": true,
+      "approvalStatus": "Reviewed locally for the requested compact visual direction"
     }
   ],
   "pending": [

@@ -32,6 +32,17 @@ Reviewed 7 December 2026. Original image bytes are preserved; see `docs/original
 | virtual-ink-experience.png | REQUIRES OPTIMIZATION | Source only | Original retained. Optimized display variants are used without changing brand or product colours. |
 | virtual-ink-experience.webp | APPROVED | Used | Integrated with the shared frame and semantic theme. |
 
+## Version 3.4 additions
+
+| File | Source | Export | Treatment |
+| --- | --- | --- | --- |
+| cloud-foundations.svg | Original artwork for this refresh | Used | Graphite modules and cyan connections; decorative concept, not a product screenshot. |
+| strategy-pathways.svg | Original artwork for this refresh | Used | Graphite decision planes and cyan path; decorative concept, not client results. |
+| manrope-variable.ttf | Google Fonts / Manrope project | Used | Self-hosted variable font, OFL. Source and complete licence recorded in docs/COMPACT-REFRESH.md. |
+| manrope-license.txt | Manrope OFL licence, preserved verbatim | Used | Distributed alongside the font. |
+
+Virtual Ink preview modes crop the existing image at presentation time; its source bytes and colours are unchanged. A full-size view preserves access to the complete board.
+
 ## Pending and excluded material
 
 Actual product screenshots for Uruu OS, Site Guard AI and Shadowroot OS remain **PENDING VERIFICATION**. Client case studies beyond the three approved names remain **PENDING VERIFICATION**. The portrait is held pending identity/caption confirmation. No invented screenshots or results replace these gaps.

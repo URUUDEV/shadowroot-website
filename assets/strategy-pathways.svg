@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1448" height="1086" viewBox="0 0 1448 1086"><title>Conceptual strategy: connected planes and considered decisions</title><defs>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#849b9c"/><stop offset=".28" stop-color="#405359"/><stop offset="1" stop-color="#1c2b32"/></linearGradient>
+ <linearGradient id="left" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#33464d"/><stop offset="1" stop-color="#101c24"/></linearGradient>
+ <linearGradient id="right"><stop stop-color="#192730"/><stop offset="1" stop-color="#0c151d"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#b5c9c8" stop-opacity=".65"/><stop offset="1" stop-color="#50e8dc" stop-opacity=".1"/></linearGradient>
+ <radialGradient id="ambient"><stop stop-color="#2b6c70" stop-opacity=".23"/><stop offset="1" stop-color="#0b1014" stop-opacity="0"/></radialGradient>
+ <filter id="glow" x="-.8" y="-.8" width="2.6" height="2.6"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8"><feGaussianBlur stdDeviation="22"/></filter>
+ </defs><rect width="1448" height="1086" fill="#0f171d"/><ellipse cx="900" cy="490" rx="600" ry="480" fill="url(#ambient)"/><g stroke="#87afb6" stroke-opacity=".08" fill="none"><path d="M180 900l530-225M180 900l-520-220"/><path d="M265 900l530-225M265 900l-520-220"/><path d="M350 900l530-225M350 900l-520-220"/><path d="M435 900l530-225M435 900l-520-220"/><path d="M520 900l530-225M520 900l-520-220"/><path d="M605 900l530-225M605 900l-520-220"/><path d="M690 900l530-225M690 900l-520-220"/><path d="M775 900l530-225M775 900l-520-220"/><path d="M860 900l530-225M860 900l-520-220"/><path d="M945 900l530-225M945 900l-520-220"/><path d="M1030 900l530-225M1030 900l-520-220"/><path d="M1115 900l530-225M1115 900l-520-220"/></g>
+ <ellipse cx="875" cy="840" rx="360" ry="75" fill="#000" opacity=".65" filter="url(#shadow)"/>
+ <g><path d="M510,805 760,910 760,956 510,851Z" fill="url(#left)"/><path d="M760,910 1070,779.8 1070,825.8 760,956Z" fill="url(#right)"/><path d="M510,805 820,674.8 1070,779.8 760,910Z" fill="url(#top)" stroke="url(#edge)" stroke-width="1.5"/><path d="M510,805 760,910 1070,779.8" fill="none" stroke="#a8c1c3" stroke-opacity=".15"/></g>
+ <g stroke="url(#edge)" stroke-width="1.5">
+ <path d="M620 720V355l242-102v365Z" fill="url(#left)"/><path d="m620 355 16 8 242-102-16-8Z" fill="url(#top)"/><path d="m862 253 16 8v365l-16-8Z" fill="url(#right)"/>
+ <path d="M754 774V409l242-102v365Z" fill="url(#left)"/><path d="m754 409 16 8 242-102-16-8Z" fill="url(#top)"/><path d="m996 307 16 8v365l-16-8Z" fill="url(#right)"/>
+ <path d="M888 828V463l242-102v365Z" fill="url(#left)"/><path d="m888 463 16 8 242-102-16-8Z" fill="url(#top)"/><path d="m1130 361 16 8v365l-16-8Z" fill="url(#right)"/>
+ </g>
+ <g fill="none" stroke="#8aa7ac" stroke-width="2" opacity=".45"><path d="m660 390 158-67m-158 92 116-49m18 47 24-10m-158 60 158-67m-158 92 88-37"/><path d="m795 445 157-66m-157 94 117-49m-117 89 157-66"/></g>
+ <path d="m924 661 41-74 41 20 71-125" stroke="#50e8dc" stroke-width="3" fill="none"/>
+ <g fill="#50e8dc"><circle cx="924" cy="661" r="5"/><circle cx="965" cy="587" r="5"/><circle cx="1006" cy="607" r="5"/><circle cx="1077" cy="482" r="5"/></g>
+ <g stroke="#50e8dc" stroke-width="1.5" fill="none" opacity=".4"><path d="M545 610v130l250 105m335-70 95-40V505"/><path d="M499 390h22m-11-11v22m685-87h22m-11-11v22"/></g>
+ </svg>

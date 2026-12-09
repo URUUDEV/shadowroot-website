@@ -1,5 +1,7 @@
 # Motion system
 
+Version 3.4 adds restrained section entrances (480ms, 14px), preview feedback (420ms) and button press feedback. `compact.js` observes only below-fold items, releases content on keyboard focus and preference changes, and skips entrance effects for reduced motion, data-saving mode and constrained devices. Original hero/network limits still apply. Content is visible by default without JavaScript. See `docs/COMPACT-REFRESH.md`.
+
 | Token | Duration | Use |
 | --- | --- | --- |
 | `--motion-micro` | 160ms | Focus, hover and selection colour |
