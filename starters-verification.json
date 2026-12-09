@@ -1,0 +1,25 @@
+{
+  "version": "3.7.0",
+  "date": "2026-12-09",
+  "checks": [
+    "Five starting points switch correctly; scope choices shape the outline and public-only link; denied clipboard access exposes a selectable fallback",
+    "Fresh outlines fill the brief; an existing project draft remains untouched until explicit replacement",
+    "Explicit outline application preserves contact details and enquiry type; consent-gated exact HMAC payload includes starter context only inside message and shows a genuine controlled reference",
+    "Every starting point deep-links into the form; empty choices stay empty and unknown IDs, duplicates, markup and prototype keys are rejected",
+    "Mobile contact action uses the active outline and both presentation modes remain usable",
+    "All 25 routes fit at 320/768/1024/1440px",
+    "Denied browser storage leaves the builder functional; no JavaScript retains five complete readable outlines and ordinary contact links"
+  ],
+  "pages": 25,
+  "widths": [
+    320,
+    768,
+    1024,
+    1440
+  ],
+  "controlledSignedSubmissions": 1,
+  "runtimeErrors": [],
+  "cspErrors": [],
+  "externalRequests": 0,
+  "liveOSDeliveryVerified": false
+}

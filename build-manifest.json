@@ -95,6 +95,11 @@
     "title": "Contact"
   },
   {
+    "route": "start-a-project/ideas",
+    "file": "start-a-project/ideas/index.html",
+    "title": "Project starting points"
+  },
+  {
     "route": "start-a-project",
     "file": "start-a-project/index.html",
     "title": "Start a project"

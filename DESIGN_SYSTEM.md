@@ -30,5 +30,6 @@ Mode and progress controls occupy a navigation row rather than covering business
 - Shared three-stage enquiry and product preview: `scripts/enquiry.mjs`, `scripts/showcase.mjs`.
 - React Bits-derived motion and surfaces: `reactbits.css`, `reactbits.js`; source and full licence: `docs/REACT-BITS.md`.
 - Service comparison and shortlist: `decisions.css`, `decisions.js`, `scripts/service-decisions.mjs`. Version 3.6 loads this component layer after the motion layer. It uses the existing colour/type tokens, responsive card grids and native controls.
+- Project starting points: `starters.css`, `starters.js`, `scripts/project-starting-points.mjs`. Version 3.7 adds a two-column builder, native scope checkboxes, an editable outline and an inline draft replacement panel. It uses the same visual tokens and existing enquiry dialog.
 
 No animation or application framework was introduced. Both modes use the same generated HTML and content data.

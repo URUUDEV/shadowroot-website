@@ -1,4 +1,4 @@
-# Shadowroot website — version 3.6
+# Shadowroot website — version 3.7
 
 A cohesive graphite-and-cyan technology ecosystem with Professional and Explorer presentations of the same business website. The supplied logo, original image files, business records and working contact channels are preserved.
 
@@ -15,7 +15,7 @@ Visit **http://127.0.0.1:4173**. The header’s **Explorer** switch changes pres
 
 ## Included
 
-- 24 real static pages, including service comparison and the existing business, product, Academy, trust and contact content.
+- 25 real static pages, including editable project starting points, service comparison and the existing business, product, Academy, trust and contact content.
 - Professional and Explorer modes with a shared colour, typography, grid, content and enquiry system.
 - Eight ecosystem areas, a diagram/list alternative and genuine local exploration progress.
 - Six deterministic mission-to-service recommendations.
@@ -34,6 +34,8 @@ Visit **http://127.0.0.1:4173**. The header’s **Explorer** switch changes pres
 React Bits-derived spotlight surfaces, headline blur reveal, metallic text sheen and media glare are integrated as progressive enhancements. Native CSS and Web Animations keep the current static site and enquiry pipeline. See `docs/REACT-BITS.md` for source, licence, motion limits and verification.
 
 ## Enquiry boundaries
+
+Version 3.7 adds `/start-a-project/ideas/`: five editable starting outlines with selectable scope ideas, public-only share links and protected replacement of existing project drafts. Contact details and enquiry type are preserved. Starter context travels inside the existing message field. See `docs/PROJECT-STARTING-POINTS.md`.
 
 Version 3.6 adds `/services/compare/`, a three-service shortlist, service preparation checklists and a multi-service enquiry handoff. Only public service IDs are kept in tab session storage; enquiry answers are never stored there. The exact intake schema is unchanged, with related service names carried inside the existing message. See `docs/SERVICE-DECISIONS.md`.
 

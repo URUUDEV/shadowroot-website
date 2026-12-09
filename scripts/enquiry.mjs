@@ -1,3 +1,4 @@
+import { starterQuickChoices } from './project-starting-points.mjs';
 import { company, services } from '../content.mjs';
 
 // The presentation has three stages; field names and the signed intake contract
@@ -17,6 +18,7 @@ export function renderDiscovery(p, inline = false) {
       <div class="enquiry-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <fieldset data-wizard-step="0">
         <legend>What do you have in mind?</legend>
+        ${starterQuickChoices()}
         <div class="form-row"><label>Enquiry type<select name="submissionType" required><option value="GENERAL_INQUIRY">General enquiry</option><option value="SECURITY_ASSESSMENT">Security assessment enquiry</option><option value="INCIDENT_RESPONSE">Incident response enquiry</option><option value="PARTNERSHIP">Partnership enquiry</option></select></label>
         <label>What can we help with?<select name="service" required><option value="">Choose a service</option>${services.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}<option value="academy">Shadowroot Academy</option><option value="not-sure">Let’s work it out together</option></select></label></div>
         <p class="field-help" data-incident-note hidden>This is an initial enquiry channel, with no guaranteed response time. Please do not send passwords, evidence files or confidential incident details.</p>
