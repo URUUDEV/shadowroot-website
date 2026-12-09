@@ -1,5 +1,5 @@
 {
-  "version": "3.4.0",
+  "version": "3.5.0",
   "reviewDate": "2026-12-09",
   "assets": [
     {
@@ -615,6 +615,19 @@
       "optimizationStatus": "Served locally; no external browser requests",
       "publicExport": true,
       "approvalStatus": "Reviewed locally for the requested compact visual direction"
+    },
+    {
+      "id": "ASSET-REACT-BITS-LICENSE",
+      "filename": "react-bits-license.txt",
+      "source": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/LICENSE.md",
+      "owner": "David Haz",
+      "licence": "MIT + Commons Clause License Condition v1.0",
+      "publicationPermission": "Licensed integration as part of this website; copyright and complete licence retained",
+      "intendedPage": "Shared website enhancement source notices",
+      "visualClassification": "Third-party licence notice",
+      "bytes": 2060,
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02",
+      "publicExport": true
     }
   ],
   "pending": [

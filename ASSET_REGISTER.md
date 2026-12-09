@@ -45,6 +45,8 @@ Virtual Ink preview modes crop the existing image at presentation time; its sour
 
 ## Pending and excluded material
 
+Version 3.5 adds `assets/react-bits-license.txt`, preserved from the pinned React Bits source and distributed with the site. The integrated motion/surface adaptations retain copyright headers and provenance in `docs/REACT-BITS.md` and `docs/react-bits-provenance.json`. No source graphics were modified for this phase.
+
 Actual product screenshots for Uruu OS, Site Guard AI and Shadowroot OS remain **PENDING VERIFICATION**. Client case studies beyond the three approved names remain **PENDING VERIFICATION**. The portrait is held pending identity/caption confirmation. No invented screenshots or results replace these gaps.
 
 The old architecture/room imagery, old share graphic and original root favicon are retained as source history but replaced in the current visual compositions. Original client and product colours are preserved. No random internet images were downloaded. “APPROVED” describes suitability for this reviewed build; it does not assert independently verified third-party rights.

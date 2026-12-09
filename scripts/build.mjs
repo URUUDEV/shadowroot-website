@@ -142,7 +142,7 @@ add('security/disclosure','Report a security concern','A private contact route f
 add('explore','Explore the Shadowroot ecosystem','Explore Shadowroot services, products and learning pathways in Professional or Explorer mode.',p=>explorationIntro(p)+ecosystemMap(p)+finder(p)+experienceClosing(p));
 
 const manifest=[];
-const referencedAssets=new Set(['manrope-license.txt']);
+const referencedAssets=new Set(['manrope-license.txt','react-bits-license.txt']);
 for(const page of pages) {
   const body=await page.render(paths(page.route));
   const html=enhanceDocument(documentPage(page.route,page.title,page.description,body),{route:page.route,p:paths(page.route)});
@@ -160,7 +160,7 @@ const dist=path.join(root,'dist');
 if(path.dirname(dist)!==root || path.basename(dist)!=='dist') throw new Error('Unsafe build output path');
 await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
-for(const item of [...manifest.map(page=>page.file),'styles.css','enhancements.css','experience.css','compact.css','site.js','experience.js','compact.js','robots.txt',...(baseURL?['sitemap.xml']:[])]){await mkdir(path.dirname(path.join(dist,item)),{recursive:true});await cp(path.join(root,item),path.join(dist,item));}
+for(const item of [...manifest.map(page=>page.file),'styles.css','enhancements.css','experience.css','compact.css','reactbits.css','site.js','experience.js','compact.js','reactbits.js','robots.txt',...(baseURL?['sitemap.xml']:[])]){await mkdir(path.dirname(path.join(dist,item)),{recursive:true});await cp(path.join(root,item),path.join(dist,item));}
 await mkdir(path.join(dist,'assets'),{recursive:true});
 for(const filename of await readdir(path.join(root,'assets'))) {
   // Keep original PNG concept boards in source; serve optimized formats.

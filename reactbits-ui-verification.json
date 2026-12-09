@@ -1,0 +1,26 @@
+{
+  "version": "3.5.0",
+  "date": "2026-12-09",
+  "sourceCommit": "c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3",
+  "checks": [
+    "Original semantic headline retained; native blur entrance and finite sheen run on desktop",
+    "Spotlight follows the pointer, cannot intercept clicks and stops repainting when settled",
+    "Keyboard card focus retains the original outline and a static edge highlight",
+    "Product preview has one bounded glare pass; view controls and full-size dialog still work",
+    "Changing reduced-motion preference cancels active effects and restores solid readable accent text",
+    "Forced-colour presentation has solid text and no decorative overlays",
+    "Both presentation modes fit mobile; compact desktop/mobile page heights are preserved",
+    "All 23 routes fit at 320, 768, 1024 and 1440 pixels with the enhancement layer",
+    "Three-stage enquiry validates and reviews normally; unconfigured sender makes no POST",
+    "Touch and no-JavaScript fallbacks retain normal content, navigation and contact controls",
+    "Licence ships with the public assets; no runtime/CSP errors, missing assets, external calls or accidental submissions"
+  ],
+  "desktopHeight": 7537,
+  "mobileHeight": 9862,
+  "runtimeErrors": [],
+  "cspErrors": [],
+  "posts": 0,
+  "externalRequests": 0,
+  "addedRuntimePackages": 0,
+  "liveOSDeliveryVerified": false
+}

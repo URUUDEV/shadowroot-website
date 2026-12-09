@@ -1,0 +1,22 @@
+/* React Bits adaptations for the Shadowroot website.
+ * Copyright (c) 2026 David Haz. MIT + Commons Clause.
+ * Full notice: assets/react-bits-license.txt; provenance: docs/REACT-BITS.md.
+ */
+.rb-surface{position:relative;isolation:isolate;overflow:hidden}
+.rb-decoration{position:absolute;inset:0;border-radius:inherit;pointer-events:none;user-select:none}
+.rb-light{z-index:1;opacity:0;transition:opacity 180ms ease;background:radial-gradient(circle 240px at 50% 30%,#50e8dc18,transparent 75%)}
+.rb-edge{z-index:3;padding:1px;opacity:0;-webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);-webkit-mask-clip:content-box,border-box;-webkit-mask-composite:xor;mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-clip:content-box,border-box;mask-composite:exclude;transition:opacity 180ms ease}
+.finder-result.rb-surface>:not(.rb-decoration),.experience-preferences.rb-surface>:not(.rb-decoration){position:relative;z-index:2}
+.rb-surface:focus-visible>.rb-edge,.rb-surface:focus-within>.rb-edge{opacity:.7!important;background:linear-gradient(125deg,var(--accent),transparent 65%)!important}
+.rb-surface:focus-visible>.rb-light{opacity:.075!important}
+body[data-reactbits="enhanced"] .hero-word{animation:none!important}
+.rb-shiny{position:relative;display:inline-block;background-color:var(--accent);background-repeat:no-repeat;background-size:240% 100%}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .rb-shiny[data-shine="ready"]{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+}
+.rb-glare{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;overflow:hidden}
+.rb-glare-band{position:absolute;top:-80%;left:-60%;width:42%;height:260%;background:linear-gradient(90deg,transparent,#efffff,transparent);opacity:0;pointer-events:none}
+@media(hover:none),(pointer:coarse){.rb-light,.rb-edge,.rb-glare{display:none}}
+@media(prefers-reduced-motion:reduce){.rb-light,.rb-edge,.rb-glare{display:none}.rb-shiny[data-shine="ready"]{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--accent)}body[data-reactbits] .hero-word{filter:none!important;opacity:1!important;transform:none!important}}
+@media(forced-colors:active){.rb-decoration,.rb-glare{display:none}.rb-shiny[data-shine="ready"]{background:none!important;-webkit-text-fill-color:currentColor!important;color:CanvasText}}
+@media print{.rb-decoration,.rb-glare{display:none}.rb-shiny[data-shine="ready"]{background:none!important;-webkit-text-fill-color:currentColor!important}}

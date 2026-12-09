@@ -1,0 +1,63 @@
+{
+  "repository": "https://github.com/DavidHDev/react-bits",
+  "commit": "c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3",
+  "files": [
+    {
+      "file": "LICENSE.md",
+      "bytes": 2060,
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02",
+      "url": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/LICENSE.md"
+    },
+    {
+      "file": "src/content/Components/SpotlightCard/SpotlightCard.jsx",
+      "bytes": 10294,
+      "sha256": "e0b91ba07c173c98b87b44ec451d0243fe0a3edc67864e2779ad8507d455af67",
+      "url": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/content/Components/SpotlightCard/SpotlightCard.jsx"
+    },
+    {
+      "file": "src/content/Components/SpotlightCard/SpotlightCard.css",
+      "bytes": 980,
+      "sha256": "b646b7da4bb46f0a4d819d0af275804c49a845a5c2dc848700aaf9282db13a92",
+      "url": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/content/Components/SpotlightCard/SpotlightCard.css"
+    },
+    {
+      "file": "src/content/TextAnimations/ShinyText/ShinyText.jsx",
+      "bytes": 11226,
+      "sha256": "2f7fa6e4e929985b97bd3542383d748749c2ac32e0f498f37d87d7d9b35bb159",
+      "url": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/content/TextAnimations/ShinyText/ShinyText.jsx"
+    },
+    {
+      "file": "src/content/TextAnimations/ShinyText/ShinyText.css",
+      "bytes": 469,
+      "sha256": "6030200a8885aba91536e2e367a0ed316989f10122f9d91a20f09caf1b5f46ab",
+      "url": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/content/TextAnimations/ShinyText/ShinyText.css"
+    },
+    {
+      "file": "src/content/TextAnimations/BlurText/BlurText.jsx",
+      "bytes": 12715,
+      "sha256": "f851c51dd709564b7cf5d4d06a991adab8932e04199dde1b083f8b8363ccb6a3",
+      "url": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/content/TextAnimations/BlurText/BlurText.jsx"
+    },
+    {
+      "file": "src/content/Animations/GlareHover/GlareHover.jsx",
+      "bytes": 9501,
+      "sha256": "2279e8920957cea3570cec387f184a76f23281ae2e59ccc5299cb5a71bb90fc2",
+      "url": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/content/Animations/GlareHover/GlareHover.jsx"
+    },
+    {
+      "file": "src/content/Animations/GlareHover/GlareHover.css",
+      "bytes": 1045,
+      "sha256": "556debf36792dd1a774b27f96c120494b7d2a1ed19c188f2b30faf5df31f2b35",
+      "url": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/content/Animations/GlareHover/GlareHover.css"
+    }
+  ],
+  "integratedEffects": [
+    "SpotlightCard",
+    "ShinyText",
+    "BlurText",
+    "GlareHover"
+  ],
+  "websiteVersion": "3.5.0",
+  "date": "2026-12-09",
+  "runtime": "Native CSS and Web Animations adaptations for the existing static website"
+}

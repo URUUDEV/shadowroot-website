@@ -4,7 +4,7 @@
 
 `experience.css` is the active semantic theme. It maps the existing base variables to the version-three colours and defines shared spacing, grid, focus and motion tokens. `styles.css` and `enhancements.css` retain the established component/layout foundation; their legacy colour rules are overridden by the current theme.
 
-Version 3.4 loads `compact.css` last. Locally served Manrope (variable weight 200–800) is the interface and heading family; Georgia supplies occasional editorial emphasis; Consolas/Courier is limited to commands and secondary technical annotations. Body copy and inputs remain 16px. Smaller text is reserved for navigation, secondary labels, metadata and artwork already present in genuine concept screens. The full font licence is in `assets/manrope-license.txt`.
+`compact.css` supplies the final composition layer; version 3.5 follows it with `reactbits.css` for decorative effects only. Locally served Manrope (variable weight 200–800) is the interface and heading family; Georgia supplies occasional editorial emphasis; Consolas/Courier is limited to commands and secondary technical annotations. Body copy and inputs remain 16px. Smaller text is reserved for navigation, secondary labels, metadata and artwork already present in genuine concept screens. The full font licence is in `assets/manrope-license.txt`.
 
 ## Components
 
@@ -28,5 +28,6 @@ Mode and progress controls occupy a navigation row rather than covering business
 - Active theme and new components: `experience.css`.
 - Compact composition and interactions: `compact.css`, `compact.js`.
 - Shared three-stage enquiry and product preview: `scripts/enquiry.mjs`, `scripts/showcase.mjs`.
+- React Bits-derived motion and surfaces: `reactbits.css`, `reactbits.js`; source and full licence: `docs/REACT-BITS.md`.
 
 No animation or application framework was introduced. Both modes use the same generated HTML and content data.

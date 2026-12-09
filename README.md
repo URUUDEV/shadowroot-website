@@ -1,4 +1,4 @@
-# Shadowroot website — version 3.4
+# Shadowroot website — version 3.5
 
 A cohesive graphite-and-cyan technology ecosystem with Professional and Explorer presentations of the same business website. The supplied logo, original image files, business records and working contact channels are preserved.
 
@@ -28,6 +28,10 @@ Visit **http://127.0.0.1:4173**. The header’s **Explorer** switch changes pres
 
 - Compact layouts, self-hosted variable typography, coordinated service artwork and a mobile contact bar.
 - Supplied Virtual Ink design preview with desktop/mobile/complete-board views and full-size inspection.
+
+## React Bits enhancements
+
+React Bits-derived spotlight surfaces, headline blur reveal, metallic text sheen and media glare are integrated as progressive enhancements. Native CSS and Web Animations keep the current static site and enquiry pipeline. See `docs/REACT-BITS.md` for source, licence, motion limits and verification.
 
 ## Enquiry boundaries
 
