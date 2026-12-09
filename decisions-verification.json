@@ -1,0 +1,27 @@
+{
+  "version": "3.6.0",
+  "date": "2026-12-09",
+  "checks": [
+    "All five services have comparable scope information; filters work and shortlist is capped at three",
+    "Public service choices survive navigation in this tab; service pages expose preparation checklists",
+    "Shortlist fills the brief; related services can be removed without changing a custom subject or the saved shortlist; answers never enter tab storage",
+    "Actual consent-gated POST forwards exact signed intake schema, puts related services only inside message and displays the real controlled-receiver reference",
+    "Removing and clearing choices restores usable keyboard focus and the empty state",
+    "Tampered IDs, duplicates, markup and corrupt tab data are discarded rather than reflected or retained",
+    "Public-only service URLs are allowlisted and deduplicated; related context can be cleared in the inline brief",
+    "All 24 routes fit at 320/768/1024/1440px; mobile comparison and both presentation modes retain normal layout",
+    "Storage denial degrades to page-only choices; no-JavaScript visitors retain all service scopes and ordinary enquiry links"
+  ],
+  "pages": 24,
+  "widths": [
+    320,
+    768,
+    1024,
+    1440
+  ],
+  "runtimeErrors": [],
+  "cspErrors": [],
+  "externalRequests": 0,
+  "controlledSignedSubmissions": 1,
+  "liveOSDeliveryVerified": false
+}

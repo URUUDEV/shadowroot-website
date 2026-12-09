@@ -10,6 +10,11 @@
     "title": "Services"
   },
   {
+    "route": "services/compare",
+    "file": "services/compare/index.html",
+    "title": "Compare & shortlist services"
+  },
+  {
     "route": "services/software-engineering",
     "file": "services/software-engineering/index.html",
     "title": "Software Engineering"

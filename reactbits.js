@@ -39,7 +39,7 @@
     return list.join(', ');
   }
   const fillStops = falloff('#50e8dc', 0.7), edgeStops = falloff('#a5fff4', 1);
-  document.querySelectorAll('.capability:not(.capability-academy), .finder-result, .experience-preferences').forEach(root => {
+  document.querySelectorAll('.capability:not(.capability-academy), .finder-result, .experience-preferences, .compare-service').forEach(root => {
     root.classList.add('rb-surface');
     const light = decorate('rb-decoration rb-light'), edge = decorate('rb-decoration rb-edge');
     root.append(light, edge);

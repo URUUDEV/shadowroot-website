@@ -1,4 +1,4 @@
-# Shadowroot website — version 3.5
+# Shadowroot website — version 3.6
 
 A cohesive graphite-and-cyan technology ecosystem with Professional and Explorer presentations of the same business website. The supplied logo, original image files, business records and working contact channels are preserved.
 
@@ -15,7 +15,7 @@ Visit **http://127.0.0.1:4173**. The header’s **Explorer** switch changes pres
 
 ## Included
 
-- 23 real static pages, including the existing business, service, product, Academy, trust and contact content.
+- 24 real static pages, including service comparison and the existing business, product, Academy, trust and contact content.
 - Professional and Explorer modes with a shared colour, typography, grid, content and enquiry system.
 - Eight ecosystem areas, a diagram/list alternative and genuine local exploration progress.
 - Six deterministic mission-to-service recommendations.
@@ -34,6 +34,8 @@ Visit **http://127.0.0.1:4173**. The header’s **Explorer** switch changes pres
 React Bits-derived spotlight surfaces, headline blur reveal, metallic text sheen and media glare are integrated as progressive enhancements. Native CSS and Web Animations keep the current static site and enquiry pipeline. See `docs/REACT-BITS.md` for source, licence, motion limits and verification.
 
 ## Enquiry boundaries
+
+Version 3.6 adds `/services/compare/`, a three-service shortlist, service preparation checklists and a multi-service enquiry handoff. Only public service IDs are kept in tab session storage; enquiry answers are never stored there. The exact intake schema is unchanged, with related service names carried inside the existing message. See `docs/SERVICE-DECISIONS.md`.
 
 Email: **shadowrootsec@gmail.com**. WhatsApp business assistant: **+260 979 501 830**. Visitors can submit securely to the private Shadowroot OS enquiry inbox once the server-only connection is configured for /api/v1/intake/website-submissions. The website shows a receipt only after the OS saves the enquiry. WhatsApp/email remain manual alternatives. The website now implements the exact owner-provided OS intake contract; real server configuration and live delivery verification remain activation steps. See docs/INTEGRATION.md. The public terminal does not execute code, access operational systems or perform scans.
 

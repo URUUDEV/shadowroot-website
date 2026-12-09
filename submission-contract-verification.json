@@ -1,5 +1,5 @@
 {
-  "version": "3.4.0",
+  "version": "3.6.0",
   "date": "2026-12-09",
   "checks": [
     "All four enquiry types complete through the compact three-stage form",
@@ -14,5 +14,5 @@
   ],
   "records": 5,
   "signedRequests": 6,
-  "target": "Controlled HTTP test receiver that validates the supplied OS contract; live OS environment remains unconfigured"
+  "target": "Controlled local HTTP receiver validating the exact OS intake contract; live OS delivery was not tested."
 }

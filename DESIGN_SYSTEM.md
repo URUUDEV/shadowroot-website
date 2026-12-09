@@ -29,5 +29,6 @@ Mode and progress controls occupy a navigation row rather than covering business
 - Compact composition and interactions: `compact.css`, `compact.js`.
 - Shared three-stage enquiry and product preview: `scripts/enquiry.mjs`, `scripts/showcase.mjs`.
 - React Bits-derived motion and surfaces: `reactbits.css`, `reactbits.js`; source and full licence: `docs/REACT-BITS.md`.
+- Service comparison and shortlist: `decisions.css`, `decisions.js`, `scripts/service-decisions.mjs`. Version 3.6 loads this component layer after the motion layer. It uses the existing colour/type tokens, responsive card grids and native controls.
 
 No animation or application framework was introduced. Both modes use the same generated HTML and content data.
