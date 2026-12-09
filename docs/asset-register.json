@@ -1,0 +1,563 @@
+{
+  "version": "3.0.0",
+  "reviewDate": "2026-12-07",
+  "assets": [
+    {
+      "id": "ASSET-ARCHITECTURE",
+      "filename": "architecture.webp",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 113018,
+      "sha256": "645fe1eeb39be17eb81ff0febed04b8b54e0fe6c861cbc19e739a49617e4f3eb",
+      "classification": "REQUIRES REPLACEMENT",
+      "optimizationStatus": "Original retained. Replaced in current public compositions; excluded from the public export when unused.",
+      "publicExport": false,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-BRAND-SCULPTURE",
+      "filename": "brand-sculpture.webp",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 50272,
+      "sha256": "8a1201e606178cad9babd09fe367b4374526eca42d563642879d162e492f708f",
+      "classification": "REQUIRES VISUAL ADAPTATION",
+      "optimizationStatus": "Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-CONTROLLED-INTELLIGENCE",
+      "filename": "controlled-intelligence.webp",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 189124,
+      "sha256": "c2b16b78b5f26c3fa62587d69019b050ccf2c4f58f01ab4ea9606d954a08cf62",
+      "classification": "REQUIRES VISUAL ADAPTATION",
+      "optimizationStatus": "Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-ENGINEERING-SYSTEMS",
+      "filename": "engineering-systems.webp",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 142076,
+      "sha256": "182a1036f73d6008b2edd201587b3cdaf896b040947dc04bda3704e0dbb88a4e",
+      "classification": "REQUIRES VISUAL ADAPTATION",
+      "optimizationStatus": "Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-FAVICON",
+      "filename": "favicon.svg",
+      "source": "Project-authored vector or rendered vector",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Project source included; no external art package",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Project-authored geometric visual",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bytes": 316,
+      "sha256": "678b2388d65f27ce033801c92e8ef39653de55a06502c19087810c96f271e346",
+      "classification": "REQUIRES REPLACEMENT",
+      "optimizationStatus": "Original retained. Replaced in current public compositions; excluded from the public export when unused.",
+      "publicExport": false,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-ICON-AUTOMATION",
+      "filename": "icon-automation.svg",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Outlined geometric icon",
+      "dimensions": [
+        32,
+        32
+      ],
+      "bytes": 288,
+      "sha256": "9b99acf38b9016539bfdbd85f2dd8973743eb8a6dfc7055eb350b40dbc3b22d5",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-ICON-BUSINESS-EMAIL",
+      "filename": "icon-business-email.svg",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Outlined geometric icon",
+      "dimensions": [
+        32,
+        32
+      ],
+      "bytes": 248,
+      "sha256": "b7c14d261ddb56d70a2ea230957bbf220067d7a59582f4be556d1025074f977d",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": false,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-ICON-DEVELOPMENT",
+      "filename": "icon-development.svg",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Outlined geometric icon",
+      "dimensions": [
+        32,
+        32
+      ],
+      "bytes": 274,
+      "sha256": "67977df0583daf680d7f4e935f466e1f9c0a92dde3277e744437b8d8137aecb7",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-ICON-HOSTING",
+      "filename": "icon-hosting.svg",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Outlined geometric icon",
+      "dimensions": [
+        32,
+        32
+      ],
+      "bytes": 275,
+      "sha256": "f491db3deb5137ffa36bc5d720210e25a50fef8ec69200cc81420121f6adf00f",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-ICON-SECURITY",
+      "filename": "icon-security.svg",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Outlined geometric icon",
+      "dimensions": [
+        32,
+        32
+      ],
+      "bytes": 239,
+      "sha256": "c73a80a5914480522e096b0e69067300ebf6344028f2215956380a4bb54f75f2",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-LEARNING-PATH",
+      "filename": "learning-path.svg",
+      "source": "Project-authored vector or rendered vector",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Project source included; no external art package",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Academy",
+      "visualClassification": "Project-authored geometric visual",
+      "dimensions": [
+        800,
+        800
+      ],
+      "bytes": 2056,
+      "sha256": "88c4a4db21509b6c8ef462c2bcf27989cbba242b1f59807ab54c9f45f1d36038",
+      "classification": "REQUIRES VISUAL ADAPTATION",
+      "optimizationStatus": "Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-ROOT-SYSTEM",
+      "filename": "root-system.svg",
+      "source": "Project-authored vector or rendered vector",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Project source included; no external art package",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Project-authored geometric visual",
+      "dimensions": [
+        700,
+        760
+      ],
+      "bytes": 27727,
+      "sha256": "54d029f8ffe8b379ea700ebe8ab728a8c27f09a0a5be91da3129ad578e6cc28b",
+      "classification": "REQUIRES VISUAL ADAPTATION",
+      "optimizationStatus": "Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-SECURITY-BOUNDARIES",
+      "filename": "security-boundaries.webp",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 98922,
+      "sha256": "ed54f4349f094fb95a28331896ec729ef196ac9753af7384cc4ee32d760b92e1",
+      "classification": "REQUIRES VISUAL ADAPTATION",
+      "optimizationStatus": "Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-SHADOWROOT-EMBLEM-UI",
+      "filename": "shadowroot-emblem-ui.webp",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        160,
+        154
+      ],
+      "bytes": 3856,
+      "sha256": "5e850d498857e403101b6d612a39f6afebfc2f559aec6f212cd3ee42bbe26617",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-SHADOWROOT-EMBLEM",
+      "filename": "shadowroot-emblem.png",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        806,
+        774
+      ],
+      "bytes": 35815,
+      "sha256": "b7c9d4211791582456b8bb35da2e946936211d117912e226e85c350937a593de",
+      "classification": "REQUIRES OPTIMIZATION",
+      "optimizationStatus": "Original retained. Optimized display variants are used without changing brand or product colours.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-SHADOWROOT-FAVICON",
+      "filename": "shadowroot-favicon.png",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        64,
+        61
+      ],
+      "bytes": 1964,
+      "sha256": "8bcd7821101422361595ec9f696da4498426ad9eee563c70006b644f657ec843",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-SHADOWROOT-WORDMARK-UI",
+      "filename": "shadowroot-wordmark-ui.webp",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        640,
+        118
+      ],
+      "bytes": 28772,
+      "sha256": "f75a12eb914ff9d826d5acbbcb9db9194add117784689009d8a7b42e9f8e669e",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-SHADOWROOT-WORDMARK",
+      "filename": "shadowroot-wordmark.png",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        2026,
+        375
+      ],
+      "bytes": 148002,
+      "sha256": "bcbb683e8483df6dbf82855fbfabc0c78e2347c7b11200f0eecc193d42f7e12a",
+      "classification": "REQUIRES OPTIMIZATION",
+      "optimizationStatus": "Original retained. Optimized display variants are used without changing brand or product colours.",
+      "publicExport": false,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-SOCIAL-SHARE",
+      "filename": "social-share.jpg",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Social sharing",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "bytes": 99707,
+      "sha256": "a11b1e67f07f36ef03a83a4ac1c939405c9bfc9749a8707453ed7ba1b50dea4e",
+      "classification": "REQUIRES REPLACEMENT",
+      "optimizationStatus": "Original retained. Replaced in current public compositions; excluded from the public export when unused.",
+      "publicExport": false,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-SOCIAL-V3",
+      "filename": "social-v3.png",
+      "source": "Project-authored vector or rendered vector",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Project source included; no external art package",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Social sharing",
+      "visualClassification": "Project-authored geometric visual",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "bytes": 109191,
+      "sha256": "8b0ce07b56692b0dd78e2d1ae0ee2ee2fa485ba5bce38704f6e74a3cbe4479e4",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-SOCIAL-V3",
+      "filename": "social-v3.svg",
+      "source": "Project-authored vector or rendered vector",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Project source included; no external art package",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Social sharing",
+      "visualClassification": "Project-authored geometric visual",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "bytes": 199594,
+      "sha256": "9614c1e1d77769c62995df4270f89b41b21a4256b3200f8a4d7a9a0e1a6131e6",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": false,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-STUDIO-CONCEPT",
+      "filename": "studio-concept.webp",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Brand asset or owned abstract illustration",
+      "dimensions": [
+        1672,
+        1027
+      ],
+      "bytes": 131266,
+      "sha256": "690944f1c35695880cf18e4dfeae090a7eef28b39c97b1293f07c673ecf734b4",
+      "classification": "REQUIRES REPLACEMENT",
+      "optimizationStatus": "Original retained. Replaced in current public compositions; excluded from the public export when unused.",
+      "publicExport": false,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-SYSTEM-ARCHITECTURE",
+      "filename": "system-architecture.svg",
+      "source": "Project-authored vector or rendered vector",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Project source included; no external art package",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Shared brand or relevant service/illustration",
+      "visualClassification": "Project-authored geometric visual",
+      "dimensions": [
+        1000,
+        760
+      ],
+      "bytes": 2577,
+      "sha256": "373749ea068390dda902ee9ba37b74d3d0a5bfd671a07f26ce17c1c7ba13fde8",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-VIRTUAL-INK-BRAND",
+      "filename": "virtual-ink-brand.png",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Virtual Ink and work showcase",
+      "visualClassification": "Authentic supplied product concept; original colours",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1114981,
+      "sha256": "5241a9923d171fc84102f804e698265d9363cdb77b5c60a63752a0a07437105b",
+      "classification": "REQUIRES OPTIMIZATION",
+      "optimizationStatus": "Original retained. Optimized display variants are used without changing brand or product colours.",
+      "publicExport": false,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-VIRTUAL-INK-BRAND",
+      "filename": "virtual-ink-brand.webp",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Virtual Ink and work showcase",
+      "visualClassification": "Authentic supplied product concept; original colours",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 43602,
+      "sha256": "d48d252c88c533e9050576515b05f5e7e6d6187eb59f33321a994ed93b53fdbc",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-VIRTUAL-INK-EXPERIENCE",
+      "filename": "virtual-ink-experience.png",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Virtual Ink and work showcase",
+      "visualClassification": "Authentic supplied product concept; original colours",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1723537,
+      "sha256": "477c78974b5554e23053ef852ed604f59fda81cb48b67ddb6d2762616d2e2c15",
+      "classification": "REQUIRES OPTIMIZATION",
+      "optimizationStatus": "Original retained. Optimized display variants are used without changing brand or product colours.",
+      "publicExport": false,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    },
+    {
+      "id": "ASSET-VIRTUAL-INK-EXPERIENCE",
+      "filename": "virtual-ink-experience.webp",
+      "source": "Owner-supplied library or product images; optimized variants retain source provenance",
+      "owner": "Shadowroot / owner-supplied material",
+      "licence": "Owner-supplied; no separate licence document supplied",
+      "publicationPermission": "Owner requested website integration; client/product content boundaries retained",
+      "intendedPage": "Virtual Ink and work showcase",
+      "visualClassification": "Authentic supplied product concept; original colours",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 213020,
+      "sha256": "079a7a4571a8b2fd93f657713380eed3e5f3dafd84d3837dfdf9febf267e2db8",
+      "classification": "APPROVED",
+      "optimizationStatus": "Integrated with the shared frame and semantic theme.",
+      "publicExport": true,
+      "approvalStatus": "Source use authorized; current integration reviewed locally for the requested direction"
+    }
+  ],
+  "pending": [
+    {
+      "id": "PRODUCT-SCREENSHOTS",
+      "classification": "PENDING VERIFICATION",
+      "description": "Genuine, publication-approved screenshots for Uruu OS, Site Guard AI and Shadowroot OS have not been supplied."
+    },
+    {
+      "id": "CLIENT-CASE-STUDIES",
+      "classification": "PENDING VERIFICATION",
+      "description": "Only client names are currently authorized; scope, status, screenshots and outcomes remain unpublished."
+    },
+    {
+      "id": "FOUNDER-PORTRAIT",
+      "classification": "PENDING VERIFICATION",
+      "description": "Identity and public caption approval pending; image is not used."
+    }
+  ]
+}

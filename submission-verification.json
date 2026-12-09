@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "Lost acknowledgement + safe browser retry produce one durable OS record and matching receipt",
+    "Consent required before send",
+    "Contact and untrusted brief preserved as text",
+    "Operator can review and change enquiry status",
+    "OS outage keeps brief and app alternatives; recovery saves Academy interest",
+    "Mobile receipt has no horizontal overflow",
+    "Source files/secrets remain inaccessible; cross-origin submissions rejected",
+    "No browser runtime errors"
+  ],
+  "receipts": [
+    "SR-2F374D8F-A7E5-48A6-BB32-BB232BA9A37C"
+  ],
+  "signedRequests": 3,
+  "transport": "HTTP adapter invokes the OS route handler against real PostgreSQL; no Supabase browser login configured"
+}

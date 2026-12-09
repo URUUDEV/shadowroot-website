@@ -1,0 +1,91 @@
+{
+  "version": "3.0.0",
+  "originalsChecked": 21,
+  "result": "passed",
+  "checks": [
+    {
+      "file": "architecture.webp",
+      "unchanged": true
+    },
+    {
+      "file": "brand-sculpture.webp",
+      "unchanged": true
+    },
+    {
+      "file": "controlled-intelligence.webp",
+      "unchanged": true
+    },
+    {
+      "file": "engineering-systems.webp",
+      "unchanged": true
+    },
+    {
+      "file": "favicon.svg",
+      "unchanged": true
+    },
+    {
+      "file": "icon-automation.svg",
+      "unchanged": true
+    },
+    {
+      "file": "icon-business-email.svg",
+      "unchanged": true
+    },
+    {
+      "file": "icon-development.svg",
+      "unchanged": true
+    },
+    {
+      "file": "icon-hosting.svg",
+      "unchanged": true
+    },
+    {
+      "file": "icon-security.svg",
+      "unchanged": true
+    },
+    {
+      "file": "learning-path.svg",
+      "unchanged": true
+    },
+    {
+      "file": "root-system.svg",
+      "unchanged": true
+    },
+    {
+      "file": "security-boundaries.webp",
+      "unchanged": true
+    },
+    {
+      "file": "shadowroot-emblem.png",
+      "unchanged": true
+    },
+    {
+      "file": "shadowroot-wordmark.png",
+      "unchanged": true
+    },
+    {
+      "file": "social-share.jpg",
+      "unchanged": true
+    },
+    {
+      "file": "studio-concept.webp",
+      "unchanged": true
+    },
+    {
+      "file": "virtual-ink-brand.png",
+      "unchanged": true
+    },
+    {
+      "file": "virtual-ink-brand.webp",
+      "unchanged": true
+    },
+    {
+      "file": "virtual-ink-experience.png",
+      "unchanged": true
+    },
+    {
+      "file": "virtual-ink-experience.webp",
+      "unchanged": true
+    }
+  ]
+}

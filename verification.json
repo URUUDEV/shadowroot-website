@@ -1,0 +1,116 @@
+{
+  "result": "passed",
+  "version": "3.0.0",
+  "pages": 23,
+  "routeModeLayouts": 156,
+  "homeWidths": [
+    320,
+    360,
+    390,
+    560,
+    768,
+    1024,
+    1101,
+    1440,
+    1920
+  ],
+  "checks": [
+    "All routes in Professional and Explorer at mobile/tablet/desktop widths",
+    "Mode persistence and reset",
+    "Local progress records only real explored areas",
+    "All eight ecosystem nodes and diagram/list views",
+    "All six mission mappings",
+    "All public terminal commands and command shortcuts",
+    "Unknown and injected terminal input stays inert",
+    "Terminal Escape, focus restoration and editable-field shortcut guard",
+    "Seven-stage enquiry, validation, review and actual app handoff",
+    "Draft download, safe text output and clipboard success/denial",
+    "Mode change preserves inline enquiry answers and step",
+    "Names-only project dossiers",
+    "Four proposed Academy skill modules",
+    "Academy context preselection",
+    "Workflow demonstration",
+    "Mobile navigation and static map fallback",
+    "Reduced-motion static rendering",
+    "Storage-denied graceful fallback",
+    "Source isolation, no POST endpoint and security headers",
+    "No browser errors, CSP errors or external network requests"
+  ],
+  "performance": {
+    "environment": "Local loopback Chromium synthetic measurements; not production Core Web Vitals",
+    "samples": [
+      {
+        "mode": "professional",
+        "domContentLoadedMs": 51,
+        "loadMs": 55,
+        "resourceRequests": 16,
+        "transferredBytes": 906668
+      },
+      {
+        "mode": "professional",
+        "domContentLoadedMs": 44,
+        "loadMs": 133,
+        "resourceRequests": 16,
+        "transferredBytes": 906668
+      },
+      {
+        "mode": "professional",
+        "domContentLoadedMs": 44,
+        "loadMs": 49,
+        "resourceRequests": 16,
+        "transferredBytes": 906668
+      },
+      {
+        "mode": "explorer",
+        "domContentLoadedMs": 49,
+        "loadMs": 151,
+        "resourceRequests": 15,
+        "transferredBytes": 693348
+      },
+      {
+        "mode": "explorer",
+        "domContentLoadedMs": 46,
+        "loadMs": 51,
+        "resourceRequests": 15,
+        "transferredBytes": 693348
+      },
+      {
+        "mode": "explorer",
+        "domContentLoadedMs": 46,
+        "loadMs": 51,
+        "resourceRequests": 15,
+        "transferredBytes": 693348
+      }
+    ]
+  },
+  "externalMessagesSent": 0,
+  "liveMonitoring": false,
+  "directSubmission": "Not configured; visitor sends through existing WhatsApp/email channels",
+  "localFilePreview": {
+    "browser": "Chromium",
+    "result": "passed",
+    "navigation": "Home to Contact preserves Explorer mode",
+    "storage": "Local presentation preference retained"
+  },
+  "originalAssetIntegrity": {
+    "result": "passed",
+    "unchangedOriginals": 21
+  },
+  "finalVisualReview": {
+    "result": "reviewed",
+    "views": [
+      "Professional homepage",
+      "Explorer homepage",
+      "Ecosystem diagram and mobile list",
+      "Public terminal",
+      "Service overview and detail",
+      "Client dossier archive",
+      "Labs and Virtual Ink",
+      "Proposed Academy skill path",
+      "Contact",
+      "Seven-stage project setup"
+    ],
+    "before": "preview-before-v2.png",
+    "after": "preview-professional.png"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-09",
+  "project": "shadowrootsec-5679/shadowroot-website",
+  "projectId": "prj_RX4MaJbogLMVZ6Y9wYpxlHIT9BQ7",
+  "deploymentId": "dpl_4WaVp5m7UyKKQDoRuNQisTtTQ2ch",
+  "url": "https://shadowroot-website.vercel.app",
+  "deploymentUrl": "https://shadowroot-website-x6tfrl1et-shadowrootsec-5679.vercel.app",
+  "vercelStatus": "READY",
+  "cloudBuild": "passed; 23 static pages and 2 Node.js functions",
+  "functions": [
+    "/api/submissions",
+    "/api/submissions/token"
+  ],
+  "localChecks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "tests": 19
+  },
+  "productionEnvironmentConfigured": [
+    "SITE_ORIGIN",
+    "SITE_URL"
+  ],
+  "submissionActivation": "Real SHADOWROOT_OS_BASE_URL and SHADOWROOT_WEBSITE_INTAKE_SECRET still required; no placeholders deployed",
+  "liveHttpAndBrowserVerification": "Inconclusive: public CDN connection timed out from this environment. Deployment state and cloud build verified through authenticated Vercel API.",
+  "privacy": "Environment/OIDC files, docs, tests and screenshots excluded from source upload; only dist/ and bundled API functions form the public deployment"
+}

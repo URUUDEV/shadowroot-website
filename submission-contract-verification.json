@@ -1,0 +1,18 @@
+{
+  "version": "3.2.0",
+  "date": "2026-12-08",
+  "checks": [
+    "All four enquiry types complete through the preserved seven-stage form",
+    "Accessible required permission, loading, focus and reference confirmations",
+    "Professional desktop and Explorer mobile layouts have no overflow",
+    "Exact endpoint, signature over transmitted bytes, whole-second timestamp and matching server UUID verified",
+    "Source path excludes query data; bounded UTM values map correctly",
+    "Upstream failure shows generic error and keeps draft and contact alternatives",
+    "HTTP-only signed retry cookie preserves the server key; 200 duplicate without reference is accepted without inventing one",
+    "Private configuration, source, dependencies and lockfile inaccessible from public HTTP/export",
+    "No browser or Content Security Policy errors"
+  ],
+  "records": 5,
+  "signedRequests": 6,
+  "target": "Controlled HTTP test receiver that validates the supplied OS contract; live OS environment remains unconfigured"
+}

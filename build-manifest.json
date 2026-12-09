@@ -1,0 +1,117 @@
+[
+  {
+    "route": "",
+    "file": "index.html",
+    "title": "Engineer. Secure. Evolve."
+  },
+  {
+    "route": "services",
+    "file": "services/index.html",
+    "title": "Services"
+  },
+  {
+    "route": "services/software-engineering",
+    "file": "services/software-engineering/index.html",
+    "title": "Software Engineering"
+  },
+  {
+    "route": "services/cybersecurity",
+    "file": "services/cybersecurity/index.html",
+    "title": "Security-first Engineering"
+  },
+  {
+    "route": "services/ai-automation",
+    "file": "services/ai-automation/index.html",
+    "title": "AI & Automation"
+  },
+  {
+    "route": "services/cloud-infrastructure",
+    "file": "services/cloud-infrastructure/index.html",
+    "title": "Cloud & Infrastructure"
+  },
+  {
+    "route": "services/consulting-creative",
+    "file": "services/consulting-creative/index.html",
+    "title": "Consulting & Creative"
+  },
+  {
+    "route": "about",
+    "file": "about/index.html",
+    "title": "Company & approach"
+  },
+  {
+    "route": "work",
+    "file": "work/index.html",
+    "title": "Engagements & exploration"
+  },
+  {
+    "route": "labs",
+    "file": "labs/index.html",
+    "title": "Shadowroot Labs"
+  },
+  {
+    "route": "labs/virtual-ink",
+    "file": "labs/virtual-ink/index.html",
+    "title": "Virtual Ink — In development"
+  },
+  {
+    "route": "labs/uruu-os",
+    "file": "labs/uruu-os/index.html",
+    "title": "Uruu OS — In development"
+  },
+  {
+    "route": "labs/site-guard-ai",
+    "file": "labs/site-guard-ai/index.html",
+    "title": "Site Guard AI — Research & development"
+  },
+  {
+    "route": "labs/shadowroot-os",
+    "file": "labs/shadowroot-os/index.html",
+    "title": "Shadowroot OS — Foundation stage"
+  },
+  {
+    "route": "academy",
+    "file": "academy/index.html",
+    "title": "Shadowroot Academy"
+  },
+  {
+    "route": "academy/programmes/secure-builder-foundations",
+    "file": "academy/programmes/secure-builder-foundations/index.html",
+    "title": "Secure Builder Foundations"
+  },
+  {
+    "route": "trust",
+    "file": "trust/index.html",
+    "title": "Trust & responsibility"
+  },
+  {
+    "route": "contact",
+    "file": "contact/index.html",
+    "title": "Contact"
+  },
+  {
+    "route": "start-a-project",
+    "file": "start-a-project/index.html",
+    "title": "Start a project"
+  },
+  {
+    "route": "privacy",
+    "file": "privacy/index.html",
+    "title": "Privacy information"
+  },
+  {
+    "route": "terms",
+    "file": "terms/index.html",
+    "title": "Website information"
+  },
+  {
+    "route": "security/disclosure",
+    "file": "security/disclosure/index.html",
+    "title": "Report a security concern"
+  },
+  {
+    "route": "explore",
+    "file": "explore/index.html",
+    "title": "Explore the Shadowroot ecosystem"
+  }
+]

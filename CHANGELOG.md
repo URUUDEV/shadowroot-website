@@ -1,0 +1,29 @@
+# Changelog
+
+## 3.0.0 — 7 December 2026
+
+- Added Professional/Explorer presentation modes, local preference/reset controls and genuine exploration progress.
+- Added a public ecosystem guide, eight-node diagram/list, mission presentation and an allowlisted navigation terminal.
+- Expanded enquiries to seven transparent stages while preserving WhatsApp/email handoff.
+- Added names-only project dossiers and a proposed Academy skill path without fabricated results.
+- Unified graphite/cyan tokens, asset framing, responsive grids and restrained SVG motion.
+- Preserved original asset bytes, optimized brand display variants, replaced inconsistent decorative compositions and created matching social artwork.
+- Limited preview/export assets to those actually referenced by public pages.
+- Documented art direction, asset classifications, provenance, generation, colour, spacing, motion, visual QA and actual local measurements.
+
+
+## 2.0.0 — 7 December 2026
+
+- Expanded the existing site into 22 generated static pages without replacing its accepted visual direction.
+- Added the supplied Shadowroot wordmark, service illustrations and icons; optimized Virtual Ink artwork; created an Academy vector visual.
+- Added structured source content, development status boundaries and conservative publication metadata.
+- Added service detail pages, Labs, Virtual Ink, Uruu OS, Site Guard AI, Shadowroot OS, Academy, programme, Trust and company/process content.
+- Added the six-path solution finder and five-step project/Academy brief, with review, references, copy/download and WhatsApp/email drafts.
+- Added Services navigation, mobile focus management, active page styling and a fuller footer.
+- Preserved the root illustration, original headline, contact channels, reduced-motion behavior and workflow demonstration.
+- Added a public-only static export, route-aware preview server, security headers and source-file isolation.
+- Tested pages, interactions and responsive layouts; captured desktop/mobile and section screenshots.
+
+## 1.0.0
+
+Initial approved single-page design, contact brief and local preview.

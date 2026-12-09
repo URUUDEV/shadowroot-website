@@ -1,0 +1,25 @@
+# Shadowroot art direction — version 3
+
+## One environment
+
+The current direction adopts the requested graphite, cyan and silver environment while retaining Shadowroot's supplied wordmark, editorial typography, signature root sculpture, service content and enquiry channels. Professional and Explorer are presentations of the same site, not separate identities.
+
+The new headline is **Engineer. Secure. Evolve.** The existing foundation message remains in the studio narrative and footer. The root sculpture represents connected foundations; its emblem control leads to the real public ecosystem guide.
+
+Professional Mode is the default. It keeps conventional labels, navigation and business actions. Explorer adds objective identifiers, a map on the homepage, a public terminal, gentle network motion and a local exploration record. Every gamified action has an understandable business equivalent. Legal, contact, commercial and privacy information remain straightforward.
+
+## Visual decisions
+
+- Use a continuous graphite canvas and controlled tonal variations. Former light blocks are brought into this environment.
+- Use one cyan accent for navigation, selection and calls to action. Reserve semantic colours for real states.
+- Keep the supplied logo and product design colours unchanged. Virtual Ink's bright screens sit inside shared dark frames; they are clearly labelled product concepts.
+- Grade owned decorative imagery through non-destructive CSS. Preserve source files and hashes.
+- Replace the warm architectural scene and lifestyle concept image in current compositions with a related geometric systems illustration. Originals remain archived.
+- Use the same thin geometric icons, local typography, material family, gutters and motion timings across pages.
+- Avoid fictional security telemetry, fake client outcomes, classified-mission language and simulated learner completion.
+
+## Reference family
+
+Brushed graphite modules, subdued reflective surfaces, translucent boundaries, precise connected nodes, restrained cyan light and negative space. The original root, supplied modular service illustrations, Academy learning tiers and new systems diagram belong to this family. The social graphic uses the same logo, colour, type and geometry.
+
+The public archive still contains only the client information the owner approved. Genuine product screenshots not supplied remain pending; conceptual imagery is not a substitute for proof of functionality.

@@ -1,0 +1,39 @@
+# Asset register
+
+Reviewed 7 December 2026. Original image bytes are preserved; see `docs/original-asset-integrity.json` (21 original assets checked). `docs/asset-register.json` records identifiers, source, owner, licence context, publication basis, intended use, dimensions, hashes, visual classification and review status.
+
+| File | Audit classification | Export | Treatment |
+| --- | --- | --- | --- |
+| architecture.webp | REQUIRES REPLACEMENT | Source only | Original retained. Replaced in current public compositions; excluded from the public export when unused. |
+| brand-sculpture.webp | REQUIRES VISUAL ADAPTATION | Used | Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment. |
+| controlled-intelligence.webp | REQUIRES VISUAL ADAPTATION | Used | Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment. |
+| engineering-systems.webp | REQUIRES VISUAL ADAPTATION | Used | Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment. |
+| favicon.svg | REQUIRES REPLACEMENT | Source only | Original retained. Replaced in current public compositions; excluded from the public export when unused. |
+| icon-automation.svg | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+| icon-business-email.svg | APPROVED | Source only | Integrated with the shared frame and semantic theme. |
+| icon-development.svg | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+| icon-hosting.svg | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+| icon-security.svg | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+| learning-path.svg | REQUIRES VISUAL ADAPTATION | Used | Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment. |
+| root-system.svg | REQUIRES VISUAL ADAPTATION | Used | Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment. |
+| security-boundaries.webp | REQUIRES VISUAL ADAPTATION | Used | Original retained. Non-destructive CSS grading aligns Shadowroot-owned decorative art to the cyan environment. |
+| shadowroot-emblem-ui.webp | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+| shadowroot-emblem.png | REQUIRES OPTIMIZATION | Used | Original retained. Optimized display variants are used without changing brand or product colours. |
+| shadowroot-favicon.png | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+| shadowroot-wordmark-ui.webp | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+| shadowroot-wordmark.png | REQUIRES OPTIMIZATION | Source only | Original retained. Optimized display variants are used without changing brand or product colours. |
+| social-share.jpg | REQUIRES REPLACEMENT | Source only | Original retained. Replaced in current public compositions; excluded from the public export when unused. |
+| social-v3.png | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+| social-v3.svg | APPROVED | Source only | Integrated with the shared frame and semantic theme. |
+| studio-concept.webp | REQUIRES REPLACEMENT | Source only | Original retained. Replaced in current public compositions; excluded from the public export when unused. |
+| system-architecture.svg | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+| virtual-ink-brand.png | REQUIRES OPTIMIZATION | Source only | Original retained. Optimized display variants are used without changing brand or product colours. |
+| virtual-ink-brand.webp | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+| virtual-ink-experience.png | REQUIRES OPTIMIZATION | Source only | Original retained. Optimized display variants are used without changing brand or product colours. |
+| virtual-ink-experience.webp | APPROVED | Used | Integrated with the shared frame and semantic theme. |
+
+## Pending and excluded material
+
+Actual product screenshots for Uruu OS, Site Guard AI and Shadowroot OS remain **PENDING VERIFICATION**. Client case studies beyond the three approved names remain **PENDING VERIFICATION**. The portrait is held pending identity/caption confirmation. No invented screenshots or results replace these gaps.
+
+The old architecture/room imagery, old share graphic and original root favicon are retained as source history but replaced in the current visual compositions. Original client and product colours are preserved. No random internet images were downloaded. “APPROVED” describes suitability for this reviewed build; it does not assert independently verified third-party rights.

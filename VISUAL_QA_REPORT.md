@@ -1,0 +1,46 @@
+# Visual and interaction QA — version 3
+
+## Review scope
+
+The site was reviewed as a whole in Professional and Explorer presentations. Evidence includes full-page homepage, ecosystem, service, project archive, Labs/product, Academy and contact captures, plus mobile views. Original version-two media is preserved in the work backup and the earlier archive for comparison.
+
+The latest executed functional results and local performance samples are in `verification.json`. They are browser results, not assumed passes. The full browser sweep covers every route in both modes at mobile, tablet and desktop sizes, with additional homepage widths from 320px to 1920px.
+
+## Visual findings and decisions
+
+- The previous light section backgrounds created unrelated visual blocks. They now transition through one graphite environment.
+- Original product colours are preserved and surrounded by shared dark frames.
+- Warm lifestyle/architecture imagery no longer leads the current compositions. A related technical SVG replaces it; originals are retained.
+- Owned decorative art shares a restrained cyan rendering treatment. Logos and genuine product screens are excluded from this grading.
+- Explorer controls initially floated over text. They now occupy a real navigation row.
+- A tablet resizing check found width transitions on map buttons. Restricting transition properties resolved that layout defect.
+- The mobile map is a readable list with the same areas and links; no shrunken desktop HUD is required.
+- The Academy tree explains a proposed curriculum rather than displaying fictional learner achievements.
+- The archive shows only approved client names and explains that fuller details await review.
+
+## Verified behavior
+
+Mode switching, persistence/reset, real local exploration records, eight map nodes, list/diagram alternatives, six objective mappings, the public command allowlist, safe unknown input, keyboard dismissal/focus restoration, seven enquiry stages, validation, draft review/handoff, clipboard fallback, downloads, Academy context and the existing workflow demonstration are covered by the browser harness. It also checks denied storage, reduced motion, source isolation, CSP, unsupported POST and absence of external browser requests.
+
+## Performance interpretation
+
+Six unthrottled local loopback Chromium samples are recorded for DOM ready, load timing and transferred resources. They are not production Core Web Vitals or a Lighthouse score. Different lazy-loading positions can change which images load initially in each presentation, so the samples are not evidence that one mode is inherently faster.
+
+## Remaining boundaries
+
+No independent accessibility certification, production security audit, verified email delivery, live WhatsApp account test or public deployment is claimed. Server enquiry collection is still unconfigured. Genuine screenshots and approved capability details for the other Labs projects remain pending; no fabricated replacements were introduced.
+
+## Final executed evidence
+
+- 23 routes in both modes; 156 responsive route/mode/width checks.
+- Homepage checked at 320, 360, 390, 560, 768, 1024, 1101, 1440, 1920px.
+- Local-file Home → Contact navigation also retained Explorer mode in the tested Chromium browser.
+- All 21 pre-existing asset files passed the original-byte integrity comparison.
+- Before: `preview-before-v2.png`. After: `preview-professional.png` and `preview-explorer.png`.
+
+| Presentation | Local median DOM ready | Local median load |
+| --- | --- | --- |
+| professional | 44ms | 55ms |
+| explorer | 46ms | 51ms |
+
+These are three samples per presentation on local loopback without production-network throttling. They do not establish field Core Web Vitals or comparative production performance.
