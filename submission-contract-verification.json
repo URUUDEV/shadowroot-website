@@ -1,6 +1,6 @@
 {
-  "version": "3.7.0",
-  "date": "2026-12-09",
+  "version": "3.8.0",
+  "date": "2026-12-15",
   "checks": [
     "All four enquiry types complete through the compact three-stage form",
     "Accessible required permission, loading, focus and reference confirmations",

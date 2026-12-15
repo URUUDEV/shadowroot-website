@@ -1,0 +1,34 @@
+[
+  {
+    "file": "sankofa-display-latin-ext.woff2",
+    "family": "Sankofa Display",
+    "subset": "latin-ext",
+    "source": "https://fonts.gstatic.com/s/sankofadisplay/v2/Ktk1ALSRd4LucUDghJ2rTqXOoh3HHqOYZY8.woff2",
+    "bytes": 71872,
+    "sha256": "cb1b7862ec6fe34ce97fac5cac650dc2650b515928481322d84e83d01f13ce96"
+  },
+  {
+    "file": "sankofa-display-latin.woff2",
+    "family": "Sankofa Display",
+    "subset": "latin",
+    "source": "https://fonts.gstatic.com/s/sankofadisplay/v2/Ktk1ALSRd4LucUDghJ2rTqXOoh3HEKOY.woff2",
+    "bytes": 46080,
+    "sha256": "adfadeface714fe04eccac80d549cbb75448a51dccaa4871fbe23812f190fd60"
+  },
+  {
+    "file": "ubuntu-sans-latin-ext.woff2",
+    "family": "Ubuntu Sans",
+    "subset": "latin-ext",
+    "source": "https://fonts.gstatic.com/s/ubuntusans/v4/co3VmWd6mSRtB7_9UaLWwJnCq5ALePfPu1tPcW2d5zaGxjY.woff2",
+    "bytes": 48500,
+    "sha256": "6dbc809e2d4bcfd83ce69eb2d5187f8174437b01767ee7ccb4a4b538a3c625fd"
+  },
+  {
+    "file": "ubuntu-sans-latin.woff2",
+    "family": "Ubuntu Sans",
+    "subset": "latin",
+    "source": "https://fonts.gstatic.com/s/ubuntusans/v4/co3VmWd6mSRtB7_9UaLWwJnCq5ALePfPu1tPcW2d6TaG.woff2",
+    "bytes": 38052,
+    "sha256": "8f34f6aeb6d02bae33e841c33848bfa689216f4323149d8471dc19c55ec8f2be"
+  }
+]

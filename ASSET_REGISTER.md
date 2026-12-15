@@ -38,8 +38,12 @@ Reviewed 7 December 2026. Original image bytes are preserved; see `docs/original
 | --- | --- | --- | --- |
 | cloud-foundations.svg | Original artwork for this refresh | Used | Graphite modules and cyan connections; decorative concept, not a product screenshot. |
 | strategy-pathways.svg | Original artwork for this refresh | Used | Graphite decision planes and cyan path; decorative concept, not client results. |
-| manrope-variable.ttf | Google Fonts / Manrope project | Used | Self-hosted variable font, OFL. Source and complete licence recorded in docs/COMPACT-REFRESH.md. |
-| manrope-license.txt | Manrope OFL licence, preserved verbatim | Used | Distributed alongside the font. |
+| manrope-variable.ttf | Google Fonts / Manrope project | Historical | Replaced by Ubuntu Sans in 3.8; no longer preloaded or included in public output. |
+| manrope-license.txt | Manrope OFL licence, preserved verbatim | Historical | Kept with original source font. |
+| ubuntu-sans-latin.woff2 / ubuntu-sans-latin-ext.woff2 | Google Fonts / Canonical Ubuntu Sans | Used | Unmodified Google Fonts WOFF2 subsets, variable weight 100–800. Self-hosted; 86,552 bytes combined. |
+| ubuntu-sans-license.txt | Ubuntu Font Licence 1.0 | Used | Preserved verbatim and distributed with the font files. |
+| sankofa-display-latin.woff2 / sankofa-display-latin-ext.woff2 | Batsirai Madzonga / Sankofa Display project, Google Fonts | Used | Unmodified WOFF2 subsets, weight 400. Short hero accent; 117,952 bytes combined. |
+| sankofa-display-license.txt | Sankofa Display SIL OFL 1.1 | Used | Preserved verbatim and distributed with the font files. |
 
 Virtual Ink preview modes crop the existing image at presentation time; its source bytes and colours are unchanged. A full-size view preserves access to the complete board.
 

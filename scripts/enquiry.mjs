@@ -46,8 +46,14 @@ export function renderDiscovery(p, inline = false) {
         <div class="brief-preview" data-brief-preview tabindex="0" role="region" aria-label="Your draft enquiry"></div>
         <label class="enquiry-consent"><input type="checkbox" name="consent" required><span class="consent-copy">I agree that Shadowroot may store this brief and contact me about my enquiry. <a href="${p.link('privacy')}">Privacy information</a>.</span></label>
         <div class="send-options"><h3 class="sr-only" data-send-legend>Choose how to send</h3><p class="review-intro" data-send-intro>Your brief is ready. Choose WhatsApp or email below, then review and send it in your app.</p>
-          <button type="button" class="button button-lime" data-submit-enquiry hidden disabled>Send enquiry to Shadowroot</button><button type="button" class="inline-button" data-check-online hidden>Check online sending</button>
-          <p class="submission-status" data-submission-status role="status" aria-live="polite" tabindex="-1"></p><p class="field-help" data-submit-help hidden>You’ll see a receipt here once your enquiry has been saved.</p>
+          <div class="os-intake-option" data-os-intake-option hidden>
+            <div class="os-intake-heading"><svg class="os-intake-mark" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 7h17l7 7v19H8V7Z" stroke="currentColor" stroke-width="1.5"/><path d="M25 7v8h7M13 20h14M13 25h9M13 30h5" stroke="currentColor" stroke-width="1.5"/></svg><div><span class="eyebrow">DIRECT TO OUR TEAM</span><h3>Submit to Shadowroot OS</h3></div></div>
+            <p>Send your brief to our private enquiry workspace for the Shadowroot team to review. No account needed.</p>
+            <button type="button" class="button button-lime" data-submit-enquiry aria-describedby="os-intake-help" hidden disabled>Submit to Shadowroot OS <span aria-hidden="true">↗</span></button>
+            <p class="field-help" id="os-intake-help" data-submit-help hidden>You’ll receive a reference here after Shadowroot OS confirms your enquiry has been saved.</p>
+          </div>
+          <button type="button" class="inline-button" data-check-online hidden>Check online sending</button>
+          <p class="submission-status" data-submission-status role="status" aria-live="polite" tabindex="-1"></p>
           <p class="draft-handoff-reference" data-handoff-reference></p>
           <div class="brief-result-actions"><a class="button button-lime" data-brief-whatsapp href="https://wa.me/${company.whatsapp}" target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a><a class="button button-outline" data-brief-email href="mailto:${company.email}">Open email draft</a><button class="inline-button" type="button" data-download-brief>Download your brief</button><button class="inline-button" type="button" data-copy-brief>Copy your brief</button></div>
           <p class="form-note">Your app opens a draft for you to send. A draft reference is not a receipt. If the full draft does not open, copy or download it.</p>

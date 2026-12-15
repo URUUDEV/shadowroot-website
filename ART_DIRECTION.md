@@ -10,6 +10,8 @@ Professional Mode is the default. It keeps conventional labels, navigation and b
 
 ## Visual decisions
 
+Version 3.8 introduces a contemporary African-inspired typographic accent at the owner's request. Sankofa Display is used for the short hero emphasis, with Ubuntu Sans for readable longer headings, copy and controls. A restrained warm metallic line and original geometric ticks complement the graphite/cyan identity. This is a specific type-led direction, not a claim to represent all African visual cultures. Supplied logos and product artwork remain intact.
+
 - Use a continuous graphite canvas and controlled tonal variations. Former light blocks are brought into this environment.
 - Use one cyan accent for navigation, selection and calls to action. Reserve semantic colours for real states.
 - Keep the supplied logo and product design colours unchanged. Virtual Ink's bright screens sit inside shared dark frames; they are clearly labelled product concepts.

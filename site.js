@@ -29,9 +29,9 @@
   function showAvailability(state){
     availability=state;const online=state==='online',checking=state==='checking';
     $('[data-availability]',discovery).dataset.availability=state;
-    $('[data-availability-note]',discovery).textContent=checking?'Checking your sending options…':online?'Send your enquiry here, or choose WhatsApp or email.':state==='direct'?'Online sending is unavailable right now. You can prepare your brief and send it through WhatsApp or email.':'Online sending could not be checked. You can still prepare your brief and use WhatsApp or email.';
+    $('[data-availability-note]',discovery).textContent=checking?'Checking your sending options…':online?'Submit your brief to Shadowroot OS for team review, or choose WhatsApp or email.':state==='direct'?'Online sending is unavailable right now. You can prepare your brief and send it through WhatsApp or email.':'Online sending could not be checked. You can still prepare your brief and use WhatsApp or email.';
     const button=$('[data-submit-enquiry]',discovery),retry=$('[data-check-online]',discovery);
-    if(!received){button.hidden=!online&&!sending;button.disabled=checking||!online||sending;retry.hidden=online;retry.disabled=checking;retry.textContent=checking?'Checking sending options…':'Check online sending';$('[data-submit-help]',discovery).hidden=!online;$('[data-send-legend]',discovery).textContent=online?'Send your enquiry':'Choose how to send';$('[data-send-intro]',discovery).textContent=online?'Your brief is ready. Send it here for review, or continue through your preferred app.':'Your brief is ready. Choose WhatsApp or email below, then review and send it in your app.';}
+    if(!received){$('[data-os-intake-option]',discovery).hidden=!online&&!sending;button.hidden=!online&&!sending;button.disabled=checking||!online||sending;retry.hidden=online;retry.disabled=checking;retry.textContent=checking?'Checking sending options…':'Check online sending';$('[data-submit-help]',discovery).hidden=!online;$('[data-send-legend]',discovery).textContent=online?'Submit to Shadowroot OS or use your app':'Choose how to send';$('[data-send-intro]',discovery).textContent=online?'Choose how you’d like your enquiry to reach us.':'Your brief is ready. Choose WhatsApp or email below, then review and send it in your app.';}
   }
   async function refreshAvailability(){
     if(checkingAvailability)return checkingAvailability;
@@ -73,7 +73,7 @@
     if(!form.elements.consent.checked){showStep(reviewStep);form.elements.consent.reportValidity();return;}
     const payload=submissionBody();
     if(payload.message.length>5000){status.dataset.state='error';status.textContent='Please shorten the brief to 5,000 characters in total.';status.focus();return;}
-    sending=true;button.disabled=true;back.disabled=true;form.setAttribute('aria-busy','true');button.textContent='Sending…';status.dataset.state='sending';status.textContent='Connecting securely. Please keep this page open.';
+    sending=true;button.disabled=true;back.disabled=true;form.setAttribute('aria-busy','true');button.textContent='Submitting to Shadowroot OS…';status.dataset.state='sending';status.textContent='Sending your enquiry for team review. Please keep this page open.';
     try{
       if(!token||Date.now()-tokenLoaded>3_300_000)await loadToken();
       const wait=1600-(Date.now()-tokenLoaded);if(wait>0)await new Promise(resolve=>setTimeout(resolve,wait));
@@ -81,14 +81,14 @@
       const response=await fetch('/api/submissions',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(payload),signal:AbortSignal.timeout(18_000)});
       const result=await response.json();
       if(!response.ok||result.ok!==true){
-        if(response.status===400&&result.fields&&typeof result.fields==='object'){markFieldErrors(result.fields);button.textContent='Send enquiry to Shadowroot';status.dataset.state='error';status.textContent='Please check your enquiry details.';return;}
+        if(response.status===400&&result.fields&&typeof result.fields==='object'){markFieldErrors(result.fields);button.textContent='Submit to Shadowroot OS';status.dataset.state='error';status.textContent='Please check your enquiry details.';return;}
         throw Error(genericError);
       }
       if(result.reference!==undefined&&!/^SUB-[A-Za-z0-9-]{1,120}$/.test(result.reference))throw Error(genericError);
       received=true;status.dataset.state='received';
       const confirmation=result.reference?'Reference: '+result.reference:result.submissionId?'Confirmation ID: '+result.submissionId:'';
-      status.textContent='Enquiry received. Thank you.'+(confirmation?'\n'+confirmation:'')+'\nThe Shadowroot team will review your enquiry and respond using your contact details.';
-      button.textContent='Enquiry received';back.hidden=true;$('[data-submit-help]',discovery).hidden=true;$('.wizard-privacy',discovery).firstChild.textContent='Your enquiry has been sent to the Shadowroot team. ';if(confirmation)briefText=confirmation+'\n\n'+briefText;$('[data-send-intro]',discovery).textContent='Your enquiry has been received by Shadowroot.';status.focus({preventScroll:true});
+      status.textContent='Enquiry received by Shadowroot OS. Thank you.'+(confirmation?'\n'+confirmation:'')+'\nThe Shadowroot team will review your enquiry and respond using your contact details.';
+      button.textContent='Submitted to Shadowroot OS';$('[data-os-intake-option]',discovery).dataset.state='received';$('.os-intake-heading h3',discovery).textContent='Received by Shadowroot OS';back.hidden=true;$('[data-submit-help]',discovery).hidden=true;$('.wizard-privacy',discovery).firstChild.textContent='Your enquiry has been saved in Shadowroot OS for our team to review. ';if(confirmation)briefText=confirmation+'\n\n'+briefText;$('[data-send-intro]',discovery).textContent='Your enquiry has been received by Shadowroot OS.';status.focus({preventScroll:true});
     }catch{status.dataset.state='error';status.textContent=genericError+' Your brief is still here. WhatsApp and email are also available.';button.textContent='Retry submission';token='';status.focus({preventScroll:true});}
     finally{sending=false;button.disabled=received||availability!=='online';back.disabled=false;form.setAttribute('aria-busy','false');}
   });

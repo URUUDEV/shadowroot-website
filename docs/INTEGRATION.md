@@ -1,10 +1,18 @@
 # Public website → Shadowroot OS intake
 
-Version 3.3 · 9 December 2026. This replaces the earlier version 3.1 draft/receipt protocol on the website. The owner-provided OS contract is the integration target; no OS source or database changes are made by this website release.
+Contract introduced in version 3.3; website version 3.8 updates the submission presentation and typography. Live API delivery was verified on 15 December 2026 with version 3.7. The owner-provided OS contract remains unchanged; the website has no direct database access.
+
+Version 3.8 explicitly labels the online option **Submit to Shadowroot OS**, explains the private team-review workspace, and links to the shared form from the contact page. Loading, validation, receipt and retry states use the same contract. Offline/unknown availability still preserves manual contact; a status check is not an upstream health guarantee.
+
+## Current activation evidence
+
+One clearly labelled synthetic general enquiry submitted through the public website's status, timed token and POST flow returned HTTP 201 with reference `SUB-610907BA-1FCB-4DA0-904B-D0995C2A644B`. Website commit `1d469e12e6c5a909a56cebba92db0feb613735e6` and OS commit `10b90539999581917c97cccf145f2dfdf949b829` were Ready. The check ran from a temporary Vercel Sandbox because this workstation's network still times out on `*.vercel.app`; the sandbox was stopped and deleted. No secrets or protection bypass were needed by the probe. An unsigned OS POST returned 401 and the operator dashboard redirected to login.
+
+This confirms live website-to-OS API acceptance. On 15 December 2026 the owner replied "confirmed successfully" after the request to locate this reference in the OS inbox, closing the intake verification task. Codex did not independently inspect the authenticated dashboard. Triage ownership, test-record archiving, live duplicate replay, notifications and other-category live submissions were not separately confirmed.
 
 ## Request path and isolation
 
-Browser forms use only the website origin: POST /api/submissions. The existing seven-stage form is shared across the website and now supports GENERAL_INQUIRY, SECURITY_ASSESSMENT, INCIDENT_RESPONSE and PARTNERSHIP. Academy interest remains a general enquiry with its programme context in the subject/message. Styling, Professional/Explorer modes and manual WhatsApp/email alternatives are preserved.
+Browser forms use only the website origin: POST /api/submissions. The three-stage form is shared across the website and supports GENERAL_INQUIRY, SECURITY_ASSESSMENT, INCIDENT_RESPONSE and PARTNERSHIP. Academy interest remains a general enquiry with its programme context in the subject/message. Styling, Professional/Explorer modes and manual WhatsApp/email alternatives are preserved.
 
 The private Node handler validates with Zod, checks same origin, JSON/body bounds, permission to contact, a hidden honeypot, a timed signed form token and IP rate limits. It then POSTs only to the configured SHADOWROOT_OS_BASE_URL + /api/v1/intake/website-submissions. The website has no PostgreSQL, Drizzle, Supabase or service-role dependency or access path. Shadowroot OS alone selects the internal tenant; tenantId is rejected in incoming form objects and never forwarded.
 
@@ -16,9 +24,9 @@ Install pinned dependencies with npm ci. Copy .env.example to a private .env and
 - SHADOWROOT_OS_BASE_URL: the OS origin, without a trailing slash or path.
 - SHADOWROOT_WEBSITE_INTAKE_SECRET: the shared secret as 64 hexadecimal characters. It is used as the configured string by createHmac, not decoded to bytes.
 
-Generate a fresh random 32-byte secret in your private configuration workflow and supply its hex representation to both servers. Never add a NEXT_PUBLIC_ prefix, commit a real .env, copy secrets into HTML or serve the source directory as static files. The example is deliberately a non-working placeholder. HTTP is accepted only for localhost/loopback development; hosted origins require HTTPS. Run npm start with Node 22+.
+For initial provisioning or an intentional rotation, generate a fresh random 32-byte secret in your private configuration workflow and supply its hex representation to both servers. The existing live shared key does not need regeneration for this check. Never add a NEXT_PUBLIC_ prefix, commit a real .env, copy secrets into HTML or serve the source directory as static files. The example is deliberately a non-working placeholder. HTTP is accepted only for localhost/loopback development; hosted origins require HTTPS. Use Node 24, matching package.json.
 
-The owner confirmed the OS is a local project. This release does not invent live credentials, configure its database/login, start a public OS instance or publish the website. The OS must implement the exact target contract above; the legacy version 3.1 /api/integrations/website/enquiries receiver is not compatible. The old OS integration bundle is a historical artifact, not the receiver for this release.
+Antigravity has deployed the OS and implemented the exact target contract. The legacy version 3.1 /api/integrations/website/enquiries receiver and old OS integration bundle are historical artifacts, not the active integration. OS implementation, tenant configuration and deployment remain under Antigravity's ownership.
 
 ## Exact upstream payload and signature
 

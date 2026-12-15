@@ -1,0 +1,61 @@
+/* Shadowroot 3.8: contemporary African-inspired display typography.
+ * Display font: Sankofa Display by Batsirai Madzonga, SIL OFL 1.1.
+ * Body and controls: Ubuntu Sans, Ubuntu Font Licence 1.0.
+ * Decorative geometry is original and carries no cultural-symbol claim. */
+h1,h2,h3{font-family:var(--font-body);font-weight:550}
+h1{letter-spacing:-.045em}
+h1 em,.section-intro h2 em,.contact h2 em,.discovery h2 em,
+.page-masthead h1 em,.discovery-page h1 em,.home-trust h2 em,
+.academy-layout h2 em,.contact-guidance h2 em{
+  font-family:var(--font-body);font-style:normal;font-weight:350;
+  letter-spacing:-.025em;line-height:1.08
+}
+.hero-copy h1 em{font-family:var(--font-display);font-weight:400;font-size:1.08em;letter-spacing:0}
+.hero-topline>.eyebrow{display:flex;align-items:center;gap:12px}
+.hero-topline>.eyebrow::before{
+  content:'';flex:0 0 27px;height:14px;
+  background:repeating-linear-gradient(135deg,transparent 0 5px,var(--heritage-accent) 5px 7px,transparent 7px 10px);
+  opacity:.85
+}
+.contact-channels{grid-template-columns:1.05fr .9fr 1.1fr;gap:28px}
+.contact-channels>a{min-width:0;padding-top:24px}
+.contact-channels .eyebrow{margin-bottom:18px}
+.contact-channels h2{font-size:clamp(1.2rem,2vw,1.8rem);letter-spacing:-.035em;line-height:1.2}
+.contact-channels p{font-size:.9375rem;line-height:1.7;margin-top:16px}
+.contact-channels .channel-action{display:inline-flex;align-items:center;gap:12px;line-height:1.5}
+.contact-channels .os-contact-channel{border-top-color:var(--accent);position:relative}
+.os-contact-channel::before{content:'';position:absolute;top:-2px;left:0;width:34px;height:3px;background:var(--heritage-accent)}
+.os-contact-channel h2{color:var(--foreground)}
+.os-contact-channel .channel-action{color:var(--accent)}
+.os-intake-option{
+  border:1px solid var(--border);border-left:2px solid var(--accent);
+  border-radius:8px;padding:20px;margin-top:18px;
+  background:linear-gradient(120deg,rgba(80,232,220,.045),transparent 75%),var(--surface-elevated)
+}
+.os-intake-heading{display:flex;align-items:center;gap:12px}
+.os-intake-heading>div{min-width:0}
+.os-intake-mark{flex:0 0 40px;color:var(--heritage-accent)}
+.os-intake-heading .eyebrow{font-size:.625rem;letter-spacing:.12em;color:var(--accent);margin-bottom:5px;display:block}
+.os-intake-heading h3{font-size:1.25rem;letter-spacing:-.025em;line-height:1.25}
+.os-intake-option>p{font-size:.875rem;line-height:1.65;margin-top:14px}
+.os-intake-option [data-submit-enquiry]{display:flex;justify-content:center;align-items:center;gap:12px;line-height:1.4;min-height:48px;white-space:normal}
+.os-intake-option [data-submit-help]{font-size:.75rem;margin:12px 0 0}
+.os-intake-option[data-state=received]{border-color:var(--success)}
+.os-intake-option[data-state=received] .os-intake-mark{color:var(--success)}
+.os-intake-option[data-state=received]>p{display:none}
+.os-intake-option[data-state=received] button:disabled{opacity:1;background:transparent;border:1px solid var(--success);color:var(--success)}
+.discovery .submission-status[data-state=received]{border:1px solid var(--success);border-radius:6px;padding:16px;font-size:.875rem;overflow-wrap:anywhere}
+@media(max-width:1000px){.contact-channels{grid-template-columns:1fr 1fr}.contact-channels .os-contact-channel{grid-column:1/-1;max-width:none}.os-contact-channel h2 br{display:none}.contact-channels h2{font-size:1.55rem}}
+@media(max-width:560px){
+  .contact-channels{grid-template-columns:minmax(0,1fr);gap:22px}
+  .contact-channels .os-contact-channel{grid-column:auto}
+  .contact-channels h2{font-size:1.5rem}
+  .hero-topline>.eyebrow{gap:8px;line-height:1.8}
+  .hero-topline>.eyebrow::before{flex-basis:19px}
+  .os-intake-option{padding:16px}
+  .os-intake-heading{align-items:flex-start;gap:8px}
+  .os-intake-heading h3{font-size:1.1rem}
+  .os-intake-heading .eyebrow{font-size:.5625rem}
+  .os-intake-mark{flex-basis:30px;width:30px;height:34px}
+}
+@media(forced-colors:active){.os-intake-option,.os-contact-channel{border-color:ButtonText}.os-intake-mark{color:ButtonText}}
