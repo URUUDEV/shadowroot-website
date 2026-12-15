@@ -1,8 +1,10 @@
-# Production readiness and enquiry flow — version 3.8
+# Production readiness and enquiry flow — version 3.9
 
 Updated 15 December 2026. Live website-to-OS API acceptance is now verified for one synthetic general enquiry. Earlier local check results below remain dated evidence, not proof of all current production behavior.
 
 Version 3.8 adds explicit Shadowroot OS submission labels, a private-workspace explanation and a contact-page entry point. Self-hosted Ubuntu Sans and a short Sankofa Display hero accent replace the previous active font pairing. The validated and signed intake contract is unchanged. See the 3.8 browser verification report for the updated interface; the live acceptance evidence below was recorded on version 3.7.
+
+Version 3.9 adds a homepage-only cinematic background and opening sequence, with an accessible pause/play control, mobile limits and still alternatives. Dialog, off-screen, visibility, data-saving and reduced-motion behavior are covered in `docs/CINEMATIC-3.9.md` and its browser verification report. The enquiry pipeline, public forms and live intake contract are unchanged; this presentation check creates no additional OS enquiry.
 
 ## Live activation result
 

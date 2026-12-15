@@ -49,6 +49,8 @@ Virtual Ink preview modes crop the existing image at presentation time; its sour
 
 ## Pending and excluded material
 
+Version 3.9 adds `assets/cinematic-grain.svg`, an original 316-byte static SVG texture, used by the homepage background. The root-light overlay reuses six path geometries from `root-system.svg` at build time; that original source asset is unchanged. The haze, light shaft, vignette, rim and floor are original CSS layers. This phase adds no stock media, video background, WebGL shader, remote asset request or third-party runtime.
+
 Version 3.5 adds `assets/react-bits-license.txt`, preserved from the pinned React Bits source and distributed with the site. The integrated motion/surface adaptations retain copyright headers and provenance in `docs/REACT-BITS.md` and `docs/react-bits-provenance.json`. No source graphics were modified for this phase.
 
 Actual product screenshots for Uruu OS, Site Guard AI and Shadowroot OS remain **PENDING VERIFICATION**. Client case studies beyond the three approved names remain **PENDING VERIFICATION**. The portrait is held pending identity/caption confirmation. No invented screenshots or results replace these gaps.

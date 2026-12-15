@@ -10,6 +10,8 @@ Professional Mode is the default. It keeps conventional labels, navigation and b
 
 ## Visual decisions
 
+Version 3.9 builds a cinematic homepage around the same root sculpture. A deeper graphite field, moving cyan/warm illumination, restrained floor geometry and a fine static grain add atmosphere. Light follows the source artwork's own roots. The opening remains short and non-blocking; the visible motion control, automatic suspension and still alternatives keep the business journey direct. All other routes retain their current backgrounds. Original source artwork is unchanged.
+
 Version 3.8 introduces a contemporary African-inspired typographic accent at the owner's request. Sankofa Display is used for the short hero emphasis, with Ubuntu Sans for readable longer headings, copy and controls. A restrained warm metallic line and original geometric ticks complement the graphite/cyan identity. This is a specific type-led direction, not a claim to represent all African visual cultures. Supplied logos and product artwork remain intact.
 
 - Use a continuous graphite canvas and controlled tonal variations. Former light blocks are brought into this environment.

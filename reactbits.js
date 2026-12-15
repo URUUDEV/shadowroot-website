@@ -75,13 +75,13 @@
     const channels = from.map((value, index) => Math.round(Math.pow(Math.pow(value / 255, 2.2) * (1 - amount) + Math.pow(to[index] / 255, 2.2) * amount, 1 / 2.2) * 255));
     return `rgb(${channels.join(' ')})`;
   }
-  const shiny = document.querySelector('.word-evolve');
+  const shiny = document.querySelector('.hero:not([data-cinematic]) .word-evolve');
   if (shiny && CSS.supports('background-clip', 'text')) {
     const stops = [[0, 0], [30, 0], [40, 0.2], [46, 0.65], [50, 1], [54, 0.65], [60, 0.2], [70, 0], [100, 0]];
     shiny.style.backgroundImage = `linear-gradient(112deg, ${stops.map(([at, value]) => `${blend([80, 232, 220], [242, 255, 255], value * value * (3 - 2 * value))} ${at}%`).join(', ')})`;
     shiny.classList.add('rb-shiny'); shiny.dataset.shine = 'ready';
   }
-  const headline = document.querySelector('.hero-copy h1, .page-masthead h1');
+  const headline = document.querySelector('.hero:not([data-cinematic]) .hero-copy h1, .page-masthead h1');
   const pieces = headline ? [...headline.querySelectorAll('.hero-word')] : [];
   const revealPieces = pieces.length ? pieces : headline ? [headline] : [];
   let headlinePlayed = false, shinePlayed = false;

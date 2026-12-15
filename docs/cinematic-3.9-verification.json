@@ -1,0 +1,27 @@
+{
+  "version": "3.9.0",
+  "date": "2026-12-15",
+  "checks": [
+    "The homepage opens directly; original root geometry is illuminated by six animated traces and layered light, without hiding content or adding external requests.",
+    "Desktop parallax is bounded and event-driven. The accessible pause button freezes every hero animation and stays paused across presentation-mode changes; play resumes the scene.",
+    "Opening the enquiry dialog or scrolling past the hero suspends background motion; closing it or returning resumes without replaying the intro.",
+    "Live reduced-motion changes cancel the scene immediately, show a disabled explanatory control and leave content fully visible.",
+    "Visibility-change events suspend and resume scene animation without a perpetual JavaScript render loop.",
+    "Mobile uses at most five ambient tracks, three root signals and no grain, floor grid, pointer or scroll parallax; pause remains usable.",
+    "Data-saving mode selects a still scene without starting animation.",
+    "Without JavaScript, the static sculpture, headline, navigation and existing direct contact paths remain visible.",
+    "All 25 routes fit four target widths; scene scripts/styles load only on the homepage; no browser errors or external asset requests."
+  ],
+  "routeChecks": 100,
+  "errors": [],
+  "externalRequests": 0,
+  "overflow": [],
+  "liveOSSubmissionsSent": 0,
+  "resourceBytes": {
+    "cinematic.js": 7258,
+    "cinematic.css": 5649,
+    "assets/cinematic-grain.svg": 316
+  },
+  "rootSourceSha256": "54d029f8ffe8b379ea700ebe8ab728a8c27f09a0a5be91da3129ad578e6cc28b",
+  "note": "Resource sizes are uncompressed files, not a frame-rate or Core Web Vitals benchmark. Visibility events were simulated to verify lifecycle handling; off-screen and modal pauses were checked through actual browser interactions."
+}
