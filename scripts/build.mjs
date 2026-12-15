@@ -1,5 +1,6 @@
 import { enhanceCinematicHome } from './cinematic.mjs';
 import { enhanceAtmosphere } from './atmosphere.mjs';
+import { enhanceBackgrounds } from './backgrounds.mjs';
 import { academyPilotPage } from './academy-pilot.mjs';
 import { startingPointsPage } from './project-starting-points.mjs';
 import { comparisonPage, shortlistButton, servicePreparation } from './service-decisions.mjs';
@@ -155,7 +156,7 @@ for(const page of pages) {
   const body=await page.render(paths(page.route));
   const themed=enhanceDocument(documentPage(page.route,page.title,page.description,body),{route:page.route,p:paths(page.route)});
   const cinematic=page.route===''?enhanceCinematicHome(themed,paths(page.route)):themed;
-  const html=enhanceAtmosphere(cinematic,page.route,paths(page.route));
+  const html=enhanceBackgrounds(enhanceAtmosphere(cinematic,page.route,paths(page.route)),page.route,paths(page.route));
   for(const match of html.matchAll(/assets\/([a-zA-Z0-9_.-]+)/g))referencedAssets.add(match[1]);
   const file=routeFile(page.route);
   await mkdir(path.dirname(path.join(root,file)),{recursive:true});
@@ -170,7 +171,7 @@ const dist=path.join(root,'dist');
 if(path.dirname(dist)!==root || path.basename(dist)!=='dist') throw new Error('Unsafe build output path');
 await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
-for(const item of [...manifest.map(page=>page.file),'styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','cinematic.js','atmosphere.css','site.js','experience.js','compact.js','reactbits.js','decisions.js','starters.js','robots.txt',...(baseURL?['sitemap.xml']:[])]){await mkdir(path.dirname(path.join(dist,item)),{recursive:true});await cp(path.join(root,item),path.join(dist,item));}
+for(const item of [...manifest.map(page=>page.file),'styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','cinematic.js','atmosphere.css','backgrounds.css','site.js','experience.js','compact.js','reactbits.js','decisions.js','starters.js','robots.txt',...(baseURL?['sitemap.xml']:[])]){await mkdir(path.dirname(path.join(dist,item)),{recursive:true});await cp(path.join(root,item),path.join(dist,item));}
 await mkdir(path.join(dist,'assets'),{recursive:true});
 for(const filename of await readdir(path.join(root,'assets'))) {
   // Keep original PNG concept boards in source; serve optimized formats.

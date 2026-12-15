@@ -1,0 +1,19 @@
+{
+  "version": "3.11.0",
+  "date": "2026-12-15",
+  "checks": [
+    "Wide scenes span the viewport, images decode locally, bounded pointer/scroll depth moves scenery while copy stays fixed, and scaled imagery covers every edge.",
+    "Pause stops native image/light motion and parallax; offscreen scenes suspend; chapter lighting has no autonomous animation loop.",
+    "Homepage Academy panorama shares the existing pause controls; reduced motion selects still imagery on all scenes and preserves Academy content.",
+    "Mobile crops keep copy, image provenance and controls visible; touch disables image zoom/parallax and limits ambience to two tracks; the menu suspends scene motion.",
+    "Data-saving and no-JavaScript modes keep a readable still scene and direct navigation/content.",
+    "The existing OS enquiry entry point and contact alternatives remain available; no intake code or live records were changed.",
+    "All 25 pages fit six target widths, with no browser errors, extra scene scripts or external asset requests."
+  ],
+  "routeChecks": 150,
+  "errors": [],
+  "externalRequests": 0,
+  "overflow": [],
+  "liveOSSubmissionsSent": 0,
+  "newImageBytes": 0
+}

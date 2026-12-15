@@ -16,7 +16,8 @@
   const constrained = () => Boolean(connection?.saveData) || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency < 4);
   const allowed = () => !reduced.matches && !constrained() && typeof hero.animate === 'function';
   const animations = new Map();
-  let inView = true, introPlayed = false, frame = 0, pointerX = 0, pointerY = 0, active = false, printing = false;
+  const initialBox = hero.getBoundingClientRect();
+  let inView = initialBox.bottom > 0 && initialBox.top < innerHeight, introPlayed = false, frame = 0, pointerX = 0, pointerY = 0, active = false, printing = false;
   function track(element, keyframes, options, kind) {
     if (!element?.animate) return;
     const animation = element.animate(keyframes, options);
@@ -29,6 +30,7 @@
     for (const [animation, kind] of animations) if (kind === 'intro') { animation.cancel(); animations.delete(animation); }
   }
   function buildAmbient() {
+    if (hero.dataset.sceneKind === 'chapter') return;
     if (animations.size) return;
     hero.querySelectorAll('[data-scene-haze]').forEach((layer, index) => {
       if (!desktop.matches && index > 0) return;
@@ -41,6 +43,7 @@
       track(path, [{ strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: .88, opacity: .55, offset: .18 }, { strokeDashoffset: .18, opacity: .45, offset: .78 }, { strokeDashoffset: 0, opacity: 0 }], { duration: 7200 + index * 330, delay: index * 850, iterations: Infinity, easing: 'linear' }, 'ambient');
     });
     if (desktop.matches) track(hero.querySelector('[data-scene-rim]'), [{ opacity: .2 }, { opacity: .65 }, { opacity: .2 }], { duration: 11000, iterations: Infinity, easing: 'ease-in-out' }, 'ambient');
+    if (desktop.matches) track(hero.querySelector('[data-scene-panorama]'), [{ scale: '1.08' }, { scale: '1.12' }], { duration: 24000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }, 'ambient');
   }
   function intro() {
     if (introPlayed || !active) return;
