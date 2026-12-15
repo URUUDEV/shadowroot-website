@@ -146,7 +146,7 @@ add('security/disclosure','Report a security concern','A private contact route f
 add('explore','Explore the Shadowroot ecosystem','Explore Shadowroot services, products and learning pathways in Professional or Explorer mode.',p=>explorationIntro(p)+ecosystemMap(p)+finder(p)+experienceClosing(p));
 
 const manifest=[];
-const referencedAssets=new Set(['ubuntu-sans-license.txt','sankofa-display-license.txt','react-bits-license.txt']);
+const referencedAssets=new Set(['ubuntu-sans-license.txt','sankofa-display-license.txt','react-bits-license.txt','ubuntu-sans-latin.woff2','ubuntu-sans-latin-ext.woff2','sankofa-display-latin.woff2','sankofa-display-latin-ext.woff2']);
 for(const page of pages) {
   const body=await page.render(paths(page.route));
   const html=enhanceDocument(documentPage(page.route,page.title,page.description,body),{route:page.route,p:paths(page.route)});

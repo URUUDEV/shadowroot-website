@@ -6,11 +6,44 @@
     "Three contact choices; OS card opens the shared form; the review option explains storage, no-account use and real-reference confirmation; consent blocks sending in both modes.",
     "Unavailable online sending hides the OS option and preserves WhatsApp/email with the draft intact.",
     "All 25 routes fit 320, 768, 1024 and 1440px after the typography change.",
-    "No JavaScript preserves the contact link and direct sending instructions."
+    "No JavaScript preserves the contact link and direct sending instructions.",
+    "Both Latin and extended Latin subsets are exported with correct MIME/signatures; extended character font loads succeed in the browser."
   ],
   "routeChecks": 100,
   "errors": [],
   "externalRequests": 0,
   "overflow": [],
-  "liveOSSubmissionsSent": 0
+  "liveOSSubmissionsSent": 0,
+  "fontExport": [
+    {
+      "path": "assets/ubuntu-sans-latin.woff2",
+      "status": 200,
+      "bytes": 38052
+    },
+    {
+      "path": "assets/ubuntu-sans-latin-ext.woff2",
+      "status": 200,
+      "bytes": 48500
+    },
+    {
+      "path": "assets/sankofa-display-latin.woff2",
+      "status": 200,
+      "bytes": 46080
+    },
+    {
+      "path": "assets/sankofa-display-latin-ext.woff2",
+      "status": 200,
+      "bytes": 71872
+    }
+  ],
+  "extendedLatinBrowserRequests": [
+    {
+      "file": "ubuntu-sans-latin-ext.woff2",
+      "status": 200
+    },
+    {
+      "file": "sankofa-display-latin-ext.woff2",
+      "status": 200
+    }
+  ]
 }
