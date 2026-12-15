@@ -1,0 +1,20 @@
+{
+  "version": "3.10.0",
+  "date": "2026-12-15",
+  "checks": [
+    "Interior scenes play, pause, resume and suspend offscreen or when the page is hidden.",
+    "Pill navigation keeps a single accessible label, visible hover fill and active state, native service disclosure and Escape focus restoration.",
+    "Academy shows the three owner-approved fees, four future tracks without prices, four independent GitHub resources, planning notices and natural-colour illustrative imagery.",
+    "Homepage and lower Academy scene share a synchronized motion preference with a nearby pause control.",
+    "Reduced motion produces still backgrounds; mobile menu traps focus, restores focus on Escape and closes after desktop resize.",
+    "Touch pages use at most two ambient tracks and suspend with an open menu; data-saving mode uses a still scene.",
+    "Academy enquiry opens with Academy selected, requires consent and displays the returned reference after a mocked website response; no live enquiry was sent.",
+    "All 25 pages fit five target widths; no-JavaScript Academy content and resource links remain; no browser errors or external asset requests."
+  ],
+  "routeChecks": 125,
+  "errors": [],
+  "externalRequests": 0,
+  "overflow": [],
+  "liveOSSubmissionsSent": 0,
+  "servicePriceCatalogue": "Pending owner amounts; no service prices or negotiator published"
+}

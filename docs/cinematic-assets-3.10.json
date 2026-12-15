@@ -1,0 +1,93 @@
+{
+  "version": "3.10.0",
+  "date": "2026-12-15",
+  "totalBytes": 440944,
+  "files": [
+    {
+      "file": "academy-classroom-cinema.webp",
+      "bytes": 111480,
+      "sha256": "d1dcaa143f6cde46ca24a662fc61bda7f3d94d8a1ad670a6bdf6b7c8ce4e5d57",
+      "generatedIllustrativeConcept": true,
+      "derivative": "Pillow RGB WebP, bounded 1280x900, quality 84, method 6; natural colour retained"
+    },
+    {
+      "file": "academy-mentorship-cinema.webp",
+      "bytes": 95940,
+      "sha256": "78da68026681bc73b31c386d86706d52c860fdafe338ddbe9d8ab7973a219d60",
+      "generatedIllustrativeConcept": true,
+      "derivative": "Pillow RGB WebP, bounded 1280x900, quality 84, method 6; natural colour retained"
+    },
+    {
+      "file": "ivory-material-cinema.webp",
+      "bytes": 26100,
+      "sha256": "75854c3afb5870428619062e819a03bcf2ba1108152dcb56d527c70df0c9223c",
+      "generatedIllustrativeConcept": true,
+      "derivative": "Pillow RGB WebP, bounded 1280x900, quality 84, method 6; natural colour retained"
+    },
+    {
+      "file": "network-engineer-cinema.webp",
+      "bytes": 94168,
+      "sha256": "67d547563d31cbf43c0797d9eed6bfac4b2f7aec70e52a11ec97bf8f3f8274e1",
+      "generatedIllustrativeConcept": true,
+      "derivative": "Pillow RGB WebP, bounded 1280x900, quality 84, method 6; natural colour retained"
+    },
+    {
+      "file": "precision-plates-cinema.webp",
+      "bytes": 59954,
+      "sha256": "8f56e61cc0e806174d2cdb4aeb1f1fd3c1b9ae3b02398851d8d3f78821271f5a",
+      "generatedIllustrativeConcept": true,
+      "derivative": "Pillow RGB WebP, bounded 1280x900, quality 84, method 6; natural colour retained"
+    },
+    {
+      "file": "team-collaboration-cinema.webp",
+      "bytes": 53302,
+      "sha256": "18f32d7908222aa6f38f83e451659abe1aa37a22b3e8d2e74ad425b61e6388b0",
+      "generatedIllustrativeConcept": true,
+      "derivative": "Pillow RGB WebP, bounded 1280x900, quality 84, method 6; natural colour retained"
+    }
+  ],
+  "sourceProvenance": [
+    {
+      "id": "precision-plates",
+      "input": "Layered charcoal precision plates-1.png",
+      "prompt": "Use case: product-mockup. Recreate the attached precision-plate concept as a premium editorial still-life photograph for Shadowroot Security Technology's cinematic engineering page. Reference role: subject/material inspiration, not an instruction to preserve the floating arrangement. A believable stack of three charcoal anodised aluminium plates with machined square and circular apertures, visibly supported by discreet dark spacers on a dark stone workbench; tactile brushed metal, tiny tooling marks, mechanically plausible thickness and edges. Wide landscape 16:9 framing, the object in the right half and quiet charcoal negative space on the left for website copy. A practical soft strip light skims the edges, faint cool cyan bounce and restrained warm edge light. Physically grounded contact shadows, moderate depth of field, restrained grading. Make it feel photographed, not CGI: avoid levitation, perfect plastic surfaces, impossible perspective, neon, excessive bloom and glossy sci-fi render styling. No lettering, logo, watermark, diagram, collage or added interface. One full-bleed high-quality image.",
+      "sha256": "3f7cf0081b64d4edcf6a457231f58ec80f4673d6b8b2b35805fa0066f2db0781",
+      "mode": "Built-in image generation"
+    },
+    {
+      "id": "academy-classroom",
+      "input": "Mentorship in a Zambian classroom-5.png",
+      "prompt": "Use case: photorealistic-natural. Recreate this scene as a natural editorial concept photograph for Shadowroot Academy, not a record of a real event. Reference role: adult learning and the warm Zambian classroom setting; exact identities do not need preservation. A Black Zambian woman instructor quietly helping an adult woman learner with a laptop in a modest, welcoming training room, one additional adult learner softly out of focus behind them. Ordinary contemporary clothing, relaxed concentration rather than posed smiles; natural skin texture, realistic hair, natural posture and anatomically correct hands. Single coherent scene at eye level with a 35mm documentary-lens feel, landscape 16:9. Soft available window light, warm off-white plaster, a few practical wooden desks, believable laptop hinges and keyboards. Include small ordinary imperfections; avoid duplicated faces, beauty retouching, orange HDR, exaggerated poverty, staged stock-photo pointing, perfect cinematic bokeh or extra classroom clutter. Keep screens turned away or unreadable, no invented legible text, logos or watermark. One full-bleed image, no collage.",
+      "sha256": "b900fdb75ec9f418730d013454c767906180673c6102bf7507ec8d5d7ad7b92a",
+      "mode": "Built-in image generation"
+    },
+    {
+      "id": "team-collaboration",
+      "input": "Ndola colleagues reviewing a laptop-4.png",
+      "prompt": "Use case: photorealistic-natural. Recreate the collaboration concept as a candid professional editorial photograph for a Zambia-based technology studio. Reference role: two adult colleagues reviewing a laptop, dark quiet composition; do not preserve exact identities or the distant mining landmark. A Black Zambian woman and man in practical charcoal/navy everyday office clothing, naturally discussing a small laptop at a shared table. Frame people on the right, with useful softly lit charcoal wall negative space on the left. Real skin and fabric texture, restrained expressions, slight candid asymmetry, natural hands resting on the table; no theatrical pointing. Wide 16:9, eye-level 35mm look, soft window daylight, neutral warm wood and one simple notebook. Moderately deep focus so objects remain physically coherent. Avoid glossy AI-advertising styling, duplicated objects, impossible fingers, exaggerated facial perfection, forced smiles, heavy blur and artificial lens flares. No readable screen content, no added text/logo/watermark. This is an illustrative concept, not a claim about real Shadowroot staff. One full-bleed photograph.",
+      "sha256": "6d97e5ac9f7c6b6462c42ec75778df33345a35b12bcd7b5253abf7b263706d8d",
+      "mode": "Built-in image generation"
+    },
+    {
+      "id": "academy-mentorship",
+      "input": "Ndola mentor guides adult learner-3.png",
+      "prompt": "Use case: photorealistic-natural. Recreate the reference as a believable close documentary-style adult mentorship scene for Shadowroot Academy. Reference role: one-to-one learning, warm modest room, mature learner confidence; exact identities need not be preserved. A Black Zambian male mentor around 35 and an adult Black Zambian woman learner around 45 collaborating over a laptop. An off-centre over-the-shoulder angle catches the learner's thoughtful expression and the mentor listening, rather than a posed pointing gesture. Everyday navy work shirt and simple neutral cardigan, real skin pores and fabric folds, natural relaxed hands, coherent laptop and furniture. A single window supplies soft daylight with neutral warm colour; 16:9 landscape and realistic moderate depth of field. Avoid plastic skin, perfect teeth, exaggerated ethnicity cues, repeated background people, fantasy classroom furnishings, mangled hands and oversaturated cinematic grading. Do not add words, branding, a watermark or multiple panels. Generated illustrative editorial concept; one full-bleed image.",
+      "sha256": "2bb7973b4fc12cbef2d3e7340d8a417f717c12b48ac05749c49afd05c70c1e80",
+      "mode": "Built-in image generation"
+    },
+    {
+      "id": "ivory-material",
+      "input": "Warm ivory plaster with soft window shadows-2.png",
+      "prompt": "Use case: photorealistic-natural. Recreate this architectural background as a refined, natural material photograph for a warm Shadowroot Academy page. Reference role: warm ivory plaster and soft daylight shadows. Wide landscape 16:9, very high resolution, subtle limewash/plaster texture with fine irregular grain, quiet warm ivory and pale sand tones. A soft real window shadow enters from the far right with believable penumbra and gentle variation; most of the left and centre stays calm and low contrast for readable dark text. Natural exposure, not a rendered beige gradient. No people, furniture, fake distressing, vignette, over-sharp grit, dramatic stripes, text, logo, watermark, borders or panels. One full-bleed architectural photograph.",
+      "sha256": "b15c471f49d268011e9beaa6c640f1c3b15718af31bdb4fd970dc8b4e66267e0",
+      "mode": "Built-in image generation"
+    },
+    {
+      "id": "network-engineer",
+      "input": "Ndola network engineer at work-1.png",
+      "prompt": "Use case: photorealistic-natural. Recreate the reference as a candid editorial concept photograph of network engineering at a Zambia-based small technology studio. Reference role: a focused Black Zambian adult professional working beside a small network switch, warm practical environment; exact identity and landmark do not need preservation. Side/three-quarter view of one engineer in a charcoal work shirt using a laptop at a modest real desk. One ordinary eight-port network switch with correctly aligned ports, one Ethernet cable to the laptop and a simple power cable, a closed notebook; sparse believable objects. Slightly worn materials, natural skin, correct hands, coherent cable connections. Soft side-window daylight, neutral colour, moderate depth of field, landscape 16:9 with some quiet space for layout. A work moment rather than an advertisement: no posed chin-rest, glossy skin, giant data-centre set, glowing holograms, repeated objects, fake screen text, unnatural LED patterns, mining landmark, logo or watermark. This is an illustrative concept, not a real staff portrait. One full-bleed photograph.",
+      "sha256": "3635ce54a459af0cca9447c60b1dd8bb5e94950dcfa15c6da315e2547a667804",
+      "mode": "Built-in image generation"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 import { enhanceCinematicHome } from './cinematic.mjs';
+import { enhanceAtmosphere } from './atmosphere.mjs';
+import { academyPilotPage } from './academy-pilot.mjs';
 import { startingPointsPage } from './project-starting-points.mjs';
 import { comparisonPage, shortlistButton, servicePreparation } from './service-decisions.mjs';
 import { productPreview } from './showcase.mjs';
@@ -58,7 +60,7 @@ function labsSection(p) {
 }
 
 function academySection(p) {
-  return `<section class="academy-feature section-space"><div class="section-shell academy-layout"><div><span class="eyebrow">SHADOWROOT ACADEMY</span><h2>Learn to build.<br><em>Build to solve.</em></h2><p>Practical development, responsible AI-assisted coding and security-first thinking. Learn through the work of creating something useful.</p><div class="academy-facts"><span><strong>Online</strong>Proposed delivery</span><span><strong>8 weeks</strong>Proposed programme</span><span><strong>Small cohort</strong>Pilot direction</span></div>${textLink(p.link('academy'),'Explore Secure Builder Foundations')}<span class="academy-availability">Programme in planning · Register interest</span></div><div class="academy-visual">${media(p,'learning-path.svg','','academy-art')}<span class="academy-visual-caption">CURIOSITY. PRACTICE. PROGRESS.</span></div></div></section>`;
+  return `<section class="academy-feature section-space"><div class="section-shell academy-layout"><div><span class="eyebrow">SHADOWROOT ACADEMY</span><h2>Learn to build.<br><em>Build to solve.</em></h2><p>Practical development, responsible AI-assisted coding and security-first thinking. Learn through the work of creating something useful.</p><div class="academy-facts"><span><strong>Online</strong>Proposed delivery</span><span><strong>3 pathways</strong>Pilot direction</span><span><strong>Small cohort</strong>Pilot direction</span></div>${textLink(p.link('academy'),'Explore the pilot programmes')}<span class="academy-availability">Programme in planning · Register interest</span></div><div class="academy-visual">${media(p,'learning-path.svg','','academy-art')}<span class="academy-visual-caption">CURIOSITY. PRACTICE. PROGRESS.</span></div></div></section>`;
 }
 
 function masthead(p,{eyebrow,title,description,image,alt='',status='',actions=''}) {
@@ -80,6 +82,7 @@ function aboutPage(p) {
 }
 
 function academyPage(p,programme=false) {
+  if (!programme) return academyPilotPage(p,{masthead,briefButton,textLink,cta});
   return masthead(p,{eyebrow:'SHADOWROOT ACADEMY',title:programme?'Secure Builder<br><em>Foundations.</em>':'Learn to build.<br><em>Build to solve.</em>',description:academy.description,image:'learning-path.svg',status:academy.status,actions:briefButton('Register your interest','academy')})+`<section class="section-shell section-space academy-programme"><div class="section-intro"><div><span class="eyebrow">A PRACTICAL LEARNING DIRECTION</span><h2>From understanding<br>to <em>building.</em></h2></div><p>Guided projects, structured practice and the habits behind a considered software build. The pilot programme is still being planned.</p></div><div class="programme-facts"><div><span>Delivery direction</span><strong>Online</strong></div><div><span>Proposed duration</span><strong>Eight weeks</strong></div><div><span>Cohort approach</span><strong>Small pilot group</strong></div><div><span>Current stage</span><strong>Interest registration</strong></div></div><p class="programme-notice">${academy.availability} No payment is collected on this website. No formal academic accreditation or recognised qualification is claimed.</p>${programme?'':textLink(p.link('academy/programmes/secure-builder-foundations'),'Read the programme direction')}</section><section class="curriculum-section section-space"><div class="section-shell"><div class="section-intro"><div><span class="eyebrow">CURRICULUM DIRECTION</span><h2>Learn the thinking.<br><em>Practise the craft.</em></h2></div><p>A proposed curriculum built around understanding what you create, rather than simply copying a finished answer.</p></div><div class="curriculum-grid">${academy.modules.map(([title,description])=>`<article><span class="curriculum-glyph" aria-hidden="true">✳</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></div></section><section class="section-shell section-space academy-readiness"><div><span class="eyebrow">IS THIS FOR YOU?</span><h2>Curiosity is<br><em>a good beginning.</em></h2></div><div><p>Tell us what you know, what you want to learn and what kind of projects interest you. Final entry requirements, equipment needs, instructor information and the programme schedule will be shared before enrolment opens.</p><p>Registering interest starts a conversation. It does not reserve a place or create a paid enrolment.</p>${briefButton('Talk to us about learning','academy')}</div></section><section class="faq section-shell section-space"><div><span class="eyebrow">ACADEMY QUESTIONS</span><h2>Before you <em>begin.</em></h2></div><div class="faq-list">${[['Is the programme open for payment?','No. This is interest registration only. Dates, fees and availability will be confirmed before applications or payments open.'],['Do I need previous coding experience?','Tell us your current experience when you register interest. Final prerequisites and equipment requirements will be confirmed with the programme information.'],['Will I receive an accredited qualification?','No academic accreditation or recognised qualification is advertised. Any attendance or completion documentation will be explained before enrolment.'],['Can younger learners enquire?','Younger learners and their guardians can ask about suitability. Any programme involving minors would need appropriate guardian involvement and safeguarding arrangements.']].map(([q,a])=>`<details><summary>${q}<span class="plus" aria-hidden="true"></span></summary><p>${a}</p></details>`).join('')}</div></section>`;
 }
 
@@ -134,7 +137,7 @@ add('about','Company & approach','About Shadowroot Security Technology, our purp
 add('work','Engagements & exploration','Named Shadowroot engagements and product design exploration. Project details are published only after review.',p=>masthead(p,{eyebrow:'WORK + EXPLORATION',title:'Business relationships.<br><em>Original directions.</em>',description:'A place for reviewed engagement stories and the ideas we are developing. Clear about what is shared and where each story stands.'})+workSection(p,true)+cta(p));
 add('labs','Shadowroot Labs','Explore Virtual Ink, Uruu OS, Site Guard AI and Shadowroot OS, with clear development statuses.',p=>masthead(p,{eyebrow:'PRODUCTS + RESEARCH',title:'Beyond client work.<br><em>Building what comes next.</em>',description:'Product development and exploration, grounded in practical problems. See the direction, understand the current stage and start a conversation.',image:'controlled-intelligence.webp'})+labsSection(p)+`<section class="section-shell section-space labs-context"><h2>Ideas deserve<br><em>honest context.</em></h2><p>Every product direction has a different stage of development. We separate concept visuals, reported capabilities and confirmed availability, so you can understand what you are exploring.</p></section>`+cta(p));
 for(const product of products) add('labs/'+product.id,product.name+' — '+product.status,product.description,p=>productPage(product,p));
-add('academy','Shadowroot Academy','Practical technology learning. Explore Secure Builder Foundations and register interest in the proposed pilot programme.',p=>academyPage(p));
+add('academy','Shadowroot Academy','Practical technology learning: Digital Essentials, Web Builder Foundations and Automation & Responsible AI. Pilot courses in planning; register interest.',p=>academyPage(p));
 add('academy/programmes/secure-builder-foundations','Secure Builder Foundations','A proposed eight-week online programme in software development, responsible AI-assisted coding and security-first thinking.',p=>academyPage(p,true));
 add('trust','Trust & responsibility','Shadowroot principles for secure development, human oversight, confidentiality, ownership and quality.',trustPage);
 add('contact','Contact','Contact Shadowroot by WhatsApp or email, or prepare a useful project brief.',contactPage);
@@ -147,11 +150,12 @@ add('security/disclosure','Report a security concern','A private contact route f
 add('explore','Explore the Shadowroot ecosystem','Explore Shadowroot services, products and learning pathways in Professional or Explorer mode.',p=>explorationIntro(p)+ecosystemMap(p)+finder(p)+experienceClosing(p));
 
 const manifest=[];
-const referencedAssets=new Set(['ubuntu-sans-license.txt','sankofa-display-license.txt','react-bits-license.txt','ubuntu-sans-latin.woff2','ubuntu-sans-latin-ext.woff2','sankofa-display-latin.woff2','sankofa-display-latin-ext.woff2','cinematic-grain.svg']);
+const referencedAssets=new Set(['ubuntu-sans-license.txt','sankofa-display-license.txt','react-bits-license.txt','ubuntu-sans-latin.woff2','ubuntu-sans-latin-ext.woff2','sankofa-display-latin.woff2','sankofa-display-latin-ext.woff2','cinematic-grain.svg','ivory-material-cinema.webp']);
 for(const page of pages) {
   const body=await page.render(paths(page.route));
   const themed=enhanceDocument(documentPage(page.route,page.title,page.description,body),{route:page.route,p:paths(page.route)});
-  const html=page.route===''?enhanceCinematicHome(themed,paths(page.route)):themed;
+  const cinematic=page.route===''?enhanceCinematicHome(themed,paths(page.route)):themed;
+  const html=enhanceAtmosphere(cinematic,page.route,paths(page.route));
   for(const match of html.matchAll(/assets\/([a-zA-Z0-9_.-]+)/g))referencedAssets.add(match[1]);
   const file=routeFile(page.route);
   await mkdir(path.dirname(path.join(root,file)),{recursive:true});
@@ -166,7 +170,7 @@ const dist=path.join(root,'dist');
 if(path.dirname(dist)!==root || path.basename(dist)!=='dist') throw new Error('Unsafe build output path');
 await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
-for(const item of [...manifest.map(page=>page.file),'styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','cinematic.js','site.js','experience.js','compact.js','reactbits.js','decisions.js','starters.js','robots.txt',...(baseURL?['sitemap.xml']:[])]){await mkdir(path.dirname(path.join(dist,item)),{recursive:true});await cp(path.join(root,item),path.join(dist,item));}
+for(const item of [...manifest.map(page=>page.file),'styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','cinematic.js','atmosphere.css','site.js','experience.js','compact.js','reactbits.js','decisions.js','starters.js','robots.txt',...(baseURL?['sitemap.xml']:[])]){await mkdir(path.dirname(path.join(dist,item)),{recursive:true});await cp(path.join(root,item),path.join(dist,item));}
 await mkdir(path.join(dist,'assets'),{recursive:true});
 for(const filename of await readdir(path.join(root,'assets'))) {
   // Keep original PNG concept boards in source; serve optimized formats.

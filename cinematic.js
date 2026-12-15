@@ -1,15 +1,22 @@
 /* Original Shadowroot cinematic scene: no video, WebGL, external services or tracking. */
 (() => {
   'use strict';
-  const hero = document.querySelector('[data-cinematic]');
-  if (!hero) return;
-  const button = hero.querySelector('[data-scene-toggle]'), label = button.querySelector('[data-scene-label]');
+  const scenes = [...document.querySelectorAll('[data-cinematic]')];
+  if (!scenes.length) return;
+  const controls = [...document.querySelectorAll('[data-scene-toggle]')];
+  let requested = true;
+  controls.forEach(button => button.addEventListener('click', () => {
+    requested = !requested;
+    document.dispatchEvent(new Event('shadowroot-motion-change'));
+  }));
+  scenes.forEach(initScene);
+  function initScene(hero) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)'), desktop = matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine)');
   const connection = navigator.connection;
   const constrained = () => Boolean(connection?.saveData) || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency < 4);
   const allowed = () => !reduced.matches && !constrained() && typeof hero.animate === 'function';
   const animations = new Map();
-  let requested = true, inView = true, introPlayed = false, frame = 0, pointerX = 0, pointerY = 0, active = false, printing = false;
+  let inView = true, introPlayed = false, frame = 0, pointerX = 0, pointerY = 0, active = false, printing = false;
   function track(element, keyframes, options, kind) {
     if (!element?.animate) return;
     const animation = element.animate(keyframes, options);
@@ -57,10 +64,12 @@
   function sync() {
     const eligible = allowed(), blocked = document.hidden || !inView || document.body.classList.contains('dialog-open') || printing;
     active = eligible && requested && !blocked;
-    button.hidden = false; button.disabled = !eligible;
-    button.setAttribute('aria-pressed', String(eligible && requested));
-    label.textContent = !eligible ? reduced.matches ? 'Reduced motion' : 'Static scene' : requested ? 'Pause motion' : 'Play motion';
-    button.title = !eligible ? 'A still scene respects your device motion or data preferences.' : requested ? 'Pause the animated homepage background.' : 'Play the animated homepage background.';
+    controls.forEach(button => {
+      button.hidden = false; button.disabled = !eligible;
+      button.setAttribute('aria-pressed', String(eligible && requested));
+      button.querySelector('[data-scene-label]').textContent = !eligible ? reduced.matches ? 'Reduced motion' : 'Static scene' : requested ? 'Pause motion' : 'Play motion';
+      button.title = !eligible ? 'A still scene respects your device motion or data preferences.' : requested ? 'Pause the animated page backgrounds.' : 'Play the animated page backgrounds.';
+    });
     hero.dataset.sceneState = !eligible ? 'static' : active ? 'playing' : requested ? 'suspended' : 'paused';
     if (!eligible) { for (const animation of animations.keys()) animation.cancel(); animations.clear(); resetPan(); return; }
     if (active) {
@@ -70,7 +79,7 @@
       cancelIntro(); for (const animation of animations.keys()) animation.pause(); resetPan();
     }
   }
-  button.addEventListener('click', () => { requested = !requested; sync(); });
+  document.addEventListener('shadowroot-motion-change', sync);
   hero.addEventListener('pointermove', event => {
     if (!active || !desktop.matches || event.pointerType !== 'mouse') return;
     const box = hero.getBoundingClientRect();
@@ -89,4 +98,5 @@
   window.addEventListener('pagehide', () => { active = false; cancelIntro(); for (const animation of animations.keys()) animation.pause(); resetPan(); });
   window.addEventListener('pageshow', sync);
   sync();
+  }
 })();

@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/DavidHDev/react-bits",
+  "commit": "e3c1ea9d2202df96f8a276b3249d998c56a9b956",
+  "files": [
+    {
+      "file": "LICENSE.md",
+      "url": "https://github.com/DavidHDev/react-bits/blob/e3c1ea9d2202df96f8a276b3249d998c56a9b956/LICENSE.md",
+      "bytes": 2060,
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02"
+    },
+    {
+      "file": "src/content/Components/PillNav/PillNav.jsx",
+      "url": "https://github.com/DavidHDev/react-bits/blob/e3c1ea9d2202df96f8a276b3249d998c56a9b956/src/content/Components/PillNav/PillNav.jsx",
+      "bytes": 28610,
+      "sha256": "7c69d0ebff0128c8249af30c84f3fed63adf18f3b067beeb148dd4333883f7b2"
+    },
+    {
+      "file": "src/content/Components/PillNav/PillNav.css",
+      "url": "https://github.com/DavidHDev/react-bits/blob/e3c1ea9d2202df96f8a276b3249d998c56a9b956/src/content/Components/PillNav/PillNav.css",
+      "bytes": 8703,
+      "sha256": "dd278611d6134fac392c87cc79594d258c0c1f7d45ea85c51ffaf7841501b7c6"
+    }
+  ],
+  "websiteVersion": "3.10.0",
+  "date": "2026-12-15",
+  "adaptation": "Native CSS rising fill and rolling label faces applied to existing semantic links and details/summary; native disclosure, focus management and no-JavaScript links retained. No React dependency added.",
+  "licence": "MIT + Commons Clause; full text retained in assets/react-bits-license.txt"
+}
