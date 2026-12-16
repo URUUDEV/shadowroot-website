@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-16",
+  "origin": "User-supplied React Bits JavaScript + CSS source exports",
+  "upstream": "https://reactbits.dev",
+  "licence": "assets/react-bits-license.txt",
+  "integration": "Native adaptations in existing static application; no React runtime added.",
+  "inputs": [
+    {
+      "component": "PinCluster",
+      "attachment": "0e300421-b0c8-4e83-996d-8cdacb059856",
+      "sha256": "a417390dc858522b1f7719b340e2018ce2cfdeb808c8981fc413364936445c45"
+    },
+    {
+      "component": "DecryptedText",
+      "attachment": "79677f1f-b1d8-4e3f-aba4-23b617255be1",
+      "sha256": "52b3e90101e5d9e83e6d8b090e2b88c3698d30849175c3c6485a802090553565"
+    },
+    {
+      "component": "Cubes",
+      "attachment": "899c5527-0fed-4bd9-85ce-51239b5daf12",
+      "sha256": "03bde695cde1aebd2ddafa38cd00100edc62ac1293f7a059dc022bd840aba212"
+    }
+  ],
+  "assets": [
+    {
+      "file": "interactive-bits.min.js",
+      "bytes": 3301,
+      "sha256": "610105d6148758bec814d675f6623209144ef4dfc36320f65b325b0180bb708b"
+    },
+    {
+      "file": "interactive-bits.min.css",
+      "bytes": 4126,
+      "sha256": "6f2c342038051935cad39789ded3a6221640f13fb12401b9f28d2554c00e0b4c"
+    },
+    {
+      "file": "cubes.min.js",
+      "bytes": 13408,
+      "sha256": "1a3b585b68ae6b8767455ad1ffcfa29ec473c11375ced7eebdc2ddafeaad7494"
+    }
+  ],
+  "verification": {
+    "routes": [
+      {
+        "route": "",
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "services/",
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "labs/",
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "services/",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "labs/",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "",
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "route": "services/",
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "route": "labs/",
+        "width": 1440,
+        "overflow": false
+      }
+    ],
+    "errors": [],
+    "accessibility": [
+      {
+        "route": "services/",
+        "violations": []
+      },
+      {
+        "route": "labs/",
+        "violations": []
+      },
+      {
+        "route": "/",
+        "violations": []
+      }
+    ],
+    "liveOSSubmissionsSent": 0,
+    "webgl": {
+      "rendered": true,
+      "pointerRipple": true,
+      "pause": true,
+      "dynamicReducedMotionFallback": true
+    },
+    "reducedMotionAndTouchFallback": true,
+    "noWebglFallback": true,
+    "noJavaScriptFallback": true
+  }
+}
