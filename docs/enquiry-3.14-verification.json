@@ -1,0 +1,13 @@
+{
+  "version": "3.14.0",
+  "date": "2026-12-16",
+  "guidanceVariants": 7,
+  "draftPreserved": true,
+  "editConsentReset": true,
+  "sendingEditsDisabled": true,
+  "errorRetryAndReceipt": true,
+  "duplicateWithoutReference": true,
+  "routeChecks": 75,
+  "errors": [],
+  "liveOSSubmissionsSent": 0
+}

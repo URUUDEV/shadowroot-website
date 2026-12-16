@@ -1,6 +1,7 @@
 import { starterQuickChoices } from './project-starting-points.mjs';
 import { company, services } from '../content.mjs';
 import { academyPilot } from './academy-pilot.mjs';
+import { enquiryGuidance } from './enquiry-guidance.mjs';
 
 // The presentation has three stages; field names and the signed intake contract
 // stay identical. Answers are kept in the current page, never local storage.
@@ -26,8 +27,8 @@ export function renderDiscovery(p, inline = false) {
         <p class="field-help" data-incident-note hidden>This is an initial enquiry channel, with no guaranteed response time. Please do not send passwords, evidence files or confidential incident details.</p>
         <div class="brief-related-services" data-brief-related hidden><p>Related areas in this enquiry</p><div data-brief-related-list></div><button class="inline-button" type="button" data-clear-brief-related>Use the primary service only</button></div>
         <label>Subject<input name="subject" minlength="3" maxlength="200" required placeholder="A clear title for your enquiry"></label>
-        <label>What would you like to achieve?<textarea name="objective" rows="3" minlength="10" maxlength="1800" required placeholder="Tell us what you want to build, improve or learn."></textarea></label>
-        <p class="field-help">A short description is enough to start. Security enquiries begin with a scope discussion and do not authorize testing.</p>
+        <label><span data-objective-label>What would you like to achieve?</span><textarea name="objective" rows="3" minlength="10" maxlength="1800" required aria-describedby="objective-help" placeholder="Tell us what you want to build, improve or learn."></textarea></label>
+        <p class="field-help" id="objective-help" data-objective-help>Describe the main problem and what a useful result would look like. A short explanation is enough.</p>
       </fieldset>
       <fieldset data-wizard-step="1" hidden>
         <legend>How can we reach you?</legend>
@@ -44,7 +45,8 @@ export function renderDiscovery(p, inline = false) {
       </fieldset>
       <fieldset data-wizard-step="2" hidden>
         <legend>Review your brief</legend>
-        <p class="review-intro">Check your details below. Use Back to edit. <strong>Nothing has been submitted.</strong></p>
+        <p class="review-intro" data-review-intro>Check your details below. <strong>Nothing has been submitted.</strong></p>
+        <div class="review-edit-actions" data-review-edits><button class="inline-button" type="button" data-edit-step="0">Edit your needs</button><button class="inline-button" type="button" data-edit-step="1">Edit contact details</button></div>
         <div class="brief-preview" data-brief-preview tabindex="0" role="region" aria-label="Your draft enquiry"></div>
         <label class="enquiry-consent"><input type="checkbox" name="consent" required><span class="consent-copy">I agree that Shadowroot may store this brief and contact me about my enquiry. <a href="${p.link('privacy')}">Privacy information</a>.</span></label>
         <div class="send-options"><h3 class="sr-only" data-send-legend>Choose how to send</h3><p class="review-intro" data-send-intro>Your brief is ready. Choose WhatsApp or email below, then review and send it in your app.</p>
@@ -56,14 +58,15 @@ export function renderDiscovery(p, inline = false) {
           </div>
           <button type="button" class="inline-button" data-check-online hidden>Check online sending</button>
           <p class="submission-status" data-submission-status role="status" aria-live="polite" tabindex="-1"></p>
+          <div class="enquiry-next" data-enquiry-next hidden><h3>What happens next</h3><ol><li>Your enquiry is saved for the Shadowroot team to review.</li><li>The team can contact you using the details you provided to clarify your needs.</li><li>Any scope, costs, timetable or course place will be agreed separately.</li></ol><button class="inline-button" type="button" data-copy-reference hidden>Copy enquiry reference</button><p class="field-help" data-reference-copy-status role="status"></p></div>
           <p class="draft-handoff-reference" data-handoff-reference></p>
           <div class="brief-result-actions"><a class="button button-lime" data-brief-whatsapp href="https://wa.me/${company.whatsapp}" target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a><a class="button button-outline" data-brief-email href="mailto:${company.email}">Open email draft</a><button class="inline-button" type="button" data-download-brief>Download your brief</button><button class="inline-button" type="button" data-copy-brief>Copy your brief</button></div>
-          <p class="form-note">Your app opens a draft for you to send. A draft reference is not a receipt. If the full draft does not open, copy or download it.</p>
+          <p class="form-note" data-handoff-help>Your app opens a draft for you to send. A draft reference is not a receipt. If the full draft does not open, copy or download it.</p>
         </div>
       </fieldset>
       <div class="wizard-controls"><button class="button button-outline" type="button" data-wizard-back hidden>Back</button><span data-step-label>Step 1 of 3</span><button class="button button-lime" type="submit" data-wizard-next>Continue</button></div>
       <p class="wizard-privacy">Your answers stay here until you choose to send. <a href="${p.link('privacy')}">How your information is handled</a>.</p>
     </form>
-  </div>`;
+  </div><script type="application/json" id="enquiry-guidance">${JSON.stringify(enquiryGuidance).replace(/</g,'\\u003c')}</script>`;
   return inline ? `<div class="discovery-inline">${body}</div>` : `<dialog id="brief-dialog" class="brief-dialog discovery-dialog" aria-labelledby="discovery-title"><button class="dialog-close" type="button" aria-label="Close project brief" data-close-dialog>×</button>${body}</dialog>`;
 }
