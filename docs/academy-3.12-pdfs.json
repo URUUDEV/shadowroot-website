@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-16",
+  "catalogue": [
+    {
+      "id": "digital-essentials",
+      "name": "Digital Essentials for Work",
+      "fee": 350,
+      "weeks": 4,
+      "level": "Start with the essentials",
+      "service": "A foundation for every service",
+      "outcome": "Organise files, use email, documents and spreadsheets, and practise safer account habits through everyday work tasks."
+    },
+    {
+      "id": "web-foundations",
+      "name": "Web Builder Foundations",
+      "fee": 1200,
+      "weeks": 8,
+      "level": "Build your first website",
+      "service": "Software Engineering",
+      "outcome": "Create a small responsive website, practise accessible forms, and explain your work with Git history and a clear README."
+    },
+    {
+      "id": "automation-ai",
+      "name": "Automation & Responsible AI",
+      "fee": 950,
+      "weeks": 4,
+      "level": "Make everyday work flow",
+      "service": "AI & Automation",
+      "outcome": "Map a practical workflow using sample data, with validation, human approval and a recovery checklist."
+    }
+  ],
+  "files": [
+    {
+      "file": "shadowroot-academy-prospectus.pdf",
+      "pages": 2,
+      "sha256": "42b0f006d09f3594a99f91742c3fbb4719dd1060ca3f0f3cd732cc40751d49b5"
+    },
+    {
+      "file": "shadowroot-academy-interest-form.pdf",
+      "pages": 2,
+      "sha256": "d2533f794e404d30564fd3610035fef903ee83db504ce793d36a4ae137f65036"
+    }
+  ],
+  "visualReview": "All four pages and saved form proof inspected",
+  "liveSubmissionsSent": 0
+}
