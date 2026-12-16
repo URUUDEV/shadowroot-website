@@ -65,7 +65,7 @@ export function enhanceDocument(html,{route,p}){
   html=html.replace('<div class="footer-column"><span class="eyebrow">SHADOWROOT</span>',`<div class="footer-column"><span class="eyebrow">SHADOWROOT</span><a href="${p.link('explore')}">Explore the ecosystem</a>`);
   if(route===''){
     html=html.replace(/<h1 id="hero-title">[\s\S]*?<\/h1>/,'<h1 id="hero-title"><span class="hero-word word-engineer">Engineer.</span><br><span class="hero-word word-secure">Secure.</span> <em class="hero-word word-evolve">Evolve.</em></h1>');
-    html=html.replace('Secure software. Intelligent systems.<br>Thoughtfully designed digital experiences.<br>Technology that moves your business forward.','We build secure software, intelligent systems<br class="desktop-break"> and reliable digital infrastructure.');
+    html=html.replace('Secure software. Intelligent systems.<br>Thoughtfully designed digital experiences.<br>Technology that moves your business forward.','Websites, business software and practical automation<br class="desktop-break"> for small and growing businesses in Zambia.');
     html=html.replace('<div class="hero-content">',`<div class="hero-content">${network()}`);
     html=html.replace('class="hero-art" aria-hidden="true"','class="hero-art"');
     html=html.replace('<img class="root-sculpture"',`<a class="emblem-explore" href="#ecosystem" aria-label="Explore the Shadowroot ecosystem">${icon('map')}<span>Explore the ecosystem</span></a><img class="root-sculpture"`);

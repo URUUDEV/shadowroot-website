@@ -20,7 +20,7 @@ function navigation(html) {
   html = html.replace(/<header class="site-header header-v2">([\s\S]*?)<\/header>/, (_, header) => {
     const face = label => `<span class="nav-face">${label}</span><span class="nav-face-alt" aria-hidden="true">${label}</span>`;
     header = header.replace('Services<span class="nav-chevron"', `${face('Services')}<span class="nav-chevron"`);
-    header = header.replace(/>(Work|Labs|Academy|Company)<\/a>/g, (_, label) => `>${face(label)}</a>`);
+    header = header.replace(/>(Work|Labs|Academy|Company|Contact)<\/a>/g, (_, label) => `>${face(label)}</a>`);
     return `<header class="site-header header-v2 header-cinema">${header}</header>`;
   });
   html = html.replace('<nav id="mobile-nav" class="mobile-nav"', '<nav id="mobile-nav" class="mobile-nav mobile-cinema"');

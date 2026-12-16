@@ -1,0 +1,25 @@
+{
+  "version": "3.13.0",
+  "date": "2026-12-16",
+  "homepageHeights": [
+    {
+      "width": 1440,
+      "before": 7733,
+      "after": 4225,
+      "reductionPercent": 45
+    },
+    {
+      "width": 390,
+      "before": 9866,
+      "after": 5777,
+      "reductionPercent": 41
+    }
+  ],
+  "homepageSections": 6,
+  "serviceFitPages": 5,
+  "courseContextRetained": true,
+  "modeAndMobileFocus": true,
+  "routeChecks": 125,
+  "errors": [],
+  "liveOSSubmissionsSent": 0
+}
