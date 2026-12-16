@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-16",
+  "websiteVersion": "3.17.0",
+  "osLocalCommit": "427baf097bed07deb92c2e0f3b0f21192f3b6c69",
+  "osDeployed": false,
+  "migrationAppliedToExistingEnvironment": false,
+  "catalogueSha256": "a8f973fd9f1d75cff4bced381f16f7caef0634c4dd5e8201d603bed4282b993f",
+  "unitTests": {
+    "website": 28,
+    "os": 39
+  },
+  "osIntegrationTests": 29,
+  "websiteBrowser": {
+    "routes": [
+      {
+        "route": "pricing/",
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "quote/",
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "payment-plans/",
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "academy/",
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "pricing/",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "quote/",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "payment-plans/",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "academy/",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "pricing/",
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "route": "quote/",
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "route": "payment-plans/",
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "route": "academy/",
+        "width": 1440,
+        "overflow": false
+      }
+    ],
+    "accessibility": [
+      {
+        "route": "pricing/",
+        "violations": []
+      },
+      {
+        "route": "quote/",
+        "violations": []
+      },
+      {
+        "route": "payment-plans/",
+        "violations": []
+      },
+      {
+        "route": "academy/",
+        "violations": []
+      }
+    ],
+    "errors": [],
+    "liveOSSubmissionsSent": 0,
+    "mockedQuoteToEnquiry": true,
+    "capEnforced": true,
+    "customEnterpriseSchedule": true
+  },
+  "osComponentFixture": {
+    "syntheticComponentFixture": true,
+    "productionAuthenticationTested": false,
+    "errors": [],
+    "accessibility": [
+      {
+        "component": "ProposalEditor",
+        "violations": []
+      },
+      {
+        "component": "CatalogueEditor",
+        "violations": []
+      }
+    ],
+    "calls": 6,
+    "savedRevisedApprovedAndCleared": true,
+    "catalogueSaved": true
+  },
+  "liveOSSubmissionsSent": 0,
+  "productionPaymentsActivated": false
+}

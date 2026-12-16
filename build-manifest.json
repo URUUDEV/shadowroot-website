@@ -5,6 +5,21 @@
     "title": "Engineer. Secure. Evolve."
   },
   {
+    "route": "pricing",
+    "file": "pricing/index.html",
+    "title": "Pricing & packages"
+  },
+  {
+    "route": "quote",
+    "file": "quote/index.html",
+    "title": "Configure a project estimate"
+  },
+  {
+    "route": "payment-plans",
+    "file": "payment-plans/index.html",
+    "title": "Payment arrangements"
+  },
+  {
     "route": "services",
     "file": "services/index.html",
     "title": "Services"
@@ -22,7 +37,7 @@
   {
     "route": "services/cybersecurity",
     "file": "services/cybersecurity/index.html",
-    "title": "Security-first Engineering"
+    "title": "Cybersecurity"
   },
   {
     "route": "services/ai-automation",
