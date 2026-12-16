@@ -15,7 +15,7 @@
     document.querySelectorAll('[data-shortlist-service]').forEach(button => {
       const selected = selection.includes(button.dataset.shortlistService), service = catalogue.get(button.dataset.shortlistService);
       button.hidden = false; button.setAttribute('aria-pressed', String(selected)); button.setAttribute('aria-label', `${selected ? 'Remove' : 'Add'} ${service.name} ${selected ? 'from' : 'to'} your shortlist`);
-      button.querySelector('[data-shortlist-label]').textContent = selected ? 'Shortlisted' : selection.length === 3 ? 'Shortlist full' : 'Shortlist service'; button.querySelector('[data-shortlist-glyph]').textContent = selected ? '✓' : '+';
+      button.querySelector('[data-shortlist-label]').textContent = selected ? 'Shortlisted' : selection.length === 3 ? 'Shortlist full' : 'Shortlist service'; button.querySelector('[data-shortlist-glyph]').textContent = selected ? '✓' : '+'; button.setAttribute('aria-label',button.querySelector('[data-shortlist-label]').textContent+': '+service.name+(selected?' — remove from shortlist':''));
     });
     document.querySelectorAll('[data-shortlist-count]').forEach(element => { element.textContent = String(selection.length); });
     document.querySelectorAll('[data-shortlist-link-count]').forEach(element => { element.textContent = selection.length ? ` (${selection.length})` : ''; });

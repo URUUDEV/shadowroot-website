@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-16",
+  "automatedAccessibility": [
+    {
+      "route": "/",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "services/software-engineering",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "academy",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "contact",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "start-a-project",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "start-a-project/ideas",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "services/compare",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "/#explorer-mode",
+      "violations": []
+    },
+    {
+      "route": "/#enquiry-dialog",
+      "violations": []
+    }
+  ],
+  "measurements": [
+    {
+      "route": "/",
+      "beforeRequests": 20,
+      "afterRequests": 4,
+      "beforeDecodedBytes": 318977,
+      "afterDecodedBytes": 294288,
+      "sameHeight": true,
+      "sameHeadingGeometry": true
+    },
+    {
+      "route": "services/software-engineering",
+      "beforeRequests": 20,
+      "afterRequests": 3,
+      "beforeDecodedBytes": 318977,
+      "afterDecodedBytes": 248208,
+      "sameHeight": true,
+      "sameHeadingGeometry": true
+    },
+    {
+      "route": "academy",
+      "beforeRequests": 20,
+      "afterRequests": 3,
+      "beforeDecodedBytes": 318977,
+      "afterDecodedBytes": 248208,
+      "sameHeight": true,
+      "sameHeadingGeometry": true
+    },
+    {
+      "route": "start-a-project",
+      "beforeRequests": 20,
+      "afterRequests": 3,
+      "beforeDecodedBytes": 318977,
+      "afterDecodedBytes": 248208,
+      "sameHeight": false,
+      "sameHeadingGeometry": true
+    }
+  ],
+  "timingConclusion": "No consistent LCP gain established. Counts/decoded bytes are local lab observations, not field or wire-compressed benchmarks.",
+  "liveOSSubmissionsSent": 0
+}

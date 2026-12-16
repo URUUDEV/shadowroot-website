@@ -71,6 +71,7 @@
       button.hidden = false; button.disabled = !eligible;
       button.setAttribute('aria-pressed', String(eligible && requested));
       button.querySelector('[data-scene-label]').textContent = !eligible ? reduced.matches ? 'Reduced motion' : 'Static scene' : requested ? 'Pause motion' : 'Play motion';
+      button.setAttribute('aria-label',button.querySelector('[data-scene-label]').textContent+' — cinematic background motion');
       button.title = !eligible ? 'A still scene respects your device motion or data preferences.' : requested ? 'Pause the animated page backgrounds.' : 'Play the animated page backgrounds.';
     });
     hero.dataset.sceneState = !eligible ? 'static' : active ? 'playing' : requested ? 'suspended' : 'paused';

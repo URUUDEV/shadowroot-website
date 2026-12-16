@@ -18,5 +18,5 @@ export function polishDocument(html){
  // with the primary navigation or reducing mobile header space.
  const mode=html.match(/<button type="button" class="mode-toggle"[\s\S]*?<\/button>/)?.[0];
  if(mode){html=html.replace(mode,'');html=html.replace('<div class="footer-bottom">',`<div class="footer-preferences"><span>Explore another side of Shadowroot</span>${mode}</div><div class="footer-bottom">`);}
- return html;
+ return html.replace('aria-label="Explore the Shadowroot ecosystem"','aria-label="Explore the ecosystem"');
 }

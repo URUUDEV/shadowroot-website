@@ -25,7 +25,7 @@
   function setMode(next,{remember=true,notify=true}={}){
     mode=next==='explorer'?'explorer':'professional';
     document.body.dataset.experience=mode;
-    $$('[data-mode-toggle]').forEach(button=>{button.setAttribute('aria-pressed',String(mode==='explorer'));button.setAttribute('aria-label',mode==='explorer'?'Switch to Professional mode':'Switch to Explorer mode');button.title=mode==='explorer'?'Professional mode: conventional business presentation':'Explorer mode: public map, commands and local exploration';});
+    $$('[data-mode-toggle]').forEach(button=>{button.setAttribute('aria-pressed',String(mode==='explorer'));button.setAttribute('aria-label','Explorer mode');button.title=mode==='explorer'?'Professional mode: conventional business presentation':'Explorer mode: public map, commands and local exploration';});
     $$('[data-toggle-mode]').forEach(button=>{button.textContent=mode==='explorer'?'Switch to Professional mode':'Switch to Explorer mode';});
     if(remember)save(modeKey,mode);
     if(mode==='explorer')markArea(model.currentArea);
