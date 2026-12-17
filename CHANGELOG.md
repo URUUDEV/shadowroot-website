@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.18.0 — 17 December 2026
+
+- Added compact Build / Explore / Learn homepage paths and quicker desktop/mobile navigation.
+- Added revisitable estimate steps, a clearer scope/goal review, eligible payment choices and a smaller mobile summary.
+- Added selection-only sharing and a professionally structured printable estimate, with current-catalogue validation.
+- Added Academy section links, proposed practice activities and filters for the existing learning resources.
+- Preserved approved pricing, the signed submission contract and Academy planning boundaries. OS database work remains separate.
+
 ## 3.0.0 — 7 December 2026
 
 - Added Professional/Explorer presentation modes, local preference/reset controls and genuine exploration progress.
