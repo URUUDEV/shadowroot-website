@@ -1,0 +1,57 @@
+/* Open editorial surfaces. Spacing and typography carry the hierarchy. */
+body[data-page] :is(.project-starter-card,.compare-service,.shortlist-summary,.comparison-boundary,.starter-navigation button,.starter-process span,.starter-service-tags a,.journey-routes,.journey-routes>a,.business-choice,.price-card,.pilot-card,.academy-resource,.service-fit-plan,.commercial-entry,.commercial-disclosure,.commercial-comparison,.quote-summary,.quote-layout fieldset,.finder-result,.finder-options button,.engagement-dossier,.pilot-future-list>a,.pilot-future-list>div){border:0;border-radius:0;box-shadow:none;background:transparent}
+body[data-page] :is(.journey-routes>a,.business-choice,.price-card,.pilot-card,.academy-resource){padding:24px 0;overflow:visible}
+body[data-page] :is(.journey-routes,.business-choice-grid,.price-grid,.pilot-grid,.academy-resource-grid){gap:clamp(28px,4vw,64px);background:transparent;border:0;overflow:visible}
+body[data-page] :is(.journey-routes>a,.business-choice,.price-card,.pilot-card,.academy-resource):hover{background:transparent;box-shadow:none;transform:none}
+body[data-page] :is(.business-choice,.academy-resource,.price-card,.pilot-card) h3{letter-spacing:-.035em}
+body[data-page] .journey-routes h3{font-size:clamp(1.35rem,2vw,1.8rem);font-weight:500;letter-spacing:-.04em}
+body[data-page] .journey-routes p{max-width:30ch}
+body[data-page] .journey-index{color:#afbeb4;letter-spacing:.18em}
+body[data-page] .home-journey{padding-block:60px 88px}
+body[data-page] .journey-heading{margin-bottom:32px}
+body[data-page] :is(.business-choice-grid,.pilot-grid,.academy-resource-grid){margin-top:40px}
+body[data-page] :is(.hero-bottom,.hero-topline,.marquee,.business-next,.business-client-list li,.business-engagements,.approach,.home-trust,.labs-list,.lab-row,.service-price-list>article,.academy-jump-nav,.academy-practice,.pilot-future-list,.site-footer,.footer-bottom,.footer-preferences,.commercial-table th,.commercial-table td,.quote-breakdown,.quote-addons>div){border-color:transparent}
+body[data-page] :is(.hero-bottom,.marquee){background:transparent}
+body[data-page] .business-choice>img{margin-bottom:12px}
+body[data-page] :is(.business-choice,.academy-resource){display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+body[data-page] .academy-resource h3{font-size:1.4rem;line-height:1.25}
+body[data-page] .academy-resource p{max-width:44ch}
+body[data-page] .pilot-card .pilot-number{font-size:.8rem;position:static;opacity:1;color:#a9bdb1;margin-bottom:12px}
+body[data-page] .pilot-card h3{font-size:1.6rem;max-width:20ch}
+body[data-page] :is(.pilot-status,.pilot-meta span,.product-status){background:transparent;border-color:transparent;padding-left:0}
+body[data-page] .price-card{gap:22px}
+body[data-page] .price-card h3{font-size:1.9rem;font-weight:500}
+body[data-page] :is(.price-card,.pilot-card) .button{align-self:flex-start;flex-grow:0;margin-top:10px}
+body[data-page] :is(.page-masthead-image,.academy-art,.featured-project-art,.product-preview,.preview-toolbar,.preview-footer){border:0;box-shadow:none;border-radius:0}
+body[data-page] :is(.header-v2,.desktop-nav){border-color:transparent;box-shadow:none}
+body[data-page] .desktop-nav{background:transparent}
+body[data-page] :is(.header-estimate-link,.button-outline,.text-link,.academy-jump-nav a,.resource-filters button){border-color:transparent;box-shadow:none}
+body[data-page] .header-estimate-link{background:transparent;border-radius:0;padding-right:0;color:#c3e8cf}
+body[data-page] .academy-jump-nav{gap:24px;padding-block:10px 30px}
+body[data-page] .academy-jump-nav a{background:transparent;border-radius:0;padding:10px 0}
+body[data-page] .resource-filters{gap:20px}
+body[data-page] .resource-filters button{background:transparent;border-radius:0;padding:10px 0;color:#b3c1b9}
+body[data-page] .resource-filters button[aria-pressed=true]{background:transparent;color:#d4f2c9;text-decoration:underline;text-underline-offset:9px;text-decoration-thickness:2px}
+body[data-page] .quote-layout fieldset{padding:16px 0}
+body[data-page] .quote-layout legend{padding:0;font-size:1.55rem;letter-spacing:-.03em}
+body[data-page] .quote-summary{padding:22px 0 22px 30px}
+body[data-page] .quote-summary h2{font-size:1.3rem;font-weight:500}
+body[data-page] .quote-total{font-size:clamp(2.3rem,4vw,3.8rem);font-weight:500;letter-spacing:-.055em}
+body[data-page] :is(.quote-summary ul li,.payment-timeline li){border:0;background:transparent;padding:12px 0}
+body[data-page] .quote-step-nav button{border:0;background:transparent;border-radius:0;padding-left:0}
+body[data-page] .quote-step-nav button[aria-current=step]{background:transparent;color:#d0f0be;text-decoration:underline;text-underline-offset:7px}
+body[data-page] .quote-step-nav button:disabled{background:transparent}
+body[data-page] :is(.quote-layout input:not([type=checkbox]),.quote-layout select,.quote-layout textarea){border:0;background:#17262b;border-radius:4px}
+body[data-page] .quote-tools button{border:0;background:#172a26;border-radius:4px}
+body[data-page] .quote-tools button:first-child{background:#cbe5bc}
+body[data-page] :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #b9ead0;outline-offset:5px}
+body[data-page] .contact{border:0;box-shadow:none;border-radius:0}
+body[data-page] .mobile-quick-links a{border:0;background:transparent;padding-left:0!important}
+@media(min-width:1000px){body[data-page] .service-price-list>article{padding-block:40px}body[data-page] .section-intro{gap:60px}}
+@media(max-width:700px){body[data-page] .home-journey{padding-block:36px 48px}body[data-page] :is(.journey-routes,.business-choice-grid,.price-grid,.pilot-grid,.academy-resource-grid){gap:24px}body[data-page] :is(.journey-routes>a,.business-choice,.price-card,.pilot-card,.academy-resource){padding-block:18px}body[data-page] .quote-summary{padding:30px 0}body[data-page] .quote-layout legend{font-size:1.3rem}body[data-page] .resource-filters{gap:18px}body[data-page] .academy-jump-nav{gap:8px 20px}body[data-page] .price-card h3{font-size:1.55rem}}
+@media(prefers-reduced-motion:no-preference){body[data-page] :is(.journey-cta,.business-choice>span,.academy-resource h3){transition:color .25s ease}body[data-page] :is(.journey-routes>a,.business-choice,.academy-resource):hover :is(h3,.journey-cta){color:#bce8cb}}
+
+body[data-page] main section{border-color:transparent}
+body[data-page] :is(.project-starter-card,.compare-service,.shortlist-summary){padding:24px 0}
+body[data-page] :is(.starter-navigation button,.starter-navigation button[aria-pressed=true]){background:transparent}
+body[data-page] .starter-navigation button[aria-pressed=true]{color:#c7ebce}

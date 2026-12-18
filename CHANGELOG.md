@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.19.0 — 17 December 2026
+
+- Introduced an open editorial layout with fewer decorative borders, panels and card backgrounds.
+- Refined navigation, spacing and typography across homepage, services, pricing, Academy and estimates.
+- Preserved filled form controls, visible keyboard focus and existing functionality.
+
 ## 3.18.0 — 17 December 2026
 
 - Added compact Build / Explore / Learn homepage paths and quicker desktop/mobile navigation.
