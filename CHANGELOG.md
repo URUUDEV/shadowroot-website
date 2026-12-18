@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.22.0 — 18 December 2026
+
+- Removed the custom ribbon renderer and restored the React Bits Pill Nav adaptation.
+- Fixed active Work labels, service dropdown positioning and reduced-motion transitions.
+- Added a restrained React Bits Aurora adaptation with pause, reduced-motion and graphics-fallback support.
+- Restored a labelled WhatsApp contact widget that yields to navigation and enquiry overlays.
+- Simplified engagement wording and made estimate billing periods readable on screen, in copied summaries and in print.
+- Versioned generated asset URLs so pages load the matching release styles and scripts.
+
 ## 3.21.0 — 17 December 2026
 
 - Rebuilt the homepage around a clear offer, practical service choices and one primary next step.

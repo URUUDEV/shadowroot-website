@@ -48,7 +48,7 @@ export function installQuoteTools({root, catalogue, get, calculate, resetPackage
     print('[data-print-lines]').replaceChildren();
     for (const line of result.lines) {
       const row = document.createElement('tr');
-      for (const value of [line.name, line.billing, format(line.amountMinor)]) {
+      for (const value of [line.name, ({ONCE:'Once-off',MONTHLY:'Monthly',ANNUAL:'Annual',HOURLY:'Hourly'})[line.billing], format(line.amountMinor)]) {
         const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
       }
       print('[data-print-lines]').append(row);
@@ -59,7 +59,7 @@ export function installQuoteTools({root, catalogue, get, calculate, resetPackage
       print('[data-print-payments]').append(item);
     }
     if (!result.instalments.length) print('[data-print-payments]').textContent = 'Custom milestones and due dates to agree with an administrator.';
-    print('[data-print-renewals]').textContent = 'Later renewals: ' + (result.renewals.map(line => `${line.name} ${format(line.amountMinor)} / ${line.billing}`).join('; ') || 'none selected.');
+    print('[data-print-renewals]').textContent = 'Later renewals: ' + (result.renewals.map(line => `${line.name} ${format(line.amountMinor)} / ${periodLabel(line.billing)}`).join('; ') || 'none selected.');
     print('[data-print-domain]').textContent = selection().domain ? 'Domain requested; cost to confirm and excluded from this estimate.' : 'Domain registration is not included.';
     document.querySelector('[data-print-requirements]').textContent = get('requirements').value.trim() || 'To discuss with the Shadowroot team.';
     document.querySelector('[data-print-estimate-date]').textContent = new Intl.DateTimeFormat('en-ZM', {dateStyle:'long', timeZone:'Africa/Lusaka'}).format(new Date());
@@ -87,3 +87,4 @@ export function installQuoteTools({root, catalogue, get, calculate, resetPackage
 }
 
 const format = minor => new Intl.NumberFormat('en-ZM', {style:'currency', currency:'ZMW'}).format(minor / 100);
+const periodLabel = billing => ({ONCE:'once-off',MONTHLY:'month',ANNUAL:'year',HOURLY:'hour'})[billing];

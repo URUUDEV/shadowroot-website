@@ -1,0 +1,28 @@
+/* Restores the existing React Bits Pill Nav adaptation. David Haz (c) 2026.
+ * MIT + Commons Clause: assets/react-bits-license.txt. */
+body[data-interface=refined] .restored-pill-header .desktop-nav{display:flex;align-items:center;gap:3px;padding:5px;border:0;border-radius:999px;background:#172422;box-shadow:none;overflow:visible}
+body[data-interface=refined] .restored-pill-header .nav-services{position:relative}
+body[data-interface=refined] .restored-pill-header .desktop-nav>a,body[data-interface=refined] .restored-pill-header .nav-services>summary{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:6px;min-height:44px;padding:10px 17px;border:0;border-radius:999px;background:transparent;color:#c1d0c6;font-size:.8rem;line-height:22px;white-space:nowrap;text-decoration:none}
+body[data-interface=refined] .restored-pill-header .desktop-nav>a::before,body[data-interface=refined] .restored-pill-header .nav-services>summary::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#cbdcc0;transform:translateY(110%);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+body[data-interface=refined] .restored-pill-header .desktop-nav>a:is(:hover,:focus-visible,[aria-current=page])::before,body[data-interface=refined] .restored-pill-header .nav-services[open]>summary::before,body[data-interface=refined] .restored-pill-header .nav-services>summary:is(:hover,:focus-visible,[aria-current=page])::before{transform:translateY(0)}
+body[data-interface=refined] .restored-pill-header .desktop-nav>a:is(:hover,:focus-visible,[aria-current=page]) .nav-face,body[data-interface=refined] .restored-pill-header .nav-services[open]>summary .nav-face,body[data-interface=refined] .restored-pill-header .nav-services>summary:is(:hover,:focus-visible,[aria-current=page]) .nav-face{transform:translateY(-160%)}
+body[data-interface=refined] .restored-pill-header .desktop-nav>a:is(:hover,:focus-visible,[aria-current=page]) .nav-face-alt,body[data-interface=refined] .restored-pill-header .nav-services[open]>summary .nav-face-alt,body[data-interface=refined] .restored-pill-header .nav-services>summary:is(:hover,:focus-visible,[aria-current=page]) .nav-face-alt{transform:translateY(0)}
+body[data-interface=refined] .restored-pill-header .refined-service-menu{left:0;top:calc(100% + 12px);width:280px;max-width:calc(100vw - 40px);border-radius:16px;background:#172422;box-shadow:0 18px 48px #0006}
+body[data-interface=refined] .restored-pill-header .refined-header-cta{border-radius:999px}
+body[data-interface=refined] .restored-pill-header .desktop-nav>a:focus-visible,body[data-interface=refined] .restored-pill-header .nav-services>summary:focus-visible{outline:2px solid #d0e3c6;outline-offset:4px}
+body[data-interface=refined] .restored-pill-header .nav-services>summary[aria-current=page] .nav-chevron{border-color:#14281d}
+body[data-interface=refined] .refined-mobile-nav>a{border-radius:999px;padding:12px 18px;min-height:48px}
+body[data-interface=refined] .refined-mobile-nav>a:is([aria-current=page],:hover,:focus-visible){background:#cbdcc0;color:#14281d}
+body[data-interface=refined] .refined-hero{overflow:clip}
+.rb-aurora-backdrop{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden;opacity:.7;background:radial-gradient(ellipse at 76% 10%,#24433a66,transparent 66%);mask-image:linear-gradient(#000 25%,transparent 90%)}
+.rb-aurora-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+body[data-interface=refined] .refined-hero-copy{position:relative;z-index:1}
+.whatsapp-contact{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 18px;border:0;border-radius:999px;background:#cbdcc0;color:#14281d;font-size:.8rem;font-weight:550;box-shadow:0 7px 24px #0003;text-decoration:none}
+.whatsapp-contact svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.whatsapp-contact:hover{background:#e1ead9}.whatsapp-contact:focus-visible{outline:2px solid #d8edcd;outline-offset:5px}
+body.dialog-open .whatsapp-contact,body[data-page=start-a-project] .whatsapp-contact{display:none}
+body[data-interface=refined] .site-footer{padding-bottom:90px}
+@media(max-width:1100px){body[data-interface=refined] .restored-pill-header .desktop-nav{display:none}}
+@media(max-width:700px){.rb-aurora-backdrop{opacity:.45}body[data-interface=refined] .refined-mobile-nav{gap:7px;padding-inline:22px}.whatsapp-contact{width:50px;height:50px;min-height:50px;padding:0;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}.whatsapp-contact span{display:none}body[data-interface=refined] .site-footer{padding-bottom:88px}}
+@media(prefers-reduced-motion:reduce){.restored-pill-header .nav-face,.restored-pill-header .nav-face-alt,body[data-interface=refined] .restored-pill-header .desktop-nav>a::before,body[data-interface=refined] .restored-pill-header .nav-services>summary::before{transition:none!important}}
+@media print{.rb-aurora-backdrop,.whatsapp-contact{display:none!important}}

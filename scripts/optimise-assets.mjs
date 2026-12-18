@@ -2,9 +2,10 @@ import {fileURLToPath} from 'node:url';
 import {readFile,writeFile} from 'node:fs/promises';
 import {build,transform} from 'esbuild';
 
-const styles=['styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','atmosphere.css','backgrounds.css','journey.css','open-space.css','shader-scene.css','refined-interface.css'];
-const scripts=['site.js','experience.js','compact.js','reactbits.js','decisions.js','cinematic.js','journey.js','shader-scene.js'];
+const styles=['styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','atmosphere.css','backgrounds.css','journey.css','open-space.css','refined-interface.css','pill-nav.css'];
+const scripts=['site.js','experience.js','compact.js','reactbits.js','decisions.js','cinematic.js','journey.js','aurora.js'];
 const banner='/* Shadowroot Security Technology. Includes React Bits adaptations, copyright 2026 David Haz; MIT + Commons Clause licence: assets/react-bits-license.txt. Font licences retained in assets/. */\n';
+const assetVersion=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version;
 export const optimisedFiles=['site.min.css','site.min.js','starters.min.js','interactive-bits.min.js','cubes.min.js','interactive-bits.min.css','quote.min.js','commercial.min.css'];
 export async function buildOptimisedAssets(root){
  const css=(await Promise.all(styles.map(file=>readFile(new URL(file,root),'utf8')))).join('\n');
@@ -29,5 +30,6 @@ export function optimiseDocument(html,route,p){
  if(route)html=html.replace(/<link rel="preload" href="[^"]*sankofa-display-latin\.woff2"[^>]*>/,'');
  if(['','services','labs'].includes(route))html=html.replace('</head>',`<link rel="stylesheet" href="${p.file('interactive-bits.min.css')}">${route==='labs'?`<script src="${p.file('cubes.min.js')}" defer></script>`:`<script src="${p.file('interactive-bits.min.js')}" defer></script>`}</head>`);
  if(['pricing','quote','payment-plans','services'].includes(route))html=html.replace('</head>',`<link rel="stylesheet" href="${p.file('commercial.min.css')}">${['pricing','quote'].includes(route)?`<script src="${p.file('quote.min.js')}" defer></script>`:''}</head>`);
- return html.replace('</head>',`${route==='start-a-project/ideas'?`<script src="${p.file('starters.min.js')}" defer></script>`:''}</head>`);
+ html=html.replace('</head>',`${route==='start-a-project/ideas'?`<script src="${p.file('starters.min.js')}" defer></script>`:''}</head>`);
+ return html.replace(/((?:href|src)="[^"]+\.min\.(?:css|js))"/g,`$1?v=${encodeURIComponent(assetVersion)}"`);
 }

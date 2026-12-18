@@ -14,7 +14,6 @@ function refinedHome(p) {
       <div class="refined-actions"><a class="button button-lime" href="${p.link('pricing')}">Explore pricing ${arrow}</a><button type="button" class="refined-text-action" data-open-brief>Talk about your project ${arrow}</button></div>
       <p class="refined-hero-note">Website packages from ${startingPrice}. Scope agreed before work begins.</p>
     </div>
-    <div class="refined-hero-art" aria-hidden="true"><img src="${p.asset('root-system.svg')}" alt="" width="700" height="760" decoding="async"></div>
   </section>
   <section class="refined-services section-shell refined-section" id="expertise" aria-labelledby="refined-services-title">
     <div class="refined-section-heading"><p class="eyebrow">WHAT WE DO</p><h2 id="refined-services-title">Useful technology.<br><em>Built around your business.</em></h2><a class="refined-text-action" href="${p.link('services')}">View all services ${arrow}</a></div>
@@ -38,7 +37,7 @@ function refinedHome(p) {
 
 function navigation(route,p) {
   const links = [['pricing','Pricing'],['work','Work'],['academy','Academy'],['about','About']];
-  const link = ([url,label]) => `<a href="${p.link(url)}"${route===url?' aria-current="page"':''}>${label}</a>`;
+  const link = ([url,label]) => `<a href="${p.link(url)}"${route===url||route.startsWith(url+'/')?' aria-current="page"':''}>${label}</a>`;
   const services = [['software-engineering','Websites & software'],['ai-automation','AI & automation'],['cloud-infrastructure','Hosting & infrastructure'],['cybersecurity','Security'],['consulting-creative','Consulting & design']];
   return `<header class="site-header header-v2 refined-header"><a class="supplied-wordmark wordmark" href="${p.link('')}" aria-label="Shadowroot home"><img src="${p.asset('shadowroot-wordmark-ui.webp')}" alt="Shadowroot Security Technology" width="2026" height="375"></a><nav class="desktop-nav" aria-label="Main navigation"><details class="nav-services" id="services-menu"><summary${route.startsWith('services')?' aria-current="page"':''}>Services <span class="nav-chevron" aria-hidden="true"></span></summary><div class="refined-service-menu">${services.map(([id,label])=>`<a href="${p.link('services/'+id)}">${label}${arrow}</a>`).join('')}<a class="refined-menu-all" href="${p.link('services')}">All services ${arrow}</a></div></details>${links.map(link).join('')}</nav><a class="header-estimate-link refined-header-cta" href="${p.link('start-a-project')}">Start a project ${arrow}</a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span></button></header><nav id="mobile-nav" class="mobile-nav refined-mobile-nav" aria-label="Mobile navigation" hidden>${link(['services','Services'])}${links.map(link).join('')}${link(['contact','Contact'])}<a class="refined-mobile-estimate" href="${p.link('quote')}">Build an estimate ${arrow}</a></nav>`;
 }
@@ -54,12 +53,26 @@ function additionalPricing(p) {
 export function refineInterface(html,route,p) {
   html=html.replace('<body ', '<body data-interface="refined" ');
   html=html.replace(/<header class="site-header[^"]*">[\s\S]*?<\/header>\s*<nav id="mobile-nav"[\s\S]*?<\/nav>/,navigation(route,p));
+  // Restore the existing React Bits Pill Nav adaptation, retaining native links.
+  const face=label=>`<span class="nav-face">${label}</span><span class="nav-face-alt" aria-hidden="true">${label}</span>`;
+  html=html.replace(/<header class="site-header header-v2 refined-header">([\s\S]*?)<\/header>/,(_,header)=>{
+    header=header.replace('>Services <span class="nav-chevron"',`>${face('Services')} <span class="nav-chevron"`);
+    header=header.replace(/>(Pricing|Work|Academy|About)<\/a>/g,(_,label)=>`>${face(label)}</a>`);
+    return `<header class="site-header header-v2 refined-header header-cinema restored-pill-header">${header}</header>`;
+  });
   const control=html.match(/<button class="cinema-control"[^>]*>[\s\S]*?<\/button>/)?.[0]||'';
   html=html.replace(/<button class="cinema-control"[^>]*>[\s\S]*?<\/button>/g,'');
   if(route==='') html=html.replace(/<main id="main">[\s\S]*?<\/main>/,`<main id="main">${refinedHome(p)}</main>`);
   if(route==='pricing') html=html.replace(/<div class="service-price-list">[\s\S]*?<\/div>(?=<p class="commercial-note">Standalone recurring)/,additionalPricing(p));
   if(route==='services') html=html.replace(' data-pin-cluster','');
+  if(route==='work') html=html
+    .replace('Business relationships.<br><em>Original directions.</em>','Relationships.<br><em>Ideas in progress.</em>')
+    .replace('A place for reviewed engagement stories and the ideas we are developing. Clear about what is shared and where each story stands.','Selected business names and product explorations. Details are shared only after review.')
+    .replace('Real conversations.<br><em>New directions.</em>','Named engagements.')
+    .replace('Every engagement starts with a business need. Alongside client relationships, we explore products and experiences of our own.','These names are shared with permission. Scope, delivery status and results remain under review.');
   html=html.replace(/<div class="mobile-contact-bar"[\s\S]*?<\/div>/,'').replace(/<a class="whatsapp-float"[\s\S]*?<\/a>/,'');
+  html=html.replaceAll('WhatsApp business assistant','WhatsApp');
+  html=html.replace('</footer>',`</footer><a class="whatsapp-contact" href="https://wa.me/260979501830" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with Shadowroot (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-12 7L3 20l1.5-5A8 8 0 1 1 20 11.5Z"/><path d="M8 8c.5 3 2.5 5 5.5 5.5L15 12l-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2Z"/></svg><span>Chat on WhatsApp</span></a>`);
   html=html.replace(/<div class="footer-column"><span class="eyebrow">EXPLORE<\/span>([\s\S]*?)<\/div>/,(_,content)=>{
     const links=[...content.matchAll(/<a [\s\S]*?<\/a>/g)].map(match=>match[0]);
     const primary=links.filter(link=>/>(Services|Pricing &amp; packages|Pricing & packages|Selected engagements|Academy)<\/a>/.test(link));
