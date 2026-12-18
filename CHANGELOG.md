@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.21.0 — 17 December 2026
+
+- Rebuilt the homepage around a clear offer, practical service choices and one primary next step.
+- Simplified navigation, removed floating contact overlays and consolidated display settings in the footer.
+- Refined typography, spacing and quieter 3D depth; fixed transparent shader compositing.
+- Grouped additional pricing into expandable categories and simplified the service finder.
+- Preserved approved prices, enquiry functionality, learning disclosures and keyboard access.
+
 ## 3.20.0 — 17 December 2026
 
 - Added an original, lit 3D WebGL background sculpture with gentle cursor response.

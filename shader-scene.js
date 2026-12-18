@@ -1,6 +1,6 @@
 /* Original Shadowroot WebGL sculpture. No external renderer, textures or requests. */
 (() => {
-  const host = document.querySelector('.home-journey, .page-masthead, .commercial-intro');
+  const host = document.querySelector('.refined-hero, .commercial-intro');
   if (!host) return;
   host.classList.add('shader-scene');
   const canvas = document.createElement('canvas');
@@ -12,10 +12,11 @@
   const label = document.createElement('p'); label.textContent = 'Choose your atmosphere';
   const group = document.createElement('div'); group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Background appearance');
   const status = document.createElement('p'); status.className = 'scene-preferences-status'; status.setAttribute('role', 'status');
-  panel.append(label, group, status); settings.append(trigger, panel); host.append(settings);
+  panel.append(label, group, status); settings.append(trigger, panel);
+  (document.querySelector('.refined-display-body') || host).append(settings);
   settings.addEventListener('keydown', event => { if (event.key === 'Escape' && settings.open) { settings.open=false; trigger.focus(); } });
   document.addEventListener('pointerdown', event => { if (!settings.contains(event.target)) settings.open=false; }, {passive:true});
-  let mode = 'ambient', frame = 0, visible = false, lost = false, printing = false, time = 0, previous = 0, lastDraw = 0;
+  let mode = 'subtle', frame = 0, visible = false, lost = false, printing = false, time = 0, previous = 0, lastDraw = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover:hover) and (pointer:fine)');
   const pointer = [0, 0];
   for (const [id, text] of [['ambient', 'Ambient'], ['subtle', 'Subtle'], ['still', 'Still']]) {
@@ -30,7 +31,7 @@ mat2 turn(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float sculpture(vec3 p){p.xy=turn(.58+pointer.x*.12)*p.xy;p.yz=turn(.65+sin(time*.13)*.13+pointer.y*.1)*p.yz;p.y+=.16*sin(p.x*2.4+time*.2);vec2 q=vec2(length(p.xz)-1.12,p.y);return (length(vec2(q.x,q.y*2.1))-.23)*.45;}
 void main(){vec2 uv=(gl_FragCoord.xy-.5*resolution)/resolution.y;vec3 ro=vec3(0.,.1,4.2),rd=normalize(vec3(uv*2.9,-3.));float t=0.;vec3 p=ro;float hit=0.;
 for(int i=0;i<54;i++){p=ro+rd*t;float d=sculpture(p);if(d<.004){hit=1.;break;}t+=d;if(t>7.)break;}
-vec3 col=vec3(.025,.055,.06);float alpha=0.;if(hit>.5){vec2 e=vec2(.008,0.);vec3 n=normalize(vec3(sculpture(p+e.xyy)-sculpture(p-e.xyy),sculpture(p+e.yxy)-sculpture(p-e.yxy),sculpture(p+e.yyx)-sculpture(p-e.yyx)));vec3 light=normalize(vec3(-.5,1.,2.));float diffuse=max(dot(n,light),0.);float rim=pow(1.-max(dot(n,-rd),0.),2.);float spec=pow(max(dot(reflect(-light,n),-rd),0.),28.);float bands=.5+.5*sin(p.x*8.+p.z*5.);col=vec3(.06,.11,.12)+vec3(.17,.28,.26)*diffuse+vec3(.55,.7,.62)*spec+vec3(.12,.44,.37)*rim;col+=bands*.018;alpha=.95;}gl_FragColor=vec4(col,alpha);}`;
+vec3 col=vec3(.025,.055,.06);float alpha=0.;if(hit>.5){vec2 e=vec2(.008,0.);vec3 n=normalize(vec3(sculpture(p+e.xyy)-sculpture(p-e.xyy),sculpture(p+e.yxy)-sculpture(p-e.yxy),sculpture(p+e.yyx)-sculpture(p-e.yyx)));vec3 light=normalize(vec3(-.5,1.,2.));float diffuse=max(dot(n,light),0.);float rim=pow(1.-max(dot(n,-rd),0.),2.);float spec=pow(max(dot(reflect(-light,n),-rd),0.),28.);float bands=.5+.5*sin(p.x*8.+p.z*5.);col=vec3(.06,.11,.12)+vec3(.17,.28,.26)*diffuse+vec3(.55,.7,.62)*spec+vec3(.12,.44,.37)*rim;col+=bands*.018;alpha=.95;}gl_FragColor=vec4(col*alpha,alpha);}`;
   let program;
   function compile(type, source) {
     const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);

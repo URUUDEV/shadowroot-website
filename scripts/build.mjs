@@ -1,3 +1,4 @@
+import {refineInterface} from './refined-interface.mjs';
 import {homeJourney} from './public-journey.mjs';
 import {pricingPage,paymentPlansPage,quotePage,servicePriceLink,commercialCatalogue} from './commercial.mjs';
 import {enhanceInteractiveBits} from './interactive-bits.mjs';
@@ -120,7 +121,7 @@ function documentPage(route,title,description,body) {
 
 const pages=[];
 function add(route,title,description,render) { pages.push({route,title,description,render}); }
-add('', 'Engineer. Secure. Evolve.', 'Shadowroot Security Technology in Zambia. Websites, business software, responsible automation, infrastructure and practical technology education.', async p => {
+add('', 'Websites, software & automation', 'Shadowroot Security Technology in Zambia. Websites, business software, responsible automation, infrastructure and practical technology education.', async p => {
   let home=await readFile(path.join(root,'templates/home-v1.html'),'utf8');
   home=home.slice(home.indexOf('<main id="main">')+'<main id="main">'.length,home.indexOf('</main>'));
   home=home.replace('SHADOWROOT SECURITY TECHNOLOGY','SOFTWARE ENGINEERING · SECURITY · INTELLIGENCE');
@@ -167,7 +168,8 @@ for(const page of pages) {
   const body=await page.render(paths(page.route));
   const themed=enhanceDocument(documentPage(page.route,page.title,page.description,body),{route:page.route,p:paths(page.route)});
   const cinematic=page.route===''?enhanceCinematicHome(themed,paths(page.route)):themed;
-  const html=optimiseDocument(enhanceInteractiveBits(polishDocument(enhanceBackgrounds(enhanceAtmosphere(cinematic,page.route,paths(page.route)),page.route,paths(page.route))),page.route),page.route,paths(page.route));
+  const styled=enhanceInteractiveBits(polishDocument(enhanceBackgrounds(enhanceAtmosphere(cinematic,page.route,paths(page.route)),page.route,paths(page.route))),page.route);
+  const html=optimiseDocument(refineInterface(styled,page.route,paths(page.route)),page.route,paths(page.route));
   for(const match of html.matchAll(/assets\/([a-zA-Z0-9_.-]+)/g))referencedAssets.add(match[1]);
   const file=routeFile(page.route);
   await mkdir(path.dirname(path.join(root,file)),{recursive:true});
