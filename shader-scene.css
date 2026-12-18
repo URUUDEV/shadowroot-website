@@ -1,0 +1,20 @@
+/* Native controls using shadcn-inspired ghost-button and segmented-control styling. */
+body[data-page] .shader-scene{position:relative;isolation:isolate}
+body[data-page] .shader-scene>.shader-atmosphere{position:absolute;inset:0 0 0 auto;width:70%;height:100%;z-index:0;pointer-events:none;opacity:.72;mask-image:linear-gradient(90deg,transparent,#000 35%,#000 85%,transparent);background:radial-gradient(ellipse at 65% 55%,#1b433c55,transparent 65%)}
+body[data-page] .shader-scene[data-atmosphere=subtle]>.shader-atmosphere{opacity:.28}
+body[data-page] .shader-scene[data-shader=fallback]>.shader-atmosphere{opacity:.25}
+body[data-page] .scene-preferences{position:relative;z-index:5;display:block;width:max-content;max-width:100%;margin-top:24px;font-size:.75rem;color:#b7c9c1}
+.scene-preferences summary{cursor:pointer;list-style:none;padding:10px 0;min-height:44px;display:flex;align-items:center;gap:12px}
+.scene-preferences summary::after{content:'⌄';font-size:1rem}.scene-preferences summary::-webkit-details-marker{display:none}
+.scene-preferences[open] summary::after{content:'⌃'}
+.scene-preferences-panel{position:absolute;left:0;bottom:100%;width:290px;max-width:80vw;padding:18px;background:#15231f;border-radius:12px;box-shadow:0 18px 55px #0006}
+.scene-preferences-panel>p:first-child{font-size:.8rem;color:#e2ece5;margin-bottom:14px}
+.scene-preferences-panel [role=group]{display:flex;gap:4px;background:#0d1714;border-radius:8px;padding:4px}
+.scene-preferences-panel button{flex:1;font:inherit;font-size:.75rem;min-height:44px;padding:8px;border:0;border-radius:5px;background:transparent;color:#b9cbc1;cursor:pointer}
+.scene-preferences-panel button[aria-pressed=true]{background:#c8e2c1;color:#152c20}
+.scene-preferences-status{font-size:.7rem!important;line-height:1.6!important;margin:12px 0 0!important;color:#bbcec3!important}
+@media(max-width:700px){body[data-page] .shader-scene>.shader-atmosphere{width:100%;opacity:.34;mask-image:linear-gradient(0deg,#000,transparent 95%)}body[data-page] .shader-scene[data-atmosphere=subtle]>.shader-atmosphere{opacity:.15}}
+@media print{.shader-atmosphere,.scene-preferences{display:none!important}}
+
+body[data-page] .shader-scene>:not(.shader-atmosphere):not(.cinema-background){position:relative;z-index:1}
+body[data-page] .shader-scene>.scene-preferences{z-index:5}

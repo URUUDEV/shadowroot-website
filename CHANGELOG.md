@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.20.0 — 17 December 2026
+
+- Added an original, lit 3D WebGL background sculpture with gentle cursor response.
+- Added shadcn-inspired native appearance controls: Ambient, Subtle and Still.
+- Included reduced-motion, pause, off-screen, print and unavailable-graphics handling.
+
 ## 3.19.0 — 17 December 2026
 
 - Introduced an open editorial layout with fewer decorative borders, panels and card backgrounds.
