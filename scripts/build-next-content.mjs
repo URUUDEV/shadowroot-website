@@ -54,7 +54,7 @@ for(const page of manifest){
  const sources=['/site.min.js?v='+version];
  if(['','services'].includes(page.route))sources.push('/interactive-bits.min.js?v='+version);
  if(page.route==='labs')sources.push('/cubes.min.js?v='+version);
- if(['pricing','quote'].includes(page.route))sources.push('/quote.min.js?v='+version);
+ if(page.route==='pricing')sources.push('/quote.min.js?v='+version);
  if(page.route==='start-a-project/ideas')sources.push('/starters.min.js?v='+version);
  const description=head.children.find(n=>n.tagName==='meta'&&n.properties.name==='description')?.properties.content||'';
  const attributes=Object.fromEntries(Object.entries(body.properties).map(([key,value])=>[key.startsWith('data')?key.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()):key,value]));

@@ -1,6 +1,7 @@
 import {estimate} from './estimate.mjs';
 
 // Shared URLs contain priced selections only. Free text and contact details stay out.
+/** @param {import('./types').Catalogue} catalogue @param {string} search */
 export function readQuoteSelection(catalogue, search) {
   const defaults = {packageId: 'digital-starter', baseMinor: 100000, quantity: 1, addons: [], paymentPlan: 'SPLIT', domain: false};
   const params = new URLSearchParams(search);
@@ -26,6 +27,7 @@ export function readQuoteSelection(catalogue, search) {
   }
 }
 
+/** @param {import('./types').Catalogue} catalogue @param {import('./types').QuoteSelection} input @param {string} origin */
 export function quoteSelectionUrl(catalogue, input, origin) {
   estimate(catalogue, input);
   const url = new URL('/quote/', origin);

@@ -16,7 +16,7 @@ function loadScript(source:string){
 export function PublicRuntime({sources}:{sources:string[]}){
  useEffect(()=>{
   let cancelled=false;
-  async function initialize(){for(const source of sources){if(cancelled)return;await loadScript(source);}if(!cancelled)document.documentElement.dataset.publicRuntime='ready';}
+  async function initialize(){for(const source of sources){if(cancelled)return;await loadScript(source);}if(!cancelled){document.documentElement.dataset.publicRuntime='ready';document.dispatchEvent(new Event('shadowroot-ready'));}}
   void initialize().catch(()=>console.error('Website features could not initialize.'));
   return()=>{cancelled=true;};
  },[sources]);

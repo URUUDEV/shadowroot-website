@@ -1,4 +1,6 @@
+/** @param {number} minor */
 export const money=minor=>new Intl.NumberFormat('en-ZM',{style:'currency',currency:'ZMW'}).format(minor/100);
+/** @param {import('./types').Catalogue} catalogue @param {Omit<import('./types').QuoteSelection,'domain'|'quantity'> & {domain?:boolean,quantity?:number}} input */
 export function estimate(catalogue,input){
  const selected=catalogue.packages.find(p=>p.id===input.packageId&&p.visible);
  if(!selected)throw new Error('Choose an available package.');

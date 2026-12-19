@@ -15,7 +15,7 @@ const config = [
   ...nextTypescript,
   { files: ['**/*.mjs'], rules: {'@typescript-eslint/no-unused-vars':'off'} },
   { files: ['components/ContentTree.tsx','app/**/layout.tsx','app/not-found.tsx'], rules: { '@next/next/no-img-element': 'off', '@next/next/no-css-tags': 'off', '@next/next/no-page-custom-font': 'off' } },
-  // A document navigation initializes the retained controllers after a missing-page visit.
-  { files: ['app/not-found.tsx'], rules: {'@next/next/no-html-link-for-pages':'off'} },
+  // Document navigation initializes the retained enquiry/navigation controllers.
+  { files: ['app/not-found.tsx','components/QuoteBuilder.tsx'], rules: {'@next/next/no-html-link-for-pages':'off'} },
 ];
 export default config;

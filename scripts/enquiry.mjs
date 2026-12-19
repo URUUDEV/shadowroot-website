@@ -16,6 +16,7 @@ export function renderDiscovery(p, inline = false) {
     <noscript><p class="field-help">Please enable JavaScript for the guided brief, or contact us directly on <a href="https://wa.me/${company.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a> or <a href="mailto:${company.email}">email</a>.</p></noscript>
     <ol class="discovery-progress" aria-label="Project enquiry stages">${stages.map((label, i) => `<li data-progress="${i}" aria-label="${i + 1}. ${label}"${i === 0 ? ' aria-current="step"' : ''}><span>${label}</span></li>`).join('')}</ol>
     <p class="discovery-announcement sr-only" role="status" aria-live="polite"></p>
+    <section class="enquiry-estimate" data-enquiry-estimate hidden aria-labelledby="enquiry-estimate-title"><span class="eyebrow">YOUR ESTIMATE IS ATTACHED</span><h3 id="enquiry-estimate-title" data-enquiry-estimate-title></h3><p class="field-help">Your scope and goal are included. Review everything before sending.</p><details><summary>View estimate details</summary><pre data-enquiry-estimate-text></pre></details><button class="inline-button" type="button" data-remove-enquiry-estimate>Remove estimate</button><p class="field-help" data-enquiry-estimate-status role="status"></p></section>
     <form class="discovery-form" method="post" action="/api/submissions" novalidate>
       <div class="enquiry-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <fieldset data-wizard-step="0">

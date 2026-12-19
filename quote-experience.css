@@ -1,0 +1,73 @@
+/* A focused, open estimate workspace. Selection boundaries use spacing and tone. */
+body[data-page=quote] .commercial-intro{padding-bottom:28px}
+body[data-page=quote] .commercial-intro>p{max-width:56ch}
+body[data-page=quote] .quote-layout{grid-template-columns:minmax(0,1.3fr) minmax(280px,.75fr);gap:clamp(32px,5vw,80px)}
+body[data-page=quote] .quote-step-nav ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body[data-page=quote] .quote-step-nav button{font-size:.8rem;gap:9px;min-height:44px}
+body[data-page=quote] .quote-step-nav button:disabled{color:#9caaa4}
+body[data-page=quote] .quote-progress{font-size:.76rem;scroll-margin-top:120px;color:#b5cdb9}
+body[data-page=quote] .quote-notice:empty,body[data-page=quote] .quote-validation:empty{display:none}
+body[data-page=quote] .quote-notice,body[data-page=quote] .quote-validation{font-size:.85rem;color:#e9cf9d;max-width:60ch}
+body[data-page=quote] .quote-layout fieldset{padding:22px 0 0;min-height:350px}
+body[data-page=quote] .quote-layout legend{font-size:clamp(1.4rem,2.1vw,2rem);line-height:1.3;margin-bottom:20px}
+body[data-page=quote] .quote-field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body[data-page=quote] .quote-layout input:not([type=checkbox]):not([type=radio]),body[data-page=quote] .quote-layout select,body[data-page=quote] .quote-layout textarea{font-size:.9rem;min-height:48px;padding:14px;background:#18262b;border:0;border-radius:5px;max-width:100%;color:#edf2e8}
+body[data-page=quote] .quote-layout input:read-only{color:#c5d5c6;background:#122024}
+body[data-page=quote] .quote-scope{color:#c4d0c6;line-height:1.8;font-size:.92rem;max-width:60ch}
+body[data-page=quote] .quote-scope-adjustment{margin:26px 0 30px}
+body[data-page=quote] .quote-scope-adjustment summary{cursor:pointer;font-size:.87rem;min-height:44px;color:#d4e9c4}
+body[data-page=quote] .quote-scope-adjustment summary>span{display:block;margin-top:6px;font-size:.76rem;color:#b3c1b6}
+body[data-page=quote] .quote-scope-adjustment[open]>summary{margin-bottom:18px}
+body[data-page=quote] .quote-layout .commercial-note{font-size:.8rem;line-height:1.8;color:#b3c0b7}
+body[data-page=quote] .quote-addons>div{padding-top:7px;padding-bottom:7px;gap:20px}
+body[data-page=quote] .quote-addons>div>label:first-child{cursor:pointer;min-height:60px;font-size:.9rem}
+body[data-page=quote] .quote-addons small{margin-top:4px;font-size:.74rem;color:#b3c0b7}
+body[data-page=quote] .quote-addons input:disabled{opacity:.45}
+body[data-page=quote] .quote-domain{display:flex;gap:12px;align-items:center;font-size:.9rem}
+body[data-page=quote] .quote-plan-options{display:grid;gap:12px}
+body[data-page=quote] .quote-plan-option{display:flex;align-items:flex-start;gap:14px;padding:16px 0;min-height:64px;cursor:pointer}
+body[data-page=quote] .quote-plan-option input[type=radio]{appearance:auto;width:20px;height:20px;margin:3px 0 0;accent-color:#d0e8bd;flex-shrink:0}
+body[data-page=quote] .quote-plan-option small{display:block;margin-top:7px;color:#b3c0b7;line-height:1.7;font-size:.77rem}
+body[data-page=quote] .quote-plan-option:has(:disabled){color:#a5b0a7;cursor:default}
+body[data-page=quote] .quote-plan-option:has(:checked)>span{color:#e1efd5}
+body[data-page=quote] .quote-review-section{margin-bottom:28px}
+body[data-page=quote] .quote-review-section>div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+body[data-page=quote] .quote-review-section h3{font-size:.86rem;margin:0;color:#d8e6d1}
+body[data-page=quote] .quote-review-section .inline-button{font-size:.76rem;min-height:36px}
+body[data-page=quote] .quote-review-section p{color:#c5d0c6;font-size:.9rem;overflow-wrap:anywhere}
+body[data-page=quote] .quote-navigation{justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+body[data-page=quote] .quote-navigation .button:only-child{margin-left:auto}
+body[data-page=quote] .quote-exit{font-size:.8rem;color:#b3c0b7;margin-top:32px}
+body[data-page=quote] .quote-exit a{color:#d0e7bc;text-underline-offset:4px;text-decoration:underline}
+body[data-page=quote] .quote-summary{top:110px;padding:20px 0 20px 18px}
+body[data-page=quote] .quote-summary h2{font-size:1.15rem}
+body[data-page=quote] .quote-summary h3{font-size:.86rem;margin-top:20px}
+body[data-page=quote] .quote-total{font-size:clamp(2.3rem,3.8vw,3.9rem);letter-spacing:-.045em;color:#d0e7bc}
+body[data-page=quote] .quote-summary .quote-breakdown{max-height:46vh;overflow:auto;scrollbar-width:thin}
+body[data-page=quote] .quote-summary ul li{font-size:.78rem}
+body[data-page=quote] .quote-tools{gap:8px}
+body[data-page=quote] .quote-tools button{font-size:.77rem;background:transparent;color:#d0e7bc;padding:10px 0}
+body[data-page=quote] .quote-tools button:first-child{background:#cbe5bc;color:#17261c;padding:13px 15px}
+body[data-page=quote] [data-copy-status]{font-size:.78rem;color:#c7dcb9;overflow-wrap:anywhere}
+.quote-mobile-total{display:none}
+.enquiry-estimate{margin:22px 0 26px;padding:20px 0;background:transparent}
+.enquiry-estimate h3{font-size:1.1rem;color:#d8e8cb;margin-top:10px;overflow-wrap:anywhere}
+.enquiry-estimate>details{margin:12px 0}
+.enquiry-estimate summary{color:#cee4bb;font-size:.82rem;cursor:pointer;min-height:40px}
+.enquiry-estimate pre{font:inherit;font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;color:#c1d0c3;line-height:1.8}
+.enquiry-estimate .inline-button{font-size:.78rem;min-height:40px}
+.discovery[data-quote-attached]>.eyebrow,.discovery[data-quote-attached]>.dialog-intro,.discovery[data-quote-attached]>.enquiry-context-chip{display:none}
+.discovery[data-quote-attached]>h2{font-size:1.7rem;line-height:1.35;margin:0 30px 14px 0}
+.discovery[data-quote-attached]>h2 br{display:none}.discovery[data-quote-attached]>h2 em{margin-left:.25em}
+.discovery[data-quote-attached] .discovery-progress{margin-block:20px 12px}
+.discovery[data-quote-attached] .enquiry-estimate{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;margin:12px 0 20px;padding:10px 0}
+.discovery[data-quote-attached] .enquiry-estimate>:is(.eyebrow,h3,.field-help){grid-column:1/-1}
+.discovery[data-quote-attached] .enquiry-estimate .field-help{margin-block:8px}
+.discovery[data-quote-attached] .enquiry-estimate details{margin:0}
+.discovery[data-quote-attached] .enquiry-estimate summary{display:list-item;min-height:40px;padding-top:8px}
+.discovery[data-quote-attached] .enquiry-estimate [role=status]:empty{display:none}
+.discovery[data-quote-attached] .enquiry-estimate[hidden]{display:none}
+@media(max-width:700px){body[data-page=quote] .whatsapp-contact{display:none}body[data-page=quote] .quote-layout input:not([type=checkbox]):not([type=radio]),body[data-page=quote] .quote-layout select,body[data-page=quote] .quote-layout textarea{font-size:1rem}}
+@media(max-width:900px){body[data-page=quote] .quote-layout{gap:28px;grid-template-columns:minmax(0,1fr) minmax(250px,.7fr)}body[data-page=quote] .quote-field-pair{grid-template-columns:1fr;gap:0}}
+@media(max-width:700px){body[data-page=quote] .commercial-intro h1{font-size:2.55rem}body[data-page=quote] .quote-layout{grid-template-columns:1fr;gap:20px}body[data-page=quote] .quote-workspace{min-width:0}body[data-page=quote] .quote-step-nav ol{gap:8px}body[data-page=quote] .quote-step-nav button{font-size:.72rem;gap:6px}body[data-page=quote] .quote-layout fieldset{min-height:0;padding-top:12px}body[data-page=quote] .quote-field-pair{grid-template-columns:1fr}body[data-page=quote] .quote-summary{position:static;padding:26px 0}body[data-page=quote] .quote-summary .quote-breakdown{max-height:none}body[data-page=quote] .quote-mobile-total{display:flex;position:sticky;top:72px;z-index:15;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;padding:14px 0;background:#0b1418;color:#e5eddf;font-size:.85rem}body[data-page=quote] .quote-mobile-total strong{font-size:1.35rem;white-space:nowrap;letter-spacing:-.03em;color:#d0e7bc}body[data-page=quote] .quote-mobile-total small{display:block;font-size:.65rem;color:#bbc9bc;margin-top:4px}body[data-page=quote] .quote-progress{scroll-margin-top:158px}body[data-page=quote] .quote-navigation .button{padding:13px 16px;font-size:.8rem;min-height:48px}body[data-page=quote] .quote-addons>div{grid-template-columns:minmax(0,1fr) 70px}body[data-page=quote] .quote-review-section>div{gap:8px 14px}}
+@media(prefers-reduced-motion:no-preference){body[data-page=quote] .quote-react fieldset:not([hidden]){animation:quote-panel-in .2s ease-out}@keyframes quote-panel-in{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}}

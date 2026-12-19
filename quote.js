@@ -1,39 +1,10 @@
-const billingLabel={ONCE:'once-off',MONTHLY:'month',ANNUAL:'year',HOURLY:'hour'};
-import {estimate,money} from './commercial/estimate.mjs';
-import {installQuoteTools} from './quote-tools.js';
-(() => {
- 'use strict';
- document.querySelector('[data-billing-display]')?.addEventListener('change',event=>{document.querySelectorAll('[data-recurring-minor]').forEach(node=>{const amount=Number(node.dataset.recurringMinor),period=node.dataset.period,display=event.target.value;node.textContent=['MONTHLY','ANNUAL'].includes(period)&&display!=='native'?money(display==='annual'?(period==='MONTHLY'?amount*12:amount):(period==='ANNUAL'?Math.round(amount/12):amount))+(display==='annual'?' / year equivalent':' / month equivalent'):money(amount)+' / '+({ONCE:'once-off',MONTHLY:'month',ANNUAL:'year',HOURLY:'hour'})[period];});});
- const root=document.querySelector('[data-quote-builder]');if(!root)return;
- const catalogue=JSON.parse(document.querySelector('#commercial-catalogue').textContent),form=root.querySelector('form'),get=name=>form.elements.namedItem(name),$=s=>root.querySelector(s);
- let step=0,furthest=0,result=null,error='',summary='';
- function options(){const category=get('category').value;[...get('packageId').options].forEach(option=>{option.hidden=option.dataset.category!==category;option.disabled=option.hidden;});if(get('packageId').selectedOptions[0]?.disabled)get('packageId').value=[...get('packageId').options].find(o=>!o.disabled).value;}
- function resetPackage(){const p=catalogue.packages.find(p=>p.id===get('packageId').value);const custom=form.querySelector('[data-custom-plan]');custom.hidden=p.category!=='enterprise';custom.disabled=custom.hidden;if(custom.disabled&&get('paymentPlan').value==='CUSTOM')get('paymentPlan').value='SPLIT';get('baseAmount').value=(p.minMinor/100).toString();get('baseAmount').min=(p.minMinor/100).toString();get('baseAmount').max=(p.maxMinor/100).toString();$('[data-package-scope]').textContent=p.scope;$('[data-budget-range]').textContent='Base range: '+money(p.minMinor)+'–'+money(p.maxMinor)+' / '+billingLabel[p.billing];$('[data-quote-enquiry]').dataset.service=({website:'software-engineering',software:'software-engineering',enterprise:'software-engineering',security:'cybersecurity',automation:'ai-automation',care:'cloud-infrastructure',cloud:'cloud-infrastructure',email:'cloud-infrastructure',consulting:'consulting-creative',academy:'academy'})[p.category];}
- function calculate(){
-  const addons=[...form.querySelectorAll('[name=addon]:checked')].map(node=>({id:node.value,quantity:Number(get('quantity-'+node.value).value)}));
-  const input={packageId:get('packageId').value,baseMinor:Math.round(Number(get('baseAmount').value)*100),quantity:Number(get('quantity').value),addons,paymentPlan:get('paymentPlan').value};
-  let priced;try{priced=estimate(catalogue,{...input,paymentPlan:'FULL'});}catch{/* Existing error below explains invalid scope. */}
-  for(const option of get('paymentPlan').options){const policy=catalogue.paymentPlans.find(p=>p.id===option.value);if(policy)option.disabled=Boolean(priced&&priced.totalMinor<policy.minimumMinor);}
-  if(get('paymentPlan').selectedOptions[0]?.disabled){get('paymentPlan').value='SPLIT';input.paymentPlan='SPLIT';$('[data-quote-notice]').textContent='Your previous payment preference needs a higher total. Split payments are selected; review your preference.';}
-  try{result=estimate(catalogue,input);error='';}catch(e){result=null;error=e.message;}
-  $('[data-quote-error]').textContent=error;
-  $('[data-quote-total]').textContent=result?money(result.totalMinor):'Adjust the estimate';
-  $('[data-quote-name]').textContent=result?result.selected.name:'';
-  for(const selector of ['[data-quote-lines]','[data-quote-instalments]','[data-quote-renewals]'])$(selector).replaceChildren();
-  $('[data-copy-estimate]').disabled=!result;$('[data-quote-enquiry]').disabled=!result;
-  if(!result){$('[data-quote-initial]').textContent=error;summary='';return;}
-  result.lines.forEach(line=>{const li=document.createElement('li'),name=document.createElement('span'),price=document.createElement('strong');name.textContent=line.name+' · '+billingLabel[line.billing];price.textContent=money(line.amountMinor);li.append(name,price);$('[data-quote-lines]').append(li);});
-  result.instalments.forEach(part=>{const li=document.createElement('li'),strong=document.createElement('strong');li.textContent=part.label+' ';strong.textContent=money(part.amountMinor);li.append(strong);$('[data-quote-instalments]').append(li);});
-  $('[data-quote-initial]').textContent=result.instalments.length?'Initial payment '+money(result.instalments[0].amountMinor)+' · Remaining '+money(result.totalMinor-result.instalments[0].amountMinor):'Custom deposit, milestones and due dates to be agreed with an administrator.';
-  const renewal=document.createElement('p');renewal.className='commercial-note';renewal.textContent=result.renewals.length?'Later renewals: '+result.renewals.map(l=>l.name+' '+money(l.amountMinor)+' / '+billingLabel[l.billing]).join('; '):'No recurring renewal selected.';$('[data-quote-renewals]').append(renewal);
-  if(get('domain').checked){const note=document.createElement('p');note.className='commercial-note';note.textContent='Domain requested: price pending; not included in this estimate.';$('[data-quote-renewals]').append(note);}
-  summary=['Indicative quotation request · catalogue v'+catalogue.version,'Package: '+result.selected.name,'Starting scope: '+result.selected.scope,...result.lines.map(l=>l.name+': '+money(l.amountMinor)+' / '+billingLabel[l.billing]),'Initial estimate: '+money(result.totalMinor),'Payment preference: '+result.plan.name,...result.instalments.map(l=>l.label+': '+money(l.amountMinor)),get('domain').checked?'Domain requested: cost to confirm.':'Domain not included.',renewal.textContent,'Subject to scope, cost and administrator review. Taxes and unpriced third-party costs to confirm.'].join('\n');
- }
- function show(){furthest=Math.max(furthest,step);root.querySelectorAll('[data-quote-jump]').forEach(button=>{const index=Number(button.dataset.quoteJump);button.disabled=index>furthest;if(index===step)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});root.querySelectorAll('[data-quote-step]').forEach(node=>{node.hidden=Number(node.dataset.quoteStep)!==step;});$('[data-quote-progress]').textContent='Step '+(step+1)+' of 8 · '+['Service','Package','Requirements','Additions','Budget','Payment','Review','Enquiry'][step];$('[data-quote-back]').hidden=step===0;$('[data-quote-next]').hidden=step===7;$('[data-quote-progress]').focus({preventScroll:true});if(matchMedia('(max-width:700px)').matches)$('[data-quote-progress]').scrollIntoView({block:'start',behavior:'instant'});}
- get('category').addEventListener('change',()=>{options();resetPackage();calculate();});get('packageId').addEventListener('change',()=>{resetPackage();calculate();});form.addEventListener('input',calculate);form.addEventListener('change',calculate);form.addEventListener('submit',e=>e.preventDefault());
- $('[data-quote-next]').addEventListener('click',()=>{const current=root.querySelector('[data-quote-step="'+step+'"]');for(const field of current.querySelectorAll('input,textarea,select'))if(!field.reportValidity())return;if(step>=4&&!result){$('[data-quote-error]').textContent=error;return;}step=Math.min(7,step+1);show();});$('[data-quote-back]').addEventListener('click',()=>{step=Math.max(0,step-1);show();});
- $('[data-copy-estimate]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary+'\nRequirements: '+get('requirements').value);$('[data-copy-status]').textContent='Estimate copied.';}catch{$('[data-copy-status]').textContent='Copy is unavailable. Your estimate is still shown above.';}});
- $('[data-quote-enquiry]').addEventListener('click',()=>{if(!result)return;document.dispatchEvent(new CustomEvent('shadowroot-quote',{detail:{summary,requirements:get('requirements').value,totalMinor:result.totalMinor,service:$('[data-quote-enquiry]').dataset.service}}));});
- const initial=catalogue.packages.find(p=>p.id===new URL(location.href).searchParams.get('package')&&p.visible);if(initial){get('category').value=initial.category;get('packageId').value=initial.id;}options();resetPackage();get('paymentPlan').value='SPLIT';calculate();
- installQuoteTools({root,catalogue,get,calculate,resetPackage,options,goToStep:target=>{if(target>furthest)return;for(let i=0;i<target;i++){const panel=root.querySelector('[data-quote-step="'+i+'"]');for(const field of panel.querySelectorAll('input,textarea,select'))if(!field.disabled&&!field.reportValidity()){step=i;show();return;}}step=target;show();}});
-})();
+// Pricing display only; the estimate builder is a native React component.
+import {money} from './commercial/estimate.mjs';
+document.querySelector('[data-billing-display]')?.addEventListener('change',event=>{
+ document.querySelectorAll('[data-recurring-minor]').forEach(node=>{
+  const amount=Number(node.dataset.recurringMinor),period=node.dataset.period,display=event.target.value;
+  node.textContent=['MONTHLY','ANNUAL'].includes(period)&&display!=='native'
+   ?money(display==='annual'?(period==='MONTHLY'?amount*12:amount):(period==='ANNUAL'?Math.round(amount/12):amount))+(display==='annual'?' / year equivalent':' / month equivalent')
+   :money(amount)+' / '+({ONCE:'once-off',MONTHLY:'month',ANNUAL:'year',HOURLY:'hour'})[period];
+ });
+});

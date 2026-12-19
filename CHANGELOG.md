@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.2.0 — 19 December 2026
+
+- Replaced the eight-stage estimate controller with a native React builder: scope, extras, payment and review.
+- Added a persistent mobile total, clearer payment eligibility and a compact enquiry handoff that reuses the business goal.
+- Attached estimates separately from written requirements; revisions replace the attachment and preserve existing notes and budget.
+- Retained selection-only sharing, printable estimates, approved pricing limits and explicit submission consent.
+- Retired the legacy estimate scripts; the pricing page retains only its billing-period display controller.
+
 ## 4.1.0 — 19 December 2026
 
 - Added three coherent original vector illustrations for service, company and Academy scenes.
