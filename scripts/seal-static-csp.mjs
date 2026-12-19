@@ -23,7 +23,7 @@ async function seal(){
   async function walk(directory){let entries;try{entries=await readdir(directory,{withFileTypes:true});}catch(error){if(error.code==='ENOENT')return;throw error;}
    for(const item of entries){const file=path.join(directory,item.name);if(item.isDirectory()){if(item.name!=='node_modules'&&!item.name.endsWith('.func'))await walk(file);continue;}
     if(!item.name.endsWith('.html')||(kind==='functions'&&!item.name.endsWith('.prerender-fallback.html')))continue;
-    const relative=path.relative(base,file).split(path.sep).join('/');const route=outputRoute(relative);candidates.push(file);
+    let relative=path.relative(base,file).split(path.sep).join('/');if(kind==='cache')relative=relative.replace(/^[^/]+\/[a-f0-9]+\/\$\/?/,'');const route=outputRoute(relative);candidates.push(file);
     if(!Object.hasOwn(prerender.routes,route)&&!['/_not-found','/_global-error'].includes(route))continue;
     const policy=pagePolicy(await readFile(file,'utf8'));if(policy.length>12000)throw Error('Static page CSP exceeds its header budget: '+route);
     policies.set(route,policy);locations.set(route,path.relative(root,file).split(path.sep).join('/'));
@@ -31,6 +31,7 @@ async function seal(){
   }await walk(base);
  }
  await collect(path.join(build,'server','app'),'next');await collect(path.join(build,'server','pages'),'next');
+ await collect(path.join(build,'server','route-cache'),'cache');
  const deployments=[path.join(root,'.vercel','output')];
  if(process.env.VERCEL==='1'&&root.startsWith('/vercel/'))deployments.push('/vercel/output');
  for(const deployment of deployments){await collect(path.join(deployment,'static'),'static');await collect(path.join(deployment,'functions'),'functions');}
