@@ -1,7 +1,7 @@
 /* React Bits Aurora adaptation for Shadowroot. Copyright (c) 2026 David Haz.
  * MIT + Commons Clause; full licence: assets/react-bits-license.txt.
  * Source e3c1ea9d2202df96f8a276b3249d998c56a9b956; original shader/colour helpers, native lifecycle. */
-(() => {
+export function mountAurora(host) {
 'use strict';
 const MAX_STOPS = 5;
 const MAX_LAYERS = 3;
@@ -218,22 +218,22 @@ const link = gl => {
 };
 
 
-const host=document.querySelector('.refined-hero');
 if(!host)return;
+const events=new AbortController(),options={signal:events.signal};
 const layer=document.createElement('div');layer.className='rb-aurora-backdrop';layer.setAttribute('aria-hidden','true');
 const canvas=document.createElement('canvas');canvas.className='rb-aurora-canvas';layer.append(canvas);host.prepend(layer);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let gl=null,linked=null,buffer=null,vao=null,lost=false,printing=false,visible=true,raf=0,last=0,painted=0,clock=0;
-let settled=false,settleTimer=0;
+let settled=false,settleTimer=0,disposed=false;
 try{
  if(!navigator.connection?.saveData)gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
  if(gl){linked=link(gl);if(linked){buffer=gl.createBuffer();vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);}}
 }catch{linked=null;}
 const palette=new Float32Array(MAX_STOPS*3);
 unwrapHues([[.33,.47,.42],[.51,.65,.54],[.36,.49,.5]].map(toOklch)).forEach((stop,index)=>palette.set(stop,index*3));
-const canAnimate=()=>Boolean(linked&&!lost&&!settled&&visible&&!printing&&!document.hidden&&!reduce.matches&&!navigator.connection?.saveData&&!document.body.classList.contains('dialog-open'));
+const canAnimate=()=>Boolean(!disposed&&linked&&!lost&&!settled&&visible&&!printing&&!document.hidden&&!reduce.matches&&!navigator.connection?.saveData&&!document.body.classList.contains('dialog-open'));
 function render(){
- if(!linked||lost||printing||!visible)return;
+ if(disposed||!linked||lost||printing||!visible)return;
  const width=Math.max(1,Math.min(1000,Math.round(host.clientWidth))),height=Math.max(1,Math.min(600,Math.round(host.clientHeight)));
  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
  const u=linked.uniforms;gl.viewport(0,0,width,height);gl.useProgram(linked.program);gl.bindVertexArray(vao);
@@ -241,14 +241,14 @@ function render(){
  gl.uniform1f(u.uAmplitude,.6);gl.uniform1f(u.uBlend,.9);gl.uniform1f(u.uHeight,.36);gl.uniform1f(u.uScale,1.1);gl.uniform1f(u.uGlow,.35);gl.uniform1f(u.uBrightness,.75);gl.uniform1i(u.uLayers,1);gl.uniform1f(u.uFlip,0);gl.uniform3f(u.uPointer,0,0,0);gl.uniform1f(u.uReveal,1);gl.uniform1f(u.uOpacity,.6);gl.uniform1f(u.uLightMode,0);gl.drawArrays(gl.TRIANGLES,0,3);
 }
 function frame(now){raf=0;if(!canAnimate())return;if(now-painted>=1000/24){clock+=last?clamp((now-last)/1000,0,.1)*.18:0;last=now;painted=now;render();}raf=requestAnimationFrame(frame);}
-function sync(){cancelAnimationFrame(raf);raf=0;last=0;host.dataset.auroraState=!linked||lost?'fallback':canAnimate()?'playing':'static';render();if(canAnimate()){if(!settleTimer)settleTimer=setTimeout(()=>{settled=true;sync();},4500);raf=requestAnimationFrame(frame);}}
-if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{rootMargin:'60px'}).observe(host);
-document.addEventListener('visibilitychange',sync);document.addEventListener('shadowroot-motion-change',()=>queueMicrotask(sync));
-new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
-reduce.addEventListener('change',sync);navigator.connection?.addEventListener?.('change',sync);
-window.addEventListener('resize',sync,{passive:true});window.addEventListener('beforeprint',()=>{printing=true;sync();});window.addEventListener('afterprint',()=>{printing=false;sync();});
-window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);raf=0;});window.addEventListener('pageshow',sync);
-canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;sync();});
+function sync(){if(disposed)return;cancelAnimationFrame(raf);raf=0;last=0;host.dataset.auroraState=!linked||lost?'fallback':canAnimate()?'playing':'static';render();if(canAnimate()){if(!settleTimer)settleTimer=setTimeout(()=>{settled=true;sync();},4500);raf=requestAnimationFrame(frame);}}
+const intersection='IntersectionObserver'in window?new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{rootMargin:'60px'}):null;intersection?.observe(host);
+document.addEventListener('visibilitychange',sync,options);
+const mutation=new MutationObserver(sync);mutation.observe(document.body,{attributes:true,attributeFilter:['class']});
+reduce.addEventListener('change',sync,options);navigator.connection?.addEventListener?.('change',sync,options);
+window.addEventListener('resize',sync,{...options,passive:true});window.addEventListener('beforeprint',()=>{printing=true;sync();},options);window.addEventListener('afterprint',()=>{printing=false;sync();},options);
+window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);raf=0;},options);window.addEventListener('pageshow',sync,options);
+canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;sync();},options);
 sync();
-
-})();
+return()=>{disposed=true;events.abort();intersection?.disconnect();mutation.disconnect();cancelAnimationFrame(raf);clearTimeout(settleTimer);if(gl){if(buffer)gl.deleteBuffer(buffer);if(vao)gl.deleteVertexArray(vao);if(linked)gl.deleteProgram(linked.program);}layer.remove();delete host.dataset.auroraState;};
+}

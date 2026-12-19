@@ -1,17 +1,17 @@
 // Shadowroot's shared cinematic composition. Content stays visible without JS.
 const backdrop = `<div class="cinema-background" aria-hidden="true"><div class="cinema-depth"></div><div class="cinema-haze haze-cyan" data-scene-haze></div><div class="cinema-haze haze-warm" data-scene-haze></div><div class="cinema-light" data-scene-light></div><div class="cinema-grain"></div><div class="cinema-vignette"></div></div>`;
 const sceneImages = {
-  services: ['precision-plates', 'Layered charcoal precision plates', 'Material study · illustrative concept'],
-  'services/software-engineering': ['precision-plates', 'Layered charcoal precision plates', 'Material study · illustrative concept'],
-  'services/cloud-infrastructure': ['network-engineer', 'An engineer working beside a network switch', 'Generated illustrative concept'],
-  'services/consulting-creative': ['team-collaboration', 'Colleagues exploring ideas together on a laptop', 'Generated illustrative concept'],
-  about: ['team-collaboration', 'Colleagues exploring ideas together on a laptop', 'Generated illustrative concept'],
-  contact: ['team-collaboration', 'Colleagues exploring ideas together on a laptop', 'Generated illustrative concept'],
-  academy: ['academy-classroom', 'A mentor supporting an adult learner in a classroom', 'Academy vision · generated illustrative concept'],
-  'academy/programmes/secure-builder-foundations': ['academy-mentorship', 'A mentor guiding an adult learner through a laptop exercise', 'Academy vision · generated illustrative concept'],
+  services: ['studio-build-system.svg', 'A modular digital workspace', 'Digital foundations'],
+  'services/software-engineering': ['studio-build-system.svg', 'A modular digital workspace', 'Digital foundations'],
+  'services/cloud-infrastructure': ['studio-build-system.svg', 'Connected infrastructure and a digital workspace', 'Connected systems'],
+  'services/consulting-creative': ['studio-workflow.svg', 'Connected planning sheets and a production board', 'A considered workflow'],
+  about: ['studio-workflow.svg', 'Connected planning sheets and a production board', 'A considered workflow'],
+  contact: ['studio-workflow.svg', 'Connected planning sheets and a production board', 'A considered workflow'],
+  academy: ['academy-workbench.svg', 'A laptop, exercise pages and books', 'Practical learning'],
+  'academy/programmes/secure-builder-foundations': ['academy-workbench.svg', 'A laptop, exercise pages and books', 'Practical learning'],
 };
 function figure(p, [image, alt, caption]) {
-  return `<figure class="page-masthead-image cinema-figure"><img src="${p.asset(image + '-cinema.webp')}" alt="${alt}" width="1280" height="720" decoding="async" fetchpriority="high"><figcaption>${caption}</figcaption></figure>`;
+  return `<figure class="page-masthead-image cinema-figure"><img src="${p.asset(image.endsWith('.svg')?image:image+'-cinema.webp')}" alt="${alt}" width="1440" height="900" decoding="async" fetchpriority="high"><figcaption>${caption}</figcaption></figure>`;
 }
 function navigation(html) {
   // Application-specific Pill Nav adaptation: rolling faces and rising fill.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.1.0 — 19 December 2026
+
+- Added three coherent original vector illustrations for service, company and Academy scenes.
+- Moved React Bits Aurora out of the shared script into a lazy React component with full cleanup.
+- Skipped shader loading on mobile, reduced-motion and data-saving configurations; retained a static glow.
+- Added restrained artwork hover depth, readable captions and an editable SVG/high-resolution PNG asset pack.
+
 ## 4.0.0 — 19 December 2026
 
 - Moved public page rendering and enquiry endpoints to Next.js App Router with React Server Components.

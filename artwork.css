@@ -1,0 +1,10 @@
+/* Original Shadowroot artwork: open framing, restrained depth, no autoplay UI. */
+body[data-interface=refined] .refined-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 5%,#55735a38,transparent 65%);z-index:0}
+body[data-interface=refined] .art-depth{overflow:hidden;isolation:isolate;background:#eae3d3}
+body[data-interface=refined] .art-depth img{aspect-ratio:1.6;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+body[data-interface=refined] .art-depth figcaption{padding:12px 0 0;background:#0b1412;font-size:.66rem;line-height:1.6;color:#bac8bc}
+body[data-interface=refined] .cinema-panorama-image[src$=".svg"]{object-position:65% center;opacity:.76}
+body[data-interface=refined] .cinema-panorama>.cinema-panorama-note{position:relative;inset:auto;max-width:52ch;margin:20px 0 0!important;font-size:.66rem;line-height:1.6;letter-spacing:.035em}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body[data-interface=refined] .art-depth:hover img{transform:perspective(1300px) rotateX(1.5deg) rotateY(-2deg) scale(1.025)}}
+@media(max-width:700px){body[data-interface=refined] .cinema-panorama-image[src$=".svg"]{object-position:72% center;opacity:.4}body[data-interface=refined] .art-depth img{aspect-ratio:1.5}}
+@media(prefers-reduced-motion:reduce){body[data-interface=refined] .art-depth img{transition:none;transform:none}}

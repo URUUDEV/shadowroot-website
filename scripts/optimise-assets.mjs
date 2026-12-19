@@ -2,8 +2,8 @@ import {fileURLToPath} from 'node:url';
 import {readFile,writeFile} from 'node:fs/promises';
 import {build,transform} from 'esbuild';
 
-const styles=['styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','atmosphere.css','backgrounds.css','journey.css','open-space.css','refined-interface.css','pill-nav.css'];
-const scripts=['site.js','experience.js','compact.js','reactbits.js','decisions.js','cinematic.js','journey.js','aurora.js'];
+const styles=['styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','atmosphere.css','backgrounds.css','journey.css','open-space.css','refined-interface.css','pill-nav.css','artwork.css'];
+const scripts=['site.js','experience.js','compact.js','reactbits.js','decisions.js','cinematic.js','journey.js'];
 const banner='/* Shadowroot Security Technology. Includes React Bits adaptations, copyright 2026 David Haz; MIT + Commons Clause licence: assets/react-bits-license.txt. Font licences retained in assets/. */\n';
 const assetVersion=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version;
 export const optimisedFiles=['site.min.css','site.min.js','starters.min.js','interactive-bits.min.js','cubes.min.js','interactive-bits.min.css','quote.min.js','commercial.min.css'];

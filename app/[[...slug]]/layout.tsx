@@ -3,6 +3,7 @@ import type {Viewport} from 'next';
 import {getPage} from '../../lib/site-content';
 import {ContentTree,PageData} from '../../components/ContentTree';
 import {PublicRuntime} from '../../components/PublicRuntime';
+import {Graphics} from '../../components/Graphics';
 import packageInfo from '../../package.json';
 
 export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:'#0B1014'};
@@ -20,5 +21,6 @@ export default async function RootLayout({children,params}:{children:ReactNode;p
   <ContentTree tree={page.before}/>{children}<ContentTree tree={page.after}/>
   {Object.entries(page.datasets).map(([id,value])=><PageData key={id} id={id} value={value}/>)}
   <PublicRuntime sources={page.sources}/>
+  {page.route===''?<Graphics route={page.route}/>:null}
  </body></html>;
 }
