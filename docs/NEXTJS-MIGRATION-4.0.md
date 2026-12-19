@@ -18,11 +18,11 @@ Next.js adds framework JavaScript. A local mobile-sized Chromium observation mea
 
 ## Script policy and release build
 
-The previous `script-src 'self'` policy blocks Next.js inline startup payloads. SRI on external files alone did not solve that browser failure. The release keeps static rendering and strict script permissions by hashing the exact prerendered inline startup scripts after `next build`. `scripts/seal-static-csp.mjs` adds route-specific policies to Next's production routes manifest. It does not allow `unsafe-inline` or `unsafe-eval`.
+The previous `script-src 'self'` policy blocks Next.js inline startup payloads. SRI on external files alone did not solve that browser failure. The release keeps static rendering and strict script permissions by hashing the exact prerendered inline startup scripts after `next build`. `scripts/seal-static-csp.mjs` reads standard Next output and Vercel static/prerender fallback output, then adds route-specific policies to the Next manifest and Vercel Build Output configuration. It does not allow `unsafe-inline` or `unsafe-eval`.
 
 This adapter depends on Next's build manifest format and is explicitly pinned to 16.5.3. An upgrade must review the adapter, rerun browser checks with the actual production headers and verify the Vercel preview before promotion. The build checks fail if the installed Next version differs, a static page is missing a policy or a policy exceeds the header budget. The fallback pages also receive their generated permissions. API and other defensive headers remain in place.
 
-`npm run verify:release` runs content compilation, strict application/server type checks, lint, 32 unit/contract tests, the production Next build, script-policy sealing and checks for both the authoring output and the Next output. Checks cover all 28 public routes, 1,318 normalized Next references, exact script permissions and absence of intake configuration from client chunks. The original content checks cover 1,476 references.
+`npm run verify:release` runs content compilation, strict application/server type checks, lint, 33 unit/contract tests, the production Next build, script-policy sealing and checks for both the authoring output and the Next output. Checks cover all 28 public routes, 1,318 normalized Next references, exact script permissions and absence of intake configuration from client chunks. The original content checks cover 1,476 references.
 
 ## Verification evidence
 

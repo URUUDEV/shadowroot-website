@@ -1,6 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {pagePolicy} from '../scripts/seal-static-csp.mjs';
+import {pagePolicy,outputRoute} from '../scripts/seal-static-csp.mjs';
+
+test('Next and Vercel output names map to the same public routes',()=>{
+ assert.equal(outputRoute('index.html'),'/');assert.equal(outputRoute('work/index.html'),'/work');
+ assert.equal(outputRoute('work.prerender-fallback.html'),'/work');assert.equal(outputRoute('index.prerender-fallback.html'),'/');
+ assert.equal(outputRoute('404.html'),'/_not-found');
+});
 
 test('Static CSP authorizes executable startup scripts and excludes external/data scripts',()=>{
  const policy=pagePolicy('<script src="/runtime.js"></script><script type="application/json">{"safe":true}</script><script>window.ready=true;</script><script>window.ready=true;</script>');

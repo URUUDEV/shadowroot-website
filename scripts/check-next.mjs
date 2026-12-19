@@ -8,13 +8,14 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const readJSON=async file=>JSON.parse(await readFile(path.join(root,file),'utf8'));
 const routes=await readJSON('.generated/routes.json'),prerender=await readJSON('.next/prerender-manifest.json'),manifest=await readJSON('.next/routes-manifest.json');
 assert.equal(routes.length,28,'All accepted public pages are included');
+const report=await readJSON('.generated/csp-report.json');
 const pages=new Map(),ids=new Map();let references=0;
 function walk(node,callback){callback(node);node.children?.forEach(child=>walk(child,callback));}
 for(const {route,key} of routes){
  const page=await readJSON('.generated/pages/'+key+'.json');const pathname='/'+(route?route+'/':'');pages.set(pathname,page);
  const identifiers=new Set();for(const tree of [page.before,page.main,page.after])walk(tree,node=>{if(node.properties?.id)identifiers.add(node.properties.id);});ids.set(pathname,identifiers);
  const buildPath=route?'/'+route:'/';assert(prerender.routes[buildPath],'Prerendered: '+pathname);
- const html=await readFile(path.join(root,'.next/server/app',route?route+'.html':'index.html'),'utf8');
+ const html=await readFile(path.join(root,report.files[buildPath]),'utf8');
  assert(!/data-scene-toggle|data-cube-toggle/.test(html),'No playback controls');
  const policy=manifest.headers.find(rule=>rule.source===pathname)?.headers.find(header=>header.key==='Content-Security-Policy')?.value;
  assert.equal(policy,pagePolicy(html),'Exact production script permissions: '+pathname);assert(!policy.includes('unsafe-inline'));assert(!policy.includes('unsafe-eval'));
