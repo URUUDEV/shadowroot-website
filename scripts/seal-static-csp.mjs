@@ -18,12 +18,12 @@ async function seal(){
  if(nextVersion!=='16.5.3')throw Error('Review the static CSP build adapter before upgrading Next.js. See docs/NEXTJS-MIGRATION-4.0.md.');
  const manifestPath=path.join(build,'routes-manifest.json'),manifest=JSON.parse(await readFile(manifestPath,'utf8'));
  const prerender=JSON.parse(await readFile(path.join(build,'prerender-manifest.json'),'utf8'));
- const policies=new Map(),locations=new Map();
+ const policies=new Map(),locations=new Map(),candidates=[];
  async function collect(base,kind){
   async function walk(directory){let entries;try{entries=await readdir(directory,{withFileTypes:true});}catch(error){if(error.code==='ENOENT')return;throw error;}
    for(const item of entries){const file=path.join(directory,item.name);if(item.isDirectory()){if(item.name!=='node_modules'&&!item.name.endsWith('.func'))await walk(file);continue;}
     if(!item.name.endsWith('.html')||(kind==='functions'&&!item.name.endsWith('.prerender-fallback.html')))continue;
-    const relative=path.relative(base,file).split(path.sep).join('/');const route=outputRoute(relative);
+    const relative=path.relative(base,file).split(path.sep).join('/');const route=outputRoute(relative);candidates.push(file);
     if(!Object.hasOwn(prerender.routes,route)&&!['/_not-found','/_global-error'].includes(route))continue;
     const policy=pagePolicy(await readFile(file,'utf8'));if(policy.length>12000)throw Error('Static page CSP exceeds its header budget: '+route);
     policies.set(route,policy);locations.set(route,path.relative(root,file).split(path.sep).join('/'));
@@ -31,25 +31,27 @@ async function seal(){
   }await walk(base);
  }
  await collect(path.join(build,'server','app'),'next');await collect(path.join(build,'server','pages'),'next');
- const deployment=path.join(root,'.vercel','output');
- await collect(path.join(deployment,'static'),'static');await collect(path.join(deployment,'functions'),'functions');
+ const deployments=[path.join(root,'.vercel','output')];
+ if(process.env.VERCEL==='1'&&root.startsWith('/vercel/'))deployments.push('/vercel/output');
+ for(const deployment of deployments){await collect(path.join(deployment,'static'),'static');await collect(path.join(deployment,'functions'),'functions');}
  const fallback=policies.get('/_not-found');if(!fallback)throw Error('Missing prerendered fallback CSP. Located routes: '+[...policies.keys()].join(', '));
  manifest.headers=manifest.headers.map(rule=>({...rule,headers:rule.headers.filter(header=>header.key.toLowerCase()!=='content-security-policy')})).filter(rule=>rule.headers.length);
  manifest.headers.push({source:'/(.*)',regex:'^/.*$',headers:[{key:'Content-Security-Policy',value:fallback}]});
  for(const route of Object.keys(prerender.routes)){
-  const policy=policies.get(route);if(!policy)throw Error('Missing static page policy: '+route);
+  const policy=policies.get(route);if(!policy)throw Error('Missing static page policy: '+route+'. HTML candidates: '+candidates.slice(0,40).join(', '));
   const source=route==='/'?'/':route+'/';const escaped=route.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   manifest.headers.push({source,regex:route==='/'?'^/$':'^'+escaped+'/?$',headers:[{key:'Content-Security-Policy',value:policy}]});
  }
  await writeFile(manifestPath,JSON.stringify(manifest));
- let deployed=false;const configPath=path.join(deployment,'config.json');
+ let deployed=false;
+ for(const deployment of deployments){const configPath=path.join(deployment,'config.json');
  try{
   const config=JSON.parse(await readFile(configPath,'utf8'));if(config.version!==3)throw Error('Unsupported Vercel output version');
   for(const rule of config.routes||[])if(rule.headers)for(const key of Object.keys(rule.headers))if(key.toLowerCase()==='content-security-policy')delete rule.headers[key];
   const rules=[{src:'^/.*$',headers:{'Content-Security-Policy':fallback},continue:true}];
   for(const route of Object.keys(prerender.routes)){const escaped=route.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');rules.push({src:route==='/'?'^/$':'^'+escaped+'/?$',headers:{'Content-Security-Policy':policies.get(route)},continue:true});}
   config.routes=[...rules,...(config.routes||[])];await writeFile(configPath,JSON.stringify(config));deployed=true;
- }catch(error){if(error.code!=='ENOENT')throw error;}
+ }catch(error){if(error.code!=='ENOENT')throw error;}}
  await writeFile(path.join(root,'.generated','csp-report.json'),JSON.stringify({version:2,nextVersion,deployed,pages:Object.keys(prerender.routes).length,maxHeaderBytes:Math.max(...[...policies.values()].map(value=>Buffer.byteLength(value))),policies:Object.fromEntries(policies),files:Object.fromEntries(locations)},null,2));
  console.log(`Sealed CSP for ${Object.keys(prerender.routes).length} prerendered routes without unsafe-inline.`);
 }
