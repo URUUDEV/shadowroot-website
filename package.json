@@ -9,7 +9,7 @@
     "start": "next start",
     "content:build": "node scripts/build.mjs && node scripts/build-next-content.mjs",
     "build": "npm run content:build && npm run build:next",
-    "build:next": "next build --webpack && node scripts/seal-static-csp.mjs",
+    "build:next": "next build --webpack && node scripts/seal-static-csp.mjs && next build --webpack && node scripts/seal-static-csp.mjs --verify",
     "check": "node --check cinematic.js && node --check scripts/cinematic.mjs && node --check starters.js && node --check decisions.js && node --check reactbits.js && node --check compact.js && node --check site.js && node --check experience.js && node --check server/submissions.mjs && node --check server/shadowroot-intake.mjs && node --check server/submission-schema.mjs && node --check server.mjs && node --check scripts/build.mjs && node --check scripts/experience.mjs && node check-v2.mjs && node scripts/check-next.mjs",
     "test": "node --test tests/*.test.mjs",
     "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p tsconfig.server.json",

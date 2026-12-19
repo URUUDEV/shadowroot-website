@@ -22,6 +22,8 @@ The previous `script-src 'self'` policy blocks Next.js inline startup payloads. 
 
 This adapter depends on Next's build manifest format and is explicitly pinned to 16.5.3. An upgrade must review the adapter, rerun browser checks with the actual production headers and verify the Vercel preview before promotion. The build checks fail if the installed Next version differs, a static page is missing a policy or a policy exceeds the header budget. The fallback pages also receive their generated permissions. API and other defensive headers remain in place.
 
+Vercel packages its adapter output before a post-build manifest edit can change platform headers. The release therefore uses a deterministic build ID and two builds: the first collects exact startup permissions, and the second supplies them through Next's supported `headers()` configuration before packaging. The final verification fails if any permission differs from the final emitted page. Vercel's hashed `server/route-cache` storage is included in collection.
+
 `npm run verify:release` runs content compilation, strict application/server type checks, lint, 33 unit/contract tests, the production Next build, script-policy sealing and checks for both the authoring output and the Next output. Checks cover all 28 public routes, 1,318 normalized Next references, exact script permissions and absence of intake configuration from client chunks. The original content checks cover 1,476 references.
 
 ## Verification evidence

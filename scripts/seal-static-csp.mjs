@@ -36,6 +36,7 @@ async function seal(){
  if(process.env.VERCEL==='1'&&root.startsWith('/vercel/'))deployments.push('/vercel/output');
  for(const deployment of deployments){await collect(path.join(deployment,'static'),'static');await collect(path.join(deployment,'functions'),'functions');}
  const fallback=policies.get('/_not-found');if(!fallback)throw Error('Missing prerendered fallback CSP. Located routes: '+[...policies.keys()].join(', '));
+ if(process.argv.includes('--verify'))for(const route of Object.keys(prerender.routes)){const source=route==='/'?'/':route+'/';const actual=manifest.headers.find(rule=>rule.source===source)?.headers.find(header=>header.key.toLowerCase()==='content-security-policy')?.value;if(actual!==policies.get(route))throw Error('Packaged CSP does not match the final page: '+route);}
  manifest.headers=manifest.headers.map(rule=>({...rule,headers:rule.headers.filter(header=>header.key.toLowerCase()!=='content-security-policy')})).filter(rule=>rule.headers.length);
  manifest.headers.push({source:'/(.*)',regex:'^/.*$',headers:[{key:'Content-Security-Policy',value:fallback}]});
  for(const route of Object.keys(prerender.routes)){
@@ -53,7 +54,8 @@ async function seal(){
   for(const route of Object.keys(prerender.routes)){const escaped=route.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');rules.push({src:route==='/'?'^/$':'^'+escaped+'/?$',headers:{'Content-Security-Policy':policies.get(route)},continue:true});}
   config.routes=[...rules,...(config.routes||[])];await writeFile(configPath,JSON.stringify(config));deployed=true;
  }catch(error){if(error.code!=='ENOENT')throw error;}}
- await writeFile(path.join(root,'.generated','csp-report.json'),JSON.stringify({version:2,nextVersion,deployed,pages:Object.keys(prerender.routes).length,maxHeaderBytes:Math.max(...[...policies.values()].map(value=>Buffer.byteLength(value))),policies:Object.fromEntries(policies),files:Object.fromEntries(locations)},null,2));
+ const buildId=(await readFile(path.join(build,'BUILD_ID'),'utf8')).trim();
+ await writeFile(path.join(root,'.generated','csp-report.json'),JSON.stringify({version:3,buildId,nextVersion,deployed,pages:Object.keys(prerender.routes).length,maxHeaderBytes:Math.max(...[...policies.values()].map(value=>Buffer.byteLength(value))),policies:Object.fromEntries(policies),files:Object.fromEntries(locations)},null,2));
  console.log(`Sealed CSP for ${Object.keys(prerender.routes).length} prerendered routes without unsafe-inline.`);
 }
 export function outputRoute(relative){let route=relative.replace(/\.prerender-fallback\.html$|\.html$/,'').replace(/\/index$/,'');if(route==='index')route='';if(['404','_not-found'].includes(route))return '/_not-found';if(['500','_global-error'].includes(route))return '/_global-error';return '/'+route;}
