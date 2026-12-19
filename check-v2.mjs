@@ -33,7 +33,7 @@ const runtime=await readFile(new URL('site.js',root),'utf8');
 assert(runtime.includes("fetch('/api/submissions'"),'Form uses the same-origin submission endpoint');
 assert(runtime.includes('result.ok'), 'Receipt checked before success');
 assert(!runtime.includes('innerHTML'),'User text rendered safely');
-assert(runtime.includes('encodeURIComponent(briefText)'));
+assert(runtime.includes('encodeURIComponent(handoff.text)'));
 const home=await readFile(new URL('index.html',root),'utf8');
 assert(home.includes('Strong foundations.'));
 assert(home.includes('shadowroot-wordmark-ui.webp'),'Official Shadowroot identity is retained');

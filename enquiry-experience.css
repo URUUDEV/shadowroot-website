@@ -1,0 +1,35 @@
+/* Enquiry review and confirmation use typography and space, without extra panels. */
+.discovery .enquiry-error-summary{margin:18px 0 25px;padding:18px 0;color:#f2cfad}
+.discovery .enquiry-error-summary h3{font-size:1rem;margin:0 0 10px;color:#f2cfad}
+.discovery .enquiry-error-summary ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.discovery .enquiry-error-summary button{display:block;background:transparent;border:0;font:inherit;font-size:.84rem;text-align:left;color:#f2cfad;padding:7px 0;text-decoration:underline;text-underline-offset:4px;line-height:1.6;cursor:pointer;min-height:38px}
+.discovery .enquiry-field-error{display:block;color:#f5cda8;font-size:.8rem;line-height:1.6;margin:-5px 0 14px;font-weight:400}
+.discovery input[aria-invalid=true],.discovery select[aria-invalid=true],.discovery textarea[aria-invalid=true]{outline:1px solid #e1b489;outline-offset:2px}
+.discovery .enquiry-review-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;margin:24px 0 20px}
+.discovery .enquiry-review-grid h3{font-size:.97rem;font-weight:550;color:#d6e6c8;margin:0 0 18px}
+.discovery .enquiry-review-grid dl{margin:0;display:grid;gap:17px}
+.discovery .enquiry-review-grid dl>div{min-width:0}
+.discovery .enquiry-review-grid dt{font-size:.7rem;color:#b2c1b7;line-height:1.5;margin-bottom:5px}
+.discovery .enquiry-review-grid dd{font-size:.89rem;color:#e4ebe1;line-height:1.75;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.discovery .enquiry-full-brief{margin:26px 0}
+.discovery .enquiry-full-brief>summary{min-height:44px;padding:10px 0;color:#cde4b9;cursor:pointer;font-size:.83rem}
+.discovery .enquiry-full-brief .brief-preview{background:transparent;border:0;padding:0;max-height:280px;font-size:.8rem;color:#c4d1c5}
+.discovery .enquiry-length-note{color:#eed3aa;font-size:.8rem}
+.discovery .enquiry-confirmation{padding:12px 0 28px}
+.discovery .receipt-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#cfe3bc;color:#1b3020;font-size:1.5rem;margin-bottom:24px}
+.discovery .enquiry-confirmation h3{font-size:clamp(1.65rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.035em;color:#e5eee1;margin:16px 0}
+.discovery .enquiry-confirmation>p{font-size:.9rem;line-height:1.8;overflow-wrap:anywhere;color:#c2cfc2}
+.discovery .receipt-reference{margin:24px 0 12px;display:grid;gap:8px}
+.discovery .receipt-reference>span{font-size:.75rem;color:#afc1ad}
+.discovery .receipt-reference>strong{font-size:1.15rem;letter-spacing:.025em;color:#d4e9bf;overflow-wrap:anywhere}
+.discovery .enquiry-confirmation .inline-button{font-size:.82rem;min-height:44px}
+.discovery .enquiry-confirmation [data-reference-copy-status]:empty{display:none}
+.discovery[data-state=received]>:is(.eyebrow,h2,.dialog-intro,.enquiry-context-chip,.enquiry-availability,.discovery-progress){display:none}
+.discovery[data-state=received] :is(.enquiry-consent,.wizard-controls,[data-os-intake-option],[data-check-online],[data-remove-enquiry-estimate],[data-send-intro]){display:none}
+.discovery[data-state=received] .enquiry-estimate{padding:0;margin-block:0 20px}
+.discovery[data-state=received] .enquiry-review-grid{margin-top:18px}
+.discovery[data-state=received] .submission-status{font-size:.78rem;color:#bbceb5}
+body[data-interface=refined] .discovery[data-state=received] :is(.enquiry-review-grid,.review-intro,.enquiry-consent,fieldset>legend){display:none!important}
+.discovery[data-state=received] .enquiry-next{border:0;background:transparent;padding:12px 0;margin-block:20px}
+.discovery .enquiry-error-summary[hidden],.discovery .enquiry-field-error[hidden],.discovery .enquiry-confirmation[hidden],.discovery .receipt-reference[hidden],.discovery [data-review-row][hidden]{display:none}
+@media(max-width:700px){.discovery .enquiry-review-grid{grid-template-columns:1fr;gap:28px;margin-top:22px}.discovery .enquiry-review-grid dl{gap:15px}.discovery .enquiry-error-summary button{font-size:.8rem;min-height:42px}.discovery input:not([type=checkbox]),.discovery select,.discovery textarea{font-size:1rem}.discovery .enquiry-confirmation h3{font-size:1.7rem}.discovery .receipt-mark{width:42px;height:42px;margin-bottom:20px}.discovery .receipt-reference>strong{font-size:1rem}}

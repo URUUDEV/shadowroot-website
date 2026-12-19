@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.3.0 — 19 December 2026
+
+- Replaced the long review block with grouped project/contact details and an optional complete brief.
+- Added linked inline errors and a focusable error summary while preserving field help text.
+- Defaulted follow-up preference to email; WhatsApp preference now requires a usable phone-number format.
+- Added a clearer confirmed receipt with copyable reference and short follow-up links.
+- Shared brief composition across review, exports and intake; show a warning near the combined online message limit.
+
 ## 4.2.0 — 19 December 2026
 
 - Replaced the eight-stage estimate controller with a native React builder: scope, extras, payment and review.

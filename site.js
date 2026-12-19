@@ -1,3 +1,4 @@
+import {contactPreferenceError,enquiryMessage,enquiryBrief,enquiryHandoff,submissionLabels} from './enquiry/brief.mjs';
 (() => {
   'use strict';
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -25,7 +26,6 @@
   const selectedServiceIds=value=>Array.isArray(value)?[...new Set(value.filter(id=>serviceMap.has(id)&&id!=='academy'))].slice(0,3):[];
   const academyContext=d=>{const option=form.elements.academyCourse.selectedOptions[0];return d.service==='academy'&&option?.dataset.courseName?[`Academy programme: ${option.dataset.courseName}`,`Membership starting price / month: ZMW ${option.dataset.courseFee} per learner; dates and enrolment terms pending`]:[];};
   const serviceContext=d=>[...academyContext(d),...(activeStarter?[`Starting point: ${activeStarter.title}`]:[]),`Service: ${labelForService(d.service)}`,...(relatedServices.length?[`Related services: ${relatedServices.map(labelForService).join('; ')}`]:[]),...(attachedEstimate?['','Attached planning estimate:',attachedEstimate.summary,...(d.objective!==attachedEstimate.requirements?['Estimate business goal: '+attachedEstimate.requirements]:[])]:[])];
-  const submissionLabels={GENERAL_INQUIRY:'General enquiry',SECURITY_ASSESSMENT:'Security assessment enquiry',INCIDENT_RESPONSE:'Incident response enquiry',PARTNERSHIP:'Partnership enquiry'};
   const genericError='Unable to submit right now. Please try again shortly.';
   let availability='checking',checkingAvailability=null;
   function showAvailability(state){
@@ -33,7 +33,7 @@
     $('[data-availability]',discovery).dataset.availability=state;
     $('[data-availability-note]',discovery).textContent=checking?'Checking your sending options…':online?'Submit your brief to Shadowroot OS for team review, or choose WhatsApp or email.':state==='direct'?'Online sending is unavailable right now. You can prepare your brief and send it through WhatsApp or email.':'Online sending could not be checked. You can still prepare your brief and use WhatsApp or email.';
     const button=$('[data-submit-enquiry]',discovery),retry=$('[data-check-online]',discovery);
-    if(!received){$('[data-os-intake-option]',discovery).hidden=!online&&!sending;button.hidden=!online&&!sending;button.disabled=checking||!online||sending;retry.hidden=online;retry.disabled=checking;retry.textContent=checking?'Checking sending options…':'Check online sending';$('[data-submit-help]',discovery).hidden=!online;$('[data-send-legend]',discovery).textContent=online?'Submit to Shadowroot OS or use your app':'Choose how to send';$('[data-send-intro]',discovery).textContent=online?'Choose how you’d like your enquiry to reach us.':'Your brief is ready. Choose WhatsApp or email below, then review and send it in your app.';}
+    if(!received){$('[data-os-intake-option]',discovery).hidden=!online&&!sending;button.hidden=!online&&!sending;button.disabled=checking||!online||sending||form.dataset.briefTooLong==='true';retry.hidden=online;retry.disabled=checking;retry.textContent=checking?'Checking sending options…':'Check online sending';$('[data-submit-help]',discovery).hidden=!online;$('[data-send-legend]',discovery).textContent=online?'Submit to Shadowroot OS or use your app':'Choose how to send';$('[data-send-intro]',discovery).textContent=online?'Choose how you’d like your enquiry to reach us.':'Your brief is ready. Choose WhatsApp or email below, then review and send it in your app.';}
   }
   async function refreshAvailability(){
     if(checkingAvailability)return checkingAvailability;
@@ -49,30 +49,79 @@
   $('[data-check-online]',discovery).addEventListener('click',()=>refreshAvailability());
   const labelForService=id=>serviceMap.get(id)?.name||'Let’s work it out together';
   const getData=()=>Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,String(value).trim()]));
-  function prepareBrief(){if(!draftReference){const suffix=Array.from(crypto.getRandomValues(new Uint8Array(3)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();draftReference=`SR-DRAFT-${new Date().toISOString().slice(0,10).replaceAll('-','')}-${suffix}`;}const d=getData(),academy=d.service==='academy';briefText=[academy?'Hello Shadowroot Academy, I’d like to register interest.':'Hello Shadowroot, I’d like to discuss a project.','',`Draft reference: ${draftReference}`,`Enquiry type: ${submissionLabels[d.submissionType]}`,`Subject: ${d.subject}`,...serviceContext(d),`Name: ${d.name}`,`Email: ${d.email}`,...(d.phone?[`Phone: ${d.phone}`]:[]),...(d.business?[`Organisation: ${d.business}`]:[]),...(d.industry?[`Industry: ${d.industry}`]:[]),`Preferred contact: ${d.channel==='email'?'Email':'WhatsApp'}`,'','Objective:',d.objective,...(d.existing?['','Current systems / experience:',d.existing]:[]),...(d.requirements?['','Requirements / goals:',d.requirements]:[]),'',`Timeline: ${d.timeline}`,...(d.budget?[`Budget / constraints: ${d.budget}`]:[])].join('\n');if(received&&receiptReference)briefText='Reference: '+receiptReference+'\n\n'+briefText;$('[data-brief-preview]',discovery).textContent=briefText;$('[data-brief-whatsapp]',discovery).href=`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(briefText)}`;$('[data-brief-email]',discovery).href=`mailto:${contact.email}?subject=${encodeURIComponent(`${academy?'Academy interest':'Project enquiry'} — ${draftReference}`)}&body=${encodeURIComponent(briefText)}`;$('[data-brief-whatsapp]',discovery).classList.toggle('is-preferred',d.channel==='whatsapp');$('[data-brief-email]',discovery).classList.toggle('is-preferred',d.channel==='email');}
-  function showStep(next,{focus=true}={}){step=next;discovery.dataset.step=String(step);fields.forEach((f,i)=>{f.hidden=i!==step;});$$('[data-progress]',discovery).forEach((item,i)=>{item.classList.toggle('is-complete',i<step);if(i===step)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');});$('[data-wizard-back]',discovery).hidden=step===0||received;$('[data-wizard-next]',discovery).hidden=step===lastStep;$('[data-wizard-next]',discovery).textContent=step===reviewStep-1?'Review your brief':'Continue';$('[data-step-label]',discovery).textContent=`Step ${step+1} of ${fields.length}`;$('.discovery-announcement',discovery).textContent=`Step ${step+1} of ${fields.length}: ${$('legend',fields[step]).textContent}`;if((step===reviewStep||step===lastStep)&&!received){prepareBrief();$('[data-handoff-reference]',discovery).textContent=`Draft reference: ${draftReference}`;}if(focus){const legend=$('legend',fields[step]);legend.tabIndex=-1;legend.focus({preventScroll:true});if(dialog?.open)dialog.scrollTop=0;else discovery.scrollIntoView({block:'start',behavior:'instant'});}}
-  function validateStep(){for(const field of $$('input,select,textarea',fields[step])){field.setCustomValidity('');if(field.required&&!field.value.trim())field.setCustomValidity('Please add the required details.');if(!field.checkValidity()){const details=field.closest('details');if(details)details.open=true;field.reportValidity();return false;}}return true;}
-  $$('input,select,textarea',form).forEach(field=>field.addEventListener('input',()=>{field.setCustomValidity('');field.removeAttribute('aria-invalid');}));
+  function refreshMessageBudget(){
+    const d=getData(),length=enquiryMessage(d,serviceContext(d)).length,tooLong=length>5000;
+    form.dataset.briefTooLong=String(tooLong);
+    const text=tooLong?'Your brief is '+(length-5000).toLocaleString('en-ZM')+' characters over the online limit. Shorten your goal or optional notes before submitting.': 'You’re close to the online brief limit. '+(5000-length).toLocaleString('en-ZM')+' characters remain.';
+    for(const node of [$('[data-message-budget]',discovery),$('[data-review-message-budget]',discovery)]){node.hidden=length<4200;node.textContent=text;node.dataset.state=tooLong?'error':'notice';}
+    if(!received)$('[data-submit-enquiry]',discovery).disabled=sending||availability!=='online'||tooLong;
+    return length;
+  }
+  function prepareBrief(){
+    if(!draftReference){const suffix=Array.from(crypto.getRandomValues(new Uint8Array(3)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();draftReference='SR-DRAFT-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+suffix;}
+    const d=getData();briefText=enquiryBrief(d,serviceContext(d),draftReference,received?receiptReference:'');
+    $('[data-brief-preview]',discovery).textContent=briefText;
+    const values={...d,service:labelForService(d.service)+(relatedServices.length?' + '+relatedServices.map(labelForService).join(', '):''),channel:d.channel==='whatsapp'?'WhatsApp':'Email'};
+    for(const node of $$('[data-review-value]',discovery)){const value=values[node.dataset.reviewValue]||'';node.textContent=value;node.closest('[data-review-row]').hidden=!value;}
+    const handoff=enquiryHandoff(d,briefText,draftReference,received,receiptReference);
+    $('[data-brief-whatsapp]',discovery).href='https://wa.me/'+contact.whatsapp+'?text='+encodeURIComponent(handoff.text);
+    $('[data-brief-email]',discovery).href='mailto:'+contact.email+'?subject='+encodeURIComponent(handoff.subject)+'&body='+encodeURIComponent(handoff.text);
+    $('[data-brief-whatsapp]',discovery).classList.toggle('is-preferred',d.channel==='whatsapp');$('[data-brief-email]',discovery).classList.toggle('is-preferred',d.channel==='email');
+    refreshMessageBudget();
+  }
+  function showStep(next,{focus=true}={}){step=next;discovery.dataset.step=String(step);fields.forEach((f,i)=>{f.hidden=i!==step;});renderErrorSummary();$$('[data-progress]',discovery).forEach((item,i)=>{item.classList.toggle('is-complete',i<step);if(i===step)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');});$('[data-wizard-back]',discovery).hidden=step===0||received;$('[data-wizard-next]',discovery).hidden=step===lastStep;$('[data-wizard-next]',discovery).textContent=step===reviewStep-1?'Review your brief':'Continue';$('[data-step-label]',discovery).textContent=`Step ${step+1} of ${fields.length}`;$('.discovery-announcement',discovery).textContent=`Step ${step+1} of ${fields.length}: ${$('legend',fields[step]).textContent}`;if((step===reviewStep||step===lastStep)&&!received){prepareBrief();$('[data-handoff-reference]',discovery).textContent=`Draft reference: ${draftReference}`;}if(focus){const legend=$('legend',fields[step]);legend.tabIndex=-1;legend.focus({preventScroll:true});if(dialog?.open)dialog.scrollTop=0;else discovery.scrollIntoView({block:'start',behavior:'instant'});}}
+  const fieldErrors=new Map();
+  const fieldLabels={service:'Service',subject:'Subject',objective:'Business goal',name:'Your name',email:'Email address',phone:'WhatsApp number',business:'Organisation',industry:'Industry',existing:'Current systems',requirements:'Requirements',budget:'Budget',consent:'Permission to send'};
+  const controls=$$('input,select,textarea',form).filter(field=>field.name&&field.name!=='website');
+  for(const field of controls){
+    if(!field.id)field.id='enquiry-field-'+field.name;
+    const error=document.createElement('span');error.id=field.id+'-error';error.className='enquiry-field-error';error.hidden=true;field.insertAdjacentElement('afterend',error);
+    fieldErrors.set(field,{node:error,description:field.getAttribute('aria-describedby')||'',message:''});
+  }
+  function clearFieldError(field){const record=fieldErrors.get(field);if(!record)return;field.setCustomValidity('');field.removeAttribute('aria-invalid');record.node.hidden=true;record.node.textContent='';record.message='';if(record.description)field.setAttribute('aria-describedby',record.description);else field.removeAttribute('aria-describedby');}
+  function setFieldError(field,message){const record=fieldErrors.get(field);if(!record)return;record.message=message;record.node.textContent=message;record.node.hidden=false;field.setCustomValidity(message);field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby',[record.description,record.node.id].filter(Boolean).join(' '));}
+  function renderErrorSummary(focus=false){
+    const summary=$('[data-enquiry-errors]',discovery),list=$('[data-enquiry-error-list]',discovery);list.replaceChildren();
+    const errors=[...fieldErrors].filter(([field,record])=>record.message&&fields[step].contains(field));summary.hidden=!errors.length;
+    for(const [field,record]of errors){const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.textContent=(fieldLabels[field.name]||'Check this field')+': '+record.message;button.addEventListener('click',()=>{const details=field.closest('details');if(details)details.open=true;field.focus();});li.append(button);list.append(li);}
+    if(focus&&errors.length){summary.focus({preventScroll:true});summary.scrollIntoView({block:'nearest',behavior:'instant'});}
+  }
+  function updateContactPreference(){const whatsapp=form.elements.channel.value==='whatsapp';form.elements.phone.required=whatsapp;$('[data-phone-label]',discovery).textContent=whatsapp?'WhatsApp number':'Phone';$('[data-phone-optional]',discovery).hidden=whatsapp;$('[data-phone-help]',discovery).textContent=whatsapp?'Add the number the team should use on WhatsApp. Email is still required for your enquiry.':'Choose how you’d prefer the team to contact you. Email is required for every enquiry.';if(!whatsapp)clearFieldError(form.elements.phone);}
+  function validateStage(index){
+    let valid=true;
+    for(const field of controls.filter(field=>fields[index].contains(field))){
+      clearFieldError(field);if(field.disabled)continue;
+      const value=field.value.trim(),label=fieldLabels[field.name]||'This field';let error='';
+      if(field.required&&(field.type==='checkbox'?!field.checked:!value))error=field.name==='consent'?'Please confirm your permission before sending.':'Please complete this field.';
+      else if(field.name==='phone')error=contactPreferenceError(getData());
+      else if(value&&field.minLength>0&&value.length<field.minLength)error=label+' needs at least '+field.minLength+' characters.';
+      else if(!field.checkValidity())error=field.type==='email'?'Enter a valid email address.':'Check this value and try again.';
+      if(error){setFieldError(field,error);valid=false;}
+    }
+    return valid;
+  }
+  function validateStep(){const valid=validateStage(step);renderErrorSummary(!valid);return valid;}
+  function validateBeforeSend(){for(let index=0;index<fields.length;index++){if(!validateStage(index)){showStep(index,{focus:false});renderErrorSummary(true);return false;}}return true;}
+  for(const field of controls){const changed=()=>{if(received||sending)return;clearFieldError(field);if(field.name!=='consent')form.elements.consent.checked=false;if(field.name==='channel')updateContactPreference();renderErrorSummary();refreshMessageBudget();};field.addEventListener('input',changed);field.addEventListener('change',changed);}
+  updateContactPreference();
   form.addEventListener('submit',e=>{e.preventDefault();if(step<lastStep&&validateStep())showStep(step+1);});
 
   function submissionBody(){
     const d=getData(),search=new URLSearchParams(location.search),utm={};
     for(const key of ['source','medium','campaign']){const value=search.get('utm_'+key);if(value)utm[key]=value.slice(0,200);}
-    const message=[d.objective,'',...serviceContext(d),...(d.industry?[`Industry: ${d.industry}`]:[]),...(d.existing?['','Current systems / experience:',d.existing]:[]),...(d.requirements?['','Requirements / goals:',d.requirements]:[]),'',`Timeline: ${d.timeline}`,...(d.budget?[`Budget / constraints: ${d.budget}`]:[]),`Preferred contact: ${d.channel==='email'?'Email':'WhatsApp'}`].join('\n');
+    const message=enquiryMessage(d,serviceContext(d));
     return {submissionType:d.submissionType,fullName:d.name,email:d.email,...(d.business?{company:d.business}:{}),...(d.phone?{phone:d.phone}:{}),subject:d.subject,message,sourcePath:location.pathname,utm,consent:form.elements.consent.checked,website:d.website,token};
   }
   function markFieldErrors(errors){
-    const map={fullName:'name',company:'business',message:'objective'};
-    for(const control of $$('input,select,textarea',form)){control.removeAttribute('aria-invalid');control.removeAttribute('aria-describedby');}
-    for(const [key,message] of Object.entries(errors)){const field=form.elements[map[key]||key];if(field){field.setCustomValidity(message);field.setAttribute('aria-invalid','true');}}
-    const first=Object.keys(errors).map(key=>form.elements[map[key]||key]).find(Boolean);
-    if(first){const index=fields.findIndex(fieldset=>fieldset.contains(first));if(index>=0)showStep(index);const details=first.closest('details');if(details)details.open=true;first.reportValidity();}
+    const map={fullName:'name',company:'business',message:'objective'};controls.forEach(clearFieldError);let first;
+    for(const [key,message]of Object.entries(errors)){const field=form.elements[map[key]||key];if(!fieldErrors.has(field)||typeof message!=='string')continue;setFieldError(field,message.slice(0,250));first??=field;}
+    if(first){const index=fields.findIndex(fieldset=>fieldset.contains(first));if(index>=0)showStep(index,{focus:false});renderErrorSummary(true);}
   }
   $('[data-submit-enquiry]',discovery).addEventListener('click',async()=>{
     if(sending||received)return;
     if(availability!=='online'){await refreshAvailability();if(availability!=='online')return;}
     const status=$('[data-submission-status]',discovery),button=$('[data-submit-enquiry]',discovery),back=$('[data-wizard-back]',discovery);
-    if(!form.elements.consent.checked){showStep(reviewStep);form.elements.consent.reportValidity();return;}
+    if(!validateBeforeSend())return;
     const payload=submissionBody();
     if(payload.message.length>5000){status.dataset.state='error';status.textContent='Please shorten the brief to 5,000 characters in total.';status.focus();return;}
     sending=true;$('[data-remove-enquiry-estimate]',discovery).disabled=true;$$('[data-edit-step]',discovery).forEach(b=>b.disabled=true);button.disabled=true;back.disabled=true;form.setAttribute('aria-busy','true');button.textContent='Submitting to Shadowroot OS…';status.dataset.state='sending';status.textContent='Sending your enquiry for team review. Please keep this page open.';
@@ -87,17 +136,27 @@
         throw Error(genericError);
       }
       if(result.reference!==undefined&&!/^SUB-[A-Za-z0-9-]{1,120}$/.test(result.reference))throw Error(genericError);
-      received=true;status.dataset.state='received';receiptReference=result.reference||'';$('[data-review-edits]',discovery).hidden=true;$('[data-enquiry-next]',discovery).hidden=false;$('[data-copy-reference]',discovery).hidden=!receiptReference;$('[data-review-intro]',discovery).textContent='Your enquiry has been received. Keep your confirmation for follow-up.';form.elements.consent.disabled=true;$('[data-handoff-help]',discovery).textContent='Keep your confirmation and download a copy of your brief. If you contact the team about this enquiry, quote the reference when one is available.';
-      const confirmation=result.reference?'Reference: '+result.reference:result.submissionId?'Confirmation ID: '+result.submissionId:'';
-      status.textContent='Enquiry received by Shadowroot OS. Thank you.'+(confirmation?'\n'+confirmation:'')+'\nThe Shadowroot team will review your enquiry and respond using your contact details.';
-      button.textContent='Submitted to Shadowroot OS';$('[data-os-intake-option]',discovery).dataset.state='received';$('.os-intake-heading h3',discovery).textContent='Received by Shadowroot OS';back.hidden=true;$('[data-submit-help]',discovery).hidden=true;$('.wizard-privacy',discovery).firstChild.textContent='Your enquiry has been saved in Shadowroot OS for our team to review. ';if(confirmation)briefText=confirmation+'\n\n'+briefText;$('[data-send-intro]',discovery).textContent='Your enquiry has been received by Shadowroot OS.';status.focus({preventScroll:true});
+      if(result.submissionId!==undefined&&!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(result.submissionId))throw Error(genericError);
+      received=true;discovery.dataset.state='received';status.dataset.state='received';status.classList.add('sr-only');if(dialog)dialog.setAttribute('aria-labelledby','enquiry-confirmation-title');receiptReference=result.reference||result.submissionId||'';
+      $('[data-review-edits]',discovery).hidden=true;$('[data-enquiry-next]',discovery).hidden=false;$('[data-copy-reference]',discovery).hidden=!receiptReference;
+      $('[data-copy-reference]',discovery).textContent=result.reference?'Copy enquiry reference':'Copy confirmation ID';
+      $('[data-review-intro]',discovery).textContent='A copy of the submitted information is below.';form.elements.consent.disabled=true;form.elements.consent.closest('label').hidden=true;
+      $('[data-handoff-help]',discovery).textContent='Download your brief for your records, or use the follow-up links to contact the team about this enquiry.';
+      $('[data-enquiry-confirmation]',discovery).hidden=false;
+      const d=getData();$('[data-confirmation-contact]',discovery).textContent='Thank you, '+d.name+'. The team can follow up '+(d.channel==='whatsapp'?'on WhatsApp using '+d.phone:'by email at '+d.email)+'.';
+      $('[data-confirmation-reference-group]',discovery).hidden=!receiptReference;$('[data-confirmation-reference]',discovery).textContent=receiptReference;$('[data-confirmation-reference-label]',discovery).textContent=result.reference?'Enquiry reference':'Confirmation ID';
+      status.textContent='Enquiry received by Shadowroot OS.'+(receiptReference?' Confirmation: '+receiptReference:'');
+      button.textContent='Submitted to Shadowroot OS';$('[data-os-intake-option]',discovery).dataset.state='received';$('.os-intake-heading h3',discovery).textContent='Received by Shadowroot OS';back.hidden=true;$('[data-submit-help]',discovery).hidden=true;
+      $('.wizard-privacy',discovery).firstChild.textContent='Your enquiry has been saved in Shadowroot OS for our team to review. ';$('[data-send-intro]',discovery).textContent='Keep your confirmation for follow-up.';
+      $('[data-brief-whatsapp]',discovery).textContent='Follow up on WhatsApp';$('[data-brief-email]',discovery).textContent='Email about this enquiry';$('[data-full-brief-label]',discovery).textContent='Read the submitted brief';$('[data-handoff-reference]',discovery).hidden=true;
+      prepareBrief();const confirmation=$('[data-enquiry-confirmation]',discovery);confirmation.tabIndex=-1;confirmation.focus({preventScroll:true});if(dialog?.open)dialog.scrollTop=0;else confirmation.scrollIntoView({block:'start',behavior:'instant'});
     }catch{$('[data-review-intro]',discovery).textContent='Your draft is still here. Review it before retrying if you need to make a change.';status.dataset.state='error';status.textContent=genericError+' Your brief is still here. WhatsApp and email are also available.';button.textContent='Retry submission';token='';status.focus({preventScroll:true});}
-    finally{sending=false;$('[data-remove-enquiry-estimate]',discovery).disabled=received;$$('[data-edit-step]',discovery).forEach(b=>b.disabled=received);button.disabled=received||availability!=='online';back.disabled=false;form.setAttribute('aria-busy','false');}
+    finally{sending=false;$('[data-remove-enquiry-estimate]',discovery).disabled=received;$$('[data-edit-step]',discovery).forEach(b=>b.disabled=received);button.disabled=received||availability!=='online'||form.dataset.briefTooLong==='true';back.disabled=false;form.setAttribute('aria-busy','false');}
   });
-  $$('[data-brief-whatsapp],[data-brief-email]',discovery).forEach(link=>link.addEventListener('click',event=>{if(!form.elements.consent.checked){event.preventDefault();form.elements.consent.reportValidity();}}));
+  $$('[data-brief-whatsapp],[data-brief-email]',discovery).forEach(link=>link.addEventListener('click',event=>{if(sending){event.preventDefault();return;}if(!received&&!validateBeforeSend())event.preventDefault();}));
   $$('[data-edit-step]',discovery).forEach(button=>button.addEventListener('click',()=>{if(sending||received)return;form.elements.consent.checked=false;showStep(Number(button.dataset.editStep));}));
   $('[data-copy-reference]',discovery).addEventListener('click',async()=>{if(!received||!receiptReference)return;try{await navigator.clipboard.writeText(receiptReference);$('[data-reference-copy-status]',discovery).textContent='Enquiry reference copied.';}catch{$('[data-reference-copy-status]',discovery).textContent='You can select the reference in your confirmation or download your brief.';}});
-  $('[data-wizard-back]',discovery).addEventListener('click',()=>showStep(Math.max(0,step-1)));
+  $('[data-wizard-back]',discovery).addEventListener('click',()=>{if(sending||received)return;form.elements.consent.checked=false;showStep(Math.max(0,step-1));});
   $('[data-download-brief]',discovery).addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([briefText],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`${draftReference.toLowerCase()}.txt`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);});
   $('[data-copy-brief]',discovery).addEventListener('click',async event=>{const button=event.currentTarget;try{await navigator.clipboard.writeText(briefText);button.textContent='Brief copied';}catch{button.textContent='Use Download to save your brief';}});
 

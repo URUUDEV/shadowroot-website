@@ -2,7 +2,7 @@ import {fileURLToPath} from 'node:url';
 import {readFile,writeFile} from 'node:fs/promises';
 import {build,transform} from 'esbuild';
 
-const styles=['styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','atmosphere.css','backgrounds.css','journey.css','open-space.css','refined-interface.css','pill-nav.css','artwork.css','quote-experience.css'];
+const styles=['styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','atmosphere.css','backgrounds.css','journey.css','open-space.css','refined-interface.css','pill-nav.css','artwork.css','quote-experience.css','enquiry-experience.css'];
 const scripts=['site.js','experience.js','compact.js','reactbits.js','decisions.js','cinematic.js','journey.js'];
 const banner='/* Shadowroot Security Technology. Includes React Bits adaptations, copyright 2026 David Haz; MIT + Commons Clause licence: assets/react-bits-license.txt. Font licences retained in assets/. */\n';
 const assetVersion=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version;
@@ -12,7 +12,7 @@ export async function buildOptimisedAssets(root){
  const js=(await Promise.all(scripts.map(file=>readFile(new URL(file,root),'utf8')))).join('\n;\n');
  const [cssResult,jsResult,starterResult]=await Promise.all([
   transform(css,{loader:'css',minify:true,target:['chrome110','safari16'],legalComments:'inline'}),
-  transform(js,{loader:'js',minify:true,target:'es2022',legalComments:'inline'}),
+  build({stdin:{contents:js,resolveDir:fileURLToPath(root),sourcefile:'public-runtime.js'},bundle:true,write:false,minify:true,format:'iife',platform:'browser',target:'es2022',legalComments:'inline'}),
   transform(await readFile(new URL('starters.js',root),'utf8'),{loader:'js',minify:true,target:'es2022',legalComments:'inline'}),
  ]);
  for(const name of ['interactive-bits','cubes']){const result=await transform(await readFile(new URL(name+'.js',root),'utf8'),{loader:'js',minify:true,target:'es2022',legalComments:'inline'});await writeFile(new URL(name+'.min.js',root),banner+result.code);}
@@ -20,7 +20,7 @@ export async function buildOptimisedAssets(root){
  const commercialCss=await transform(await readFile(new URL('commercial.css',root),'utf8'),{loader:'css',minify:true,target:['chrome110','safari16']});await writeFile(new URL('commercial.min.css',root),commercialCss.code);
  const bitsCss=await transform(await readFile(new URL('interactive-bits.css',root),'utf8'),{loader:'css',minify:true,target:['chrome110','safari16']});await writeFile(new URL('interactive-bits.min.css',root),banner+bitsCss.code);
  await writeFile(new URL('site.min.css',root),banner+cssResult.code);
- await writeFile(new URL('site.min.js',root),banner+jsResult.code);
+ await writeFile(new URL('site.min.js',root),banner+jsResult.outputFiles[0].text);
  await writeFile(new URL('starters.min.js',root),starterResult.code);
 }
 export function optimiseDocument(html,route,p){
