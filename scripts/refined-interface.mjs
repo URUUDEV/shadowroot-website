@@ -60,8 +60,6 @@ export function refineInterface(html,route,p) {
     header=header.replace(/>(Pricing|Work|Academy|About)<\/a>/g,(_,label)=>`>${face(label)}</a>`);
     return `<header class="site-header header-v2 refined-header header-cinema restored-pill-header">${header}</header>`;
   });
-  const control=html.match(/<button class="cinema-control"[^>]*>[\s\S]*?<\/button>/)?.[0]||'';
-  html=html.replace(/<button class="cinema-control"[^>]*>[\s\S]*?<\/button>/g,'');
   if(route==='') html=html.replace(/<main id="main">[\s\S]*?<\/main>/,`<main id="main">${refinedHome(p)}</main>`);
   if(route==='pricing') html=html.replace(/<div class="service-price-list">[\s\S]*?<\/div>(?=<p class="commercial-note">Standalone recurring)/,additionalPricing(p));
   if(route==='services') html=html.replace(' data-pin-cluster','');
@@ -79,6 +77,6 @@ export function refineInterface(html,route,p) {
     const more=links.filter(link=>!primary.includes(link));
     return `<div class="footer-column"><span class="eyebrow">EXPLORE</span>${primary.join('')}<details class="footer-more"><summary>More from Shadowroot</summary>${more.join('')}</details></div>`;
   });
-  html=html.replace(/<div class="footer-preferences">([\s\S]*?)<\/div>/,(_,preferences)=>`<details class="refined-display-settings"><summary>Display preferences</summary><div class="refined-display-body">${control}<div class="footer-preferences">${preferences}</div></div></details>`);
+  html=html.replace(/<div class="footer-preferences">([\s\S]*?)<\/div>/,(_,preferences)=>`<details class="refined-display-settings"><summary>Display preferences</summary><div class="refined-display-body"><div class="footer-preferences">${preferences}</div></div></details>`);
   return html;
 }

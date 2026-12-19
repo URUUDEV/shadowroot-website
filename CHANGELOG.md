@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.22.1 — 18 December 2026
+
+- Removed public motion playback buttons, including the separate Labs graphic control.
+- Background scenes settle automatically after 4.5 seconds while respecting device reduced-motion and data-saving preferences.
+- Kept Labs cubes responsive to pointer interaction without adding playback controls.
+
 ## 3.22.0 — 18 December 2026
 
 - Removed the custom ribbon renderer and restored the React Bits Pill Nav adaptation.

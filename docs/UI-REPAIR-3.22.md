@@ -1,5 +1,13 @@
 # 3.22 — navigation, motion and contact repairs
 
+## 3.22.1 update — remove playback controls
+
+The owner requested removal of the visible pause button. Page-motion controls and the separate Labs cube control are now removed at the source. Background motion settles automatically after 4.5 seconds; reduced-motion, data-saving, off-screen and dialog handling remain automatic. Cubes remain pointer-driven without autoplay or a playback button. The footer retains its existing display preferences.
+
+The release gate passes with 30 tests and all 28 generated pages checked. A focused browser check confirms that playback controls are absent on all pages, Aurora and interior animation stop automatically, reduced motion is respected, and Labs cubes still respond to the pointer. No JavaScript errors were reported in that check. Evidence is retained outside the repository as `outputs/Shadowroot-3.22.1-*`.
+
+## 3.22.0 changes
+
 Clicking Work previously exposed a clipped, misplaced label. The owner also reported incorrect transitions, problems with the WhatsApp widget and wording, and requested removal of the ribbon and restoration of the pill menu.
 
 The existing React Bits Pill Nav adaptation is restored using native links, rolling label faces and rising hover fills. The active page uses the same correctly positioned face as hover, and service dropdown positioning is relative to its Services pill. Desktop and mobile navigation retain keyboard access, Escape handling and current-page indicators. Reduced motion removes the rolling transition.

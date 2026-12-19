@@ -4,7 +4,7 @@
   "commit": "e3c1ea9d2202df96f8a276b3249d998c56a9b956",
   "sourcePath": "src/content/Backgrounds/Aurora/Aurora.jsx",
   "sha256": "bd465a31d1104d2fc383e77b48fecbebce91532ed6aabf2000db5e959f219867",
-  "adaptation": "Original WebGL2 shader and colour helpers retained; React lifecycle replaced by bounded native lifecycle. One muted layer, no pointer interaction or intro. Static fallback, reduced motion, pause, offscreen and context-loss handling.",
+  "adaptation": "Original WebGL2 shader and colour helpers retained; React lifecycle replaced by bounded native lifecycle. One muted layer, no pointer interaction or intro. Opening motion settles after 4.5 seconds. Static fallback, reduced motion, offscreen and context-loss handling.",
   "licence": "MIT + Commons Clause; assets/react-bits-license.txt",
-  "websiteVersion": "3.22.0"
+  "websiteVersion": "3.22.1"
 }

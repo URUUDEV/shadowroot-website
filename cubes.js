@@ -614,21 +614,18 @@ function mount(container,settingsRef,wakeRef){
 }
 const container=document.querySelector('[data-cubes]');
 if(!container)return;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)'),button=document.querySelector('[data-cube-toggle]');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');
 const settingsRef={current:{gridSize:8,gap:.2,faceColor:'#1e2c33',edgeColor:'#8db4b7',edgeWidth:1,edgeStyle:'solid',faceOpacity:1,shading:.6,maxAngle:32,radius:2.4,speed:1,bounce:.25,brush:.5,perspective:.18,autoAnimate:false,rippleOnClick:true,rippleColor:'#a6f4e7',rippleSpeed:1,intro:false,paused:false,dpr:1.5}},wakeRef={current:null};
-let cleanup=null,userPaused=false,failed=false;
+let cleanup=null,failed=false;
 const eligible=()=>!reduced.matches&&fine.matches&&!navigator.connection?.saveData&&!(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<4);
 function sync(){
- if(!eligible()){cleanup?.();cleanup=null;button.hidden=true;return;}
+ if(!eligible()){cleanup?.();cleanup=null;return;}
  if(!cleanup&&!failed){try{cleanup=mount(container,settingsRef,wakeRef)||null;if(!cleanup)failed=true;}catch{failed=true;delete container.dataset.renderer;}}
- button.hidden=!cleanup;
- const pagePaused=Boolean(document.querySelector('[data-scene-toggle][aria-pressed="false"]'));button.disabled=pagePaused;
- settingsRef.current.paused=userPaused||pagePaused||Boolean(document.querySelector('dialog[open]'))||document.hidden;
- button.textContent=pagePaused?'Cubes paused with page motion':userPaused?'Resume interactive cubes':'Pause interactive cubes';button.setAttribute('aria-pressed',String(userPaused));
+ settingsRef.current.paused=Boolean(document.querySelector('dialog[open]'))||document.body.classList.contains('dialog-open')||document.hidden;
  wakeRef.current?.();
 }
-button.addEventListener('click',()=>{userPaused=!userPaused;sync();});
 reduced.addEventListener('change',sync);fine.addEventListener('change',sync);navigator.connection?.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);document.addEventListener('shadowroot-motion-change',sync);
 const modalObserver=new MutationObserver(sync);document.querySelectorAll('dialog').forEach(dialog=>modalObserver.observe(dialog,{attributes:true,attributeFilter:['open']}));
+modalObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
 window.addEventListener('pagehide',()=>{cleanup?.();cleanup=null;},{once:false});window.addEventListener('pageshow',sync);sync();
 })();

@@ -3,12 +3,6 @@
   'use strict';
   const scenes = [...document.querySelectorAll('[data-cinematic]')];
   if (!scenes.length) return;
-  const controls = [...document.querySelectorAll('[data-scene-toggle]')];
-  let requested = true;
-  controls.forEach(button => button.addEventListener('click', () => {
-    requested = !requested;
-    document.dispatchEvent(new Event('shadowroot-motion-change'));
-  }));
   scenes.forEach(initScene);
   function initScene(hero) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)'), desktop = matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine)');
@@ -18,6 +12,7 @@
   const animations = new Map();
   const initialBox = hero.getBoundingClientRect();
   let inView = initialBox.bottom > 0 && initialBox.top < innerHeight, introPlayed = false, frame = 0, pointerX = 0, pointerY = 0, active = false, printing = false;
+  let settled = false, settleTimer = 0;
   function track(element, keyframes, options, kind) {
     if (!element?.animate) return;
     const animation = element.animate(keyframes, options);
@@ -65,18 +60,12 @@
   }
   function schedulePan() { if (active && desktop.matches && !frame) frame = requestAnimationFrame(updatePan); }
   function sync() {
-    const eligible = allowed(), blocked = document.hidden || !inView || document.body.classList.contains('dialog-open') || printing;
-    active = eligible && requested && !blocked;
-    controls.forEach(button => {
-      button.hidden = false; button.disabled = !eligible;
-      button.setAttribute('aria-pressed', String(eligible && requested));
-      button.querySelector('[data-scene-label]').textContent = !eligible ? reduced.matches ? 'Reduced motion' : 'Static scene' : requested ? 'Pause motion' : 'Play motion';
-      button.setAttribute('aria-label',button.querySelector('[data-scene-label]').textContent+' — cinematic background motion');
-      button.title = !eligible ? 'A still scene respects your device motion or data preferences.' : requested ? 'Pause the animated page backgrounds.' : 'Play the animated page backgrounds.';
-    });
-    hero.dataset.sceneState = !eligible ? 'static' : active ? 'playing' : requested ? 'suspended' : 'paused';
+    const eligible = allowed(), blocked = document.hidden || !inView || document.body.classList.contains('dialog-open') || printing || settled;
+    active = eligible && !blocked;
+    hero.dataset.sceneState = !eligible || settled ? 'static' : active ? 'playing' : 'suspended';
     if (!eligible) { for (const animation of animations.keys()) animation.cancel(); animations.clear(); resetPan(); return; }
     if (active) {
+      if (!settleTimer) settleTimer = setTimeout(() => { settled = true; sync(); }, 4500);
       buildAmbient(); for (const animation of animations.keys()) if (animation.playState === 'paused') animation.play();
       intro(); schedulePan();
     } else {

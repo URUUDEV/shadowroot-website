@@ -1,5 +1,4 @@
 // Shadowroot's shared cinematic composition. Content stays visible without JS.
-const sceneControl = `<button class="cinema-control" type="button" data-scene-toggle aria-pressed="false" aria-label="Cinematic background motion" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="cinema-pause-icon" d="M5 3v10M11 3v10"/><path class="cinema-play-icon" d="m5 3 7 5-7 5V3Z"/></svg><span data-scene-label>Play motion</span></button>`;
 const backdrop = `<div class="cinema-background" aria-hidden="true"><div class="cinema-depth"></div><div class="cinema-haze haze-cyan" data-scene-haze></div><div class="cinema-haze haze-warm" data-scene-haze></div><div class="cinema-light" data-scene-light></div><div class="cinema-grain"></div><div class="cinema-vignette"></div></div>`;
 const sceneImages = {
   services: ['precision-plates', 'Layered charcoal precision plates', 'Material study · illustrative concept'],
@@ -46,13 +45,12 @@ export function enhanceAtmosphere(html, route, p) {
       if (/<div class="page-masthead-image">[\s\S]*?<\/div>/.test(section)) section = section.replace(/<div class="page-masthead-image">[\s\S]*?<\/div>/, art);
       else if (section.includes('page-masthead')) section = section.replace('</section>', art + '</section>');
     }
-    section = section.replace('</section>', `<div class="cinema-scene-tools">${sceneControl}</div></section>`);
     html = html.slice(0, sectionStart) + section + html.slice(closing + 10);
     html = html.replace('</head>', `<link rel="stylesheet" href="${p.file('cinematic.css')}"><script src="${p.file('cinematic.js')}" defer></script></head>`);
   } else {
     html = html.replace('<section class="academy-feature section-space">', '<section class="academy-feature section-space cinema-academy" data-cinematic data-scene-kind="interior" data-scene-state="static">' + backdrop);
     html = html.replace(/<div class="academy-visual">[\s\S]*?<\/div>/, `<figure class="academy-visual cinema-academy-photo"><img src="${p.asset('academy-classroom-cinema.webp')}" alt="A mentor supporting an adult learner at a laptop" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Academy vision · generated illustrative concept</figcaption></figure>`);
-    html = html.replace('<span class="academy-availability">Programme in planning · Register interest</span>', '<span class="academy-availability">Programmes in planning · Register interest</span>' + sceneControl);
+    html = html.replace('<span class="academy-availability">Programme in planning · Register interest</span>', '<span class="academy-availability">Programmes in planning · Register interest</span>');
   }
   return html.replace('</head>', `<link rel="stylesheet" href="${p.file('atmosphere.css')}"></head>`);
 }
