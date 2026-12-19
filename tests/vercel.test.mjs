@@ -18,9 +18,9 @@ test('Vercel web-standard routes preserve bounded raw JSON, signed forwarding an
       forwarded.push(JSON.parse(options.body));
       return Response.json({ received: true, submissionId: randomUUID(), reference: 'SUB-VERCEL-TEST' }, { status: 201 });
     };
-    const { default: tokenRoute } = await import('../api/submissions/token.mjs');
-    const { default: submissionRoute } = await import('../api/submissions.mjs');
-    const { default: statusRoute } = await import('../api/submissions/status.mjs');
+    const tokenRoute = {fetch:(await import('../app/api/submissions/token/route.ts')).GET};
+    const submissionRoute = {fetch:(await import('../app/api/submissions/route.ts')).POST};
+    const statusRoute = {fetch:(await import('../app/api/submissions/status/route.ts')).GET};
     const status = await statusRoute.fetch(new Request('https://shadowroot-website.vercel.app/api/submissions/status'));
     assert.equal(status.status, 200); assert.deepEqual(await status.json(), { onlineSubmissionEnabled: true });
     assert.equal(forwarded.length, 0);

@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.0 — 19 December 2026
+
+- Moved public page rendering and enquiry endpoints to Next.js App Router with React Server Components.
+- Preserved the current design, approved pricing and existing customer workflows through an initial controller compatibility layer.
+- Prerendered all 28 public pages; added responsive raster images, versioned feature caching and legacy URL redirects.
+- Kept intake configuration server-only and retained strict script permissions through build-generated route policies.
+- Removed generated page HTML and bundles from version control; they are rebuilt for each release.
+
 ## 3.22.1 — 18 December 2026
 
 - Removed public motion playback buttons, including the separate Labs graphic control.

@@ -1,31 +1,44 @@
 {
   "name": "shadowroot-website",
-  "version": "3.22.1",
+  "version": "4.0.0",
+  "type": "module",
   "private": true,
   "description": "Shadowroot Security Technology — independent technology studio",
   "scripts": {
-    "dev": "node --env-file-if-exists=.env server.mjs",
-    "start": "node --env-file-if-exists=.env server.mjs",
-    "build": "node scripts/build.mjs",
-    "check": "node --check cinematic.js && node --check scripts/cinematic.mjs && node --check starters.js && node --check decisions.js && node --check reactbits.js && node --check compact.js && node --check site.js && node --check experience.js && node --check server/submissions.mjs && node --check server/shadowroot-intake.mjs && node --check server/submission-schema.mjs && node --check server.mjs && node --check scripts/build.mjs && node --check scripts/experience.mjs && node check-v2.mjs",
+    "dev": "npm run content:build && next dev --webpack",
+    "start": "next start",
+    "content:build": "node scripts/build.mjs && node scripts/build-next-content.mjs",
+    "build": "npm run content:build && npm run build:next",
+    "build:next": "next build --webpack && node scripts/seal-static-csp.mjs",
+    "check": "node --check cinematic.js && node --check scripts/cinematic.mjs && node --check starters.js && node --check decisions.js && node --check reactbits.js && node --check compact.js && node --check site.js && node --check experience.js && node --check server/submissions.mjs && node --check server/shadowroot-intake.mjs && node --check server/submission-schema.mjs && node --check server.mjs && node --check scripts/build.mjs && node --check scripts/experience.mjs && node check-v2.mjs && node scripts/check-next.mjs",
     "test": "node --test tests/*.test.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p tsconfig.server.json",
     "lint": "eslint .",
-    "verify:release": "npm run typecheck && npm run lint && npm test && npm run build && npm run check",
+    "verify:release": "npm run content:build && npm run typecheck && npm run lint && npm test && npm run build:next && npm run check",
     "readiness:check": "node --env-file-if-exists=.env scripts/check-readiness.mjs"
   },
   "engines": {
     "node": "24.x"
   },
   "dependencies": {
+    "hast-util-to-jsx-runtime": "2.3.7",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
+    "@types/hast": "3.0.5",
     "@types/node": "22.20.7",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "esbuild": "0.28.2",
     "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
     "globals": "14.0.0",
+    "hast-util-from-html": "2.1.0",
     "typescript": "5.9.3"
   }
 }
