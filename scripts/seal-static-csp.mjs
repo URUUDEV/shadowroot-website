@@ -25,7 +25,7 @@ async function seal(){
  for(const file of files){const relative=path.relative(app,file).split(path.sep).join('/');const route=relative==='index.html'?'/':'/'+relative.slice(0,-5).replace(/\/index$/,'');const html=await readFile(file,'utf8');const policy=pagePolicy(html);if(policy.length>12000)throw Error('Static page CSP exceeds its header budget: '+route);policies.set(route,policy);}
  // Next's production server and Vercel adapter consume this versioned build manifest.
  // Keep content static; authorize only scripts emitted for each prerendered page.
- const fallback=policies.get('/_not-found');if(!fallback)throw Error('Missing prerendered fallback CSP');
+ const fallback=policies.get('/_not-found');if(!fallback)throw Error('Missing prerendered fallback CSP. Generated app HTML: '+files.map(file=>path.relative(app,file)).join(', '));
  for(const rule of manifest.headers)for(const header of rule.headers)if(header.key.toLowerCase()==='content-security-policy')header.value=fallback;
  for(const route of Object.keys(prerender.routes)){
   const policy=policies.get(route);if(!policy)throw Error('Missing static page policy: '+route);
