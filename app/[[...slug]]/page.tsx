@@ -13,6 +13,6 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 }
 export default async function Page({params}:Props){
  const {slug=[]}=await params;const page=await getPage(slug.join('/'));
- if(page.route==='quote')return <main id="main"><section className="section-shell section-space commercial-intro"><span className="eyebrow">YOUR PROJECT, CONSIDERED</span><h1>A clear scope.<br/><em>A practical next step.</em></h1><p>Choose a starting package, shape the extras and explore a payment plan. Bring your estimate to the team for an official quotation.</p></section><QuoteBuilder/></main>;
+ if(page.route==='quote')return <main id="main" tabIndex={-1}><section className="section-shell section-space commercial-intro"><span className="eyebrow">YOUR PROJECT, CONSIDERED</span><h1>A clear scope.<br/><em>A practical next step.</em></h1><p>Choose a starting package, shape the extras and explore a payment plan. Bring your estimate to the team for an official quotation.</p></section><QuoteBuilder/></main>;
  return <ContentTree tree={page.main}/>;
 }

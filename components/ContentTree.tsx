@@ -8,13 +8,17 @@ import {getImageProps} from 'next/image';
 function ResponsiveImage(props:ComponentPropsWithoutRef<'img'>){
  const width=Number(props.width),height=Number(props.height);
  if(typeof props.src!=='string'||!props.src.startsWith('/assets/')||props.src.endsWith('.svg')||props.src.includes('wordmark')||!width||!height||width<200)return <img {...props} alt={props.alt||''}/>;
- const sizes=props.className?.includes('panorama')?'100vw':props.src.includes('wordmark')?'(max-width: 700px) 145px, 202px':'(max-width: 700px) 100vw, (max-width: 1100px) 75vw, 640px';
+ const sizes=props.className?.includes('panorama')?'100vw':props.className?.includes('work-screen-image')?'(max-width: 700px) 100vw, (max-width: 1100px) 90vw, 1280px':props.src.includes('wordmark')?'(max-width: 700px) 145px, 202px':'(max-width: 700px) 100vw, (max-width: 1100px) 75vw, 640px';
  const {props:optimized}=getImageProps({...props,src:props.src,alt:props.alt||'',width,height,sizes});
  return <img {...optimized} style={undefined} alt={optimized.alt}/>;
 }
 
+function FocusableMain(props:ComponentPropsWithoutRef<'main'>){
+ return <main {...props} tabIndex={-1}/>;
+}
+
 export function ContentTree({tree}:{tree:Root|Element}){
- return toJsxRuntime(tree,{Fragment,jsx,jsxs,development:false,components:{img:ResponsiveImage}}) as ReactNode;
+ return toJsxRuntime(tree,{Fragment,jsx,jsxs,development:false,components:{img:ResponsiveImage,main:FocusableMain}}) as ReactNode;
 }
 
 export function PageData({id,value}:{id:string;value:unknown}){

@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.4.0 — 26 December 2026
+
+- Rebuilt Work as an open product showcase with current local interface captures and restrained image depth.
+- Corrected URUU OS identity and business-platform positioning from the owner's confirmation.
+- Upgraded all five service pages with clearer fit, delivery steps, approved starting prices and related product work.
+- Preserved the original Virtual Ink design study as an optional view and kept client engagements names-only.
+- Fixed keyboard skip-to-content focus and added responsive sizing for larger interface images.
+
 ## 4.3.0 — 19 December 2026
 
 - Replaced the long review block with grouped project/contact details and an optional complete brief.
