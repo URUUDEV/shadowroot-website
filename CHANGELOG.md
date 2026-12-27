@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.5.0 — 27 December 2026
+
+- Academy goal-to-pathway suggestions connected to existing services.
+- Searchable learning references with topic filters, clear results and reset.
+- A simpler membership explanation, existing workbench art and compact responsive learning layout.
+- Retained planned availability, genuine PDF downloads and pathway-aware interest enquiries.
+
 ## 4.4.0 — 26 December 2026
 
 - Rebuilt Work as an open product showcase with current local interface captures and restrained image depth.
