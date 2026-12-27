@@ -1,35 +1,36 @@
-# Build, deployment and maintenance
+# Build, deploy and operate — current Next.js runtime
 
-Use Node.js 24 LTS (the deployed runtime is pinned to 24.x). Runtime dependencies are pinned in package.json and package-lock.json; install with npm ci.
+## Local and production commands
 
-## Required checks
+Node.js 24.x; npm ci installs the lockfile. npm run dev compiles accepted content and starts Next.js on port 3000. npm run verify:release is the required release gate. npm start serves the completed production build on port 3000; use its --port option when needed.
 
-Run npm run verify:release: it performs typecheck, lint, tests, build and static validation. GitHub Actions and the Vercel build command run this same gate. The generator emits 23 public pages and referenced assets into dist/. Server-side submission code runs directly in Node and uses Zod from the pinned runtime dependencies.
-
-## Local preview
-
-Copy .env.example to a private .env, configure the server values described in INTEGRATION.md and run npm run dev. The preview defaults to http://127.0.0.1:4173. Without valid intake configuration, the public site and contact alternatives work while online submission fails closed with a generic error.
-
-## Production
-
-Run npm start behind the HTTPS reverse proxy. The Node server serves a strict public file allowlist and the same-origin /api/submissions and /api/submissions/token endpoints. HOST defaults to loopback; set an appropriate interface only when the chosen deployment requires it. Configure the exact SITE_ORIGIN, server-only SHADOWROOT_OS_BASE_URL and SHADOWROOT_WEBSITE_INTAKE_SECRET.
-
-For separate static hosting, publish only dist/ and route the same-origin API paths to the Node service. Uploading dist/ alone cannot process submissions. Never serve the full repository, .env, server modules, dependencies, tests, governance files or documentation as static files. The source archive is for a developer/private server, not a public web root.
-
-Set SITE_URL to the final HTTPS origin before building for absolute canonical/Open Graph URLs and a sitemap. Use a host that supports directory index.html routes. Preserve the security headers from server.mjs, including same-origin script/style/connect restrictions and disabled framing/browser permissions. Fetch-based form submission uses connect-src self; traditional form navigation remains disabled.
-
-Configure TRUSTED_PROXY_IPS only for controlled proxies that set X-Forwarded-For properly. Per-process limits are not shared across replicas; use a shared edge limit for multi-instance hosting. Verify actual production headers, server settings, certificate, safe logging, contact app handoffs and a controlled OS receipt before public activation. No domain, DNS or public deployment changes are included in this release.
-
-## Maintenance
-
-Business content: content.mjs. Page generator: scripts/build.mjs. Shared enquiry form: scripts/experience.mjs and site.js. Private Zod validation, HMAC/forwarding and route: server/. Browser exploration: experience.js. Rebuild after source changes and rerun meaningful interaction checks. Keep original assets and publication boundaries intact. The generator recreates only its fixed project-local dist/ output; keep hand-authored source and backups outside it.
+The app has 28 prerendered public routes and Node handlers at /api/submissions, /api/submissions/token and /api/submissions/status. The .next/ directory is deployment output. dist/ and .generated/ are intermediate content build products, not substitutes for the deployed Next.js app.
 
 ## Vercel
 
-The linked project is shadowrootsec-5679/shadowroot-website. vercel.json builds dist/ and deploys the three web-standard API functions at /api/submissions, /api/submissions/token and /api/submissions/status. server/vercel-submissions.mjs preserves the bounded request stream and uses Vercel’s provider-overwritten IP header for the per-instance client limit. The platform function timeout is 30 seconds, leaving room for the pipeline’s 10-second OS timeout.
+Team: shadowrootsec-5679. Project: shadowroot-website. Repository: URUUDEV/shadowroot-website. The production branch is main. The public alias is https://shadowroot-website.vercel.app.
 
-Only production SITE_ORIGIN and SITE_URL are configured during publication. The real SHADOWROOT_OS_BASE_URL and SHADOWROOT_WEBSITE_INTAKE_SECRET must be added as private production values before online submission can forward. Requests fail closed with a clean 503 until then; WhatsApp/email alternatives remain available. No placeholder shared key is deployed.
+vercel.json selects Next.js, npm ci, npm run verify:release and .next/. Non-production branches produce previews. Review the exact preview commit and its public startup policy before advancing main; then verify that the production alias serves that commit.
 
-.vercelignore excludes environment files (including the CLI-generated OIDC .env.local), screenshots, dependencies and generated dist/ from uploads; Vercel builds fresh public output. Private server code is bundled only into API functions. Production security headers are configured in vercel.json. Local .vercel metadata is ignored by Git.
+The build runs Next.js twice. The first pass collects exact executable startup-script hashes; the second packages those permissions with the deployed pages. scripts/seal-static-csp.mjs verifies the pinned Next.js adapter. Do not add unsafe-inline or unsafe-eval, remove a build pass or upgrade the framework without reviewing this adapter. Custom security headers are configured in next.config.mjs.
 
-Version 3.3 includes tests and required documentation as private Vercel build inputs so the full release gate can run. These are not static web content. The public sending-status endpoint returns one boolean; operator diagnostics remain private. See PRODUCTION-READINESS.md.
+## Configuration
+
+- SITE_URL: public canonical HTTPS origin, defaulting to the Vercel production alias. Metadata and sitemap use this one source. Local HTTP loopback origins are allowed for checks.
+- SITE_ORIGIN: exact server-side origin allowed to make enquiry writes; no trailing slash. This is not used as the canonical URL.
+- SHADOWROOT_OS_BASE_URL and SHADOWROOT_WEBSITE_INTAKE_SECRET: private server-only integration configuration. Use real values only in the intended environment; never retrieve or print them for routine verification.
+- TRUSTED_PROXY_IPS: relevant to the standalone Node adapter only. The Vercel adapter separately recognises the provider-controlled client-IP header.
+
+VERCEL_ENV=production permits indexing. Preview/development environments return noindex metadata and X-Robots-Tag and disallow crawling in robots.txt. These are publishing controls, not authentication. Protect private previews with the platform's access settings when required.
+
+For a future custom domain: verify ownership and HTTPS, decide the primary hostname and redirects, update SITE_URL and SITE_ORIGIN together, redeploy, then rerun the public checks and one controlled enquiry receipt check. A domain purchase and email-provider setup are separate actions and have not been performed by this release.
+
+## Verification and recovery
+
+Run npm run launch:check -- <production-origin> after building and deploying. It performs bounded public GETs only and reports configuration separately from live delivery. Desktop/browser access may differ from cloud connectivity; report a connection failure rather than treating it as proof the site is down. Check the alias/commit and live page security policy through the hosting tools when local network access is unavailable.
+
+The public status endpoint exposes only onlineSubmissionEnabled. A true value means configuration passed validation, not that OS is reachable or a record was saved. A receipt from a controlled enquiry and confirmation in the OS inbox are separate evidence. Browser checks should intercept write endpoints unless a real test is explicitly intended.
+
+Rollback to the previous known-good production deployment if the released customer journey breaks. Confirm the alias, script permissions, contact alternatives and affected flow after rollback; restore the platform's normal production assignment behaviour before the next release.
+
+Keep logs free of credentials and raw enquiry answers. In-process rate limits are not a distributed quota; shared edge limits and alert ownership remain operational review items. The public website never connects directly to the OS database. Website releases do not authorise OS migrations, billing activation or outbound customer messages.

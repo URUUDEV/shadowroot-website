@@ -1,3 +1,11 @@
+# Current launch status — 4.6
+
+The current app is Next.js. Use [LAUNCH-4.6.md](LAUNCH-4.6.md) for this release and [DEPLOYMENT.md](DEPLOYMENT.md) for current commands. The owner has chosen the Vercel address for the first launch. A team member will handle enquiries; their name and checking schedule are still pending. The OS database setup remains deferred.
+
+The record below is historical evidence, including a previously confirmed live OS receipt. It is not a current delivery or operational-readiness guarantee. Playback controls and the earlier static deployment instructions no longer describe the current interface/runtime.
+
+---
+
 # Production readiness and enquiry flow — version 3.9
 
 Updated 15 December 2026. Live website-to-OS API acceptance is now verified for one synthetic general enquiry. Earlier local check results below remain dated evidence, not proof of all current production behavior.

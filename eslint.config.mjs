@@ -14,7 +14,7 @@ const config = [
   ...nextVitals,
   ...nextTypescript,
   { files: ['**/*.mjs'], rules: {'@typescript-eslint/no-unused-vars':'off'} },
-  { files: ['components/ContentTree.tsx','app/**/layout.tsx','app/not-found.tsx'], rules: { '@next/next/no-img-element': 'off', '@next/next/no-css-tags': 'off', '@next/next/no-page-custom-font': 'off' } },
+  { files: ['components/ContentTree.tsx','app/**/layout.tsx','app/not-found.tsx','app/global-not-found.tsx'], rules: { '@next/next/no-img-element': 'off', '@next/next/no-css-tags': 'off', '@next/next/no-page-custom-font': 'off' } },
   // Document navigation initializes the retained enquiry/navigation controllers.
   { files: ['app/not-found.tsx','components/QuoteBuilder.tsx'], rules: {'@next/next/no-html-link-for-pages':'off'} },
 ];

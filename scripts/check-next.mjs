@@ -3,12 +3,16 @@ import {readFile,access,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {pagePolicy} from './seal-static-csp.mjs';
+import {publicSite,robotsDocument} from '../config/public-site.mjs';
+import {inspectPublicPage} from '../launch/audit.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const readJSON=async file=>JSON.parse(await readFile(path.join(root,file),'utf8'));
 const routes=await readJSON('.generated/routes.json'),prerender=await readJSON('.next/prerender-manifest.json'),manifest=await readJSON('.next/routes-manifest.json');
 assert.equal(routes.length,28,'All accepted public pages are included');
 const report=await readJSON('.generated/csp-report.json');
+const publishing=publicSite();
+assert.equal(await readFile(path.join(root,'public/robots.txt'),'utf8'),robotsDocument(publishing),'Crawler policy matches the deployment environment');
 const pages=new Map(),ids=new Map();let references=0;
 function walk(node,callback){callback(node);node.children?.forEach(child=>walk(child,callback));}
 for(const {route,key} of routes){
@@ -16,9 +20,19 @@ for(const {route,key} of routes){
  const identifiers=new Set();for(const tree of [page.before,page.main,page.after])walk(tree,node=>{if(node.properties?.id)identifiers.add(node.properties.id);});ids.set(pathname,identifiers);
  const buildPath=route?'/'+route:'/';assert(prerender.routes[buildPath],'Prerendered: '+pathname);
  const html=await readFile(path.join(root,report.files[buildPath]),'utf8');
+ const audit=inspectPublicPage(html,{route,origin:publishing.origin,indexable:publishing.indexable});assert.deepEqual(audit.issues,[],'Publication metadata: '+pathname);
  assert(!/data-scene-toggle|data-cube-toggle/.test(html),'No playback controls');
  const policy=manifest.headers.find(rule=>rule.source===pathname)?.headers.find(header=>header.key==='Content-Security-Policy')?.value;
  assert.equal(policy,pagePolicy(html),'Exact production script permissions: '+pathname);assert(!policy.includes('unsafe-inline'));assert(!policy.includes('unsafe-eval'));
+}
+// The native 404 is not in the authored-page manifest. Validate its assets too.
+const notFoundHTML=await readFile(path.join(root,report.files['/_not-found']),'utf8');
+assert(/<html\b[^>]*\blang="en"/.test(notFoundHTML),'The global 404 declares its document language');
+for(const match of notFoundHTML.matchAll(/(?:href|src)="(\/[^"]+)"/g)){
+ const target=new URL(match[1].replaceAll('&amp;','&'),'https://shadowroot.local');
+ if(pages.has(target.pathname))continue;
+ const file=target.pathname.startsWith('/_next/')?path.join(root,'.next',target.pathname.slice(7)):path.join(root,'public',target.pathname);
+ await access(file);references++;
 }
 for(const [pathname,page] of pages){
  for(const tree of [page.before,page.main,page.after]){

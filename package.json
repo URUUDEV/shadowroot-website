@@ -1,6 +1,6 @@
 {
   "name": "shadowroot-website",
-  "version": "4.5.0",
+  "version": "4.6.0",
   "type": "module",
   "private": true,
   "description": "Shadowroot Security Technology — independent technology studio",
@@ -15,7 +15,8 @@
     "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p tsconfig.server.json",
     "lint": "eslint .",
     "verify:release": "npm run content:build && npm run typecheck && npm run lint && npm test && npm run build:next && npm run check",
-    "readiness:check": "node --env-file-if-exists=.env scripts/check-readiness.mjs"
+    "readiness:check": "node --env-file-if-exists=.env scripts/check-readiness.mjs",
+    "launch:check": "node scripts/check-launch.mjs"
   },
   "engines": {
     "node": "24.x"

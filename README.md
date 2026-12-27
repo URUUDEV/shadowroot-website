@@ -1,74 +1,56 @@
-# Shadowroot website — version 3.7
+# Shadowroot public website — 4.6
 
-A cohesive graphite-and-cyan technology ecosystem with Professional and Explorer presentations of the same business website. The supplied logo, original image files, business records and working contact channels are preserved.
+A Next.js public website for Zambian small and growing businesses. The visual direction is open, borderless and cinematic, with self-hosted typography and reduced-motion alternatives.
 
-## Open and explore
+Live website: https://shadowroot-website.vercel.app
 
-Open `index.html`, or use Node.js 24 LTS and run:
+## Local work
+
+Use Node.js 24 and the locked dependencies:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Visit **http://127.0.0.1:4173**. The header’s **Explorer** switch changes presentation and remembers the choice in this browser where storage is available. The default is Professional Mode. `explore/index.html` provides the ecosystem guide, public terminal and preference reset controls.
+Open http://localhost:3000. Copy .env.example into a private local environment file only if you need the intake connection. Never commit real secrets. Online sending fails closed without valid configuration; email and WhatsApp remain available.
 
-## Included
-
-- 25 real static pages, including editable project starting points, service comparison and the existing business, product, Academy, trust and contact content.
-- Professional and Explorer modes with a shared colour, typography, grid, content and enquiry system.
-- Eight ecosystem areas, a diagram/list alternative and genuine local exploration progress.
-- Six deterministic mission-to-service recommendations.
-- An optional public terminal: `/help`, `/about`, `/services`, `/projects`, `/labs`, `/academy`, `/trust`, `/contact` and `/clear`. Commands only reveal public information and links.
-- Names-only client dossiers, development-stage Labs pages and a proposed Academy skill path without fake achievements.
-- Early sending-availability guidance, a usable manual contact path, and no-JavaScript contact links.
-- Three enquiry stages: Your needs, Your details, Review & send. Optional project context expands inside the details stage.
-- Safe text review, a draft reference, clipboard/download alternatives and the existing WhatsApp/email links.
-- Reduced-motion and lower-powered-device static fallbacks, mobile navigation and keyboard dismissal/focus handling.
-
-- Compact layouts, self-hosted variable typography, coordinated service artwork and a mobile contact bar.
-- Supplied Virtual Ink design preview with desktop/mobile/complete-board views and full-size inspection.
-
-## React Bits enhancements
-
-React Bits-derived spotlight surfaces, headline blur reveal, metallic text sheen and media glare are integrated as progressive enhancements. Native CSS and Web Animations keep the current static site and enquiry pipeline. See `docs/REACT-BITS.md` for source, licence, motion limits and verification.
-
-## Enquiry boundaries
-
-Version 3.7 adds `/start-a-project/ideas/`: five editable starting outlines with selectable scope ideas, public-only share links and protected replacement of existing project drafts. Contact details and enquiry type are preserved. Starter context travels inside the existing message field. See `docs/PROJECT-STARTING-POINTS.md`.
-
-Version 3.6 adds `/services/compare/`, a three-service shortlist, service preparation checklists and a multi-service enquiry handoff. Only public service IDs are kept in tab session storage; enquiry answers are never stored there. The exact intake schema is unchanged, with related service names carried inside the existing message. See `docs/SERVICE-DECISIONS.md`.
-
-Email: **shadowrootsec@gmail.com**. WhatsApp business assistant: **+260 979 501 830**. Visitors can submit securely to the private Shadowroot OS enquiry inbox once the server-only connection is configured for /api/v1/intake/website-submissions. The website shows a receipt only after the OS saves the enquiry. WhatsApp/email remain manual alternatives. The website now implements the exact owner-provided OS intake contract; real server configuration and live delivery verification remain activation steps. See docs/INTEGRATION.md. The public terminal does not execute code, access operational systems or perform scans.
-
-Presentation mode and explored public-area identifiers may be remembered locally. A short-lived HttpOnly retry cookie authenticates server-generated submission identifiers; it contains no raw enquiry answers. Written answers and terminal history are not saved in browser storage. No analytics, tracking or activity reporting was added. Reset controls are on the ecosystem page.
-
-## Build and publish
+## Build and check
 
 ```sh
-npm run typecheck
-npm run lint
-npm test
-npm run build
-npm run check
+npm run verify:release
+npm start
 ```
 
-For the visual site alone, publish **only `dist/`** after the public deployment decision. For online submission, run the Node server with its private configuration and route `/api/submissions` and `/api/submissions/token` on the same origin. Never expose server source or `.env` through static hosting. It contains only generated public pages and referenced assets; originals and source documents remain outside the export. Set `SITE_URL` to the final HTTPS origin before building for absolute canonical/OG URLs and a sitemap. Configure equivalent security headers at the chosen host. Published to https://shadowroot-website.vercel.app on 9 December 2026; no custom-domain DNS changes were made. Live OS intake activation still needs the real private settings.
+The release gate compiles content, checks TypeScript and lint, runs tests, builds Next.js twice to seal exact startup-script permissions, and validates the public routes, links, indexing and sharing metadata. Keep the two-pass CSP process intact. Vercel runs this gate before publishing.
 
-## Editing
+After a production deployment, run read-only public checks:
 
-Business records: `content.mjs`. Shared pages: `scripts/build.mjs`. Experience composition: `scripts/experience.mjs`. Enquiry interface: `site.js`. Private bridge: `server/` and `server.mjs`. Modes, map and terminal: `experience.js`. Active semantic theme: `experience.css`, over the retained base sheets. Compact composition: `compact.css` and `compact.js`; form markup: `scripts/enquiry.mjs`; product preview: `scripts/showcase.mjs`. Rebuild after editing source; generated HTML will be replaced.
+```sh
+npm run launch:check -- https://shadowroot-website.vercel.app
+```
 
-See `docs/COMPACT-REFRESH.md` for the version 3.4 visitor changes, asset provenance and verification boundaries. Local screenshots and `compact-ui-verification.json` record the current visual checks.
+This requests public pages, robots, sitemap, the sharing image, a missing page and the intake configuration status. It sends no enquiries and cannot prove OS delivery. npm run readiness:check separately inspects the environment available to that command and prints booleans only.
 
-## Evidence and handover
+## Current experience
 
-See `verification.json` for executed browser results and actual local performance samples. These are local synthetic measurements, not production Core Web Vitals, certification or an independent security audit. The current screenshots include `preview-professional.png`, `preview-explorer.png`, `preview-ecosystem.png`, `preview-terminal.png`, `preview-academy-v3.png` and `preview-mobile-v3.png`. Previous versions are preserved in their archives and the work backups.
+- 28 prerendered public routes, with Node route handlers for same-origin submissions.
+- Service scope pages, a cinematic product showcase and honest development-stage labels.
+- A native React estimate builder: initial combined quotes K500–K20,000, renewals separate, domain quoted separately and admin approval required.
+- Three planned Academy pathways, a goal finder, resource search and two PDF downloads. Membership starts at K99/month; interest registration only.
+- Accessible guided enquiries with consent, review, safe retry and an OS-issued receipt only after confirmed success. Manual email/WhatsApp handoffs remain available.
+- A useful branded 404, canonical sharing URLs, a sitemap and noindex rules for preview/development deployments.
 
-The root art-direction, colour, grid, motion, design, generation, asset and visual-QA documents describe the decisions and limitations. `docs/asset-register.json` audits every source asset, and `docs/original-asset-integrity.json` verifies that all 21 pre-existing asset files remain unchanged. Client case-study details and genuine screenshots for other Labs products remain pending; none were fabricated.
+## Publishing configuration
 
-The current exact-contract tests and browser evidence are in submission-contract-verification.json. See docs/INTEGRATION.md for the server-only environment variables, signature, payload, retry semantics and production limitations. Earlier verification files are historical.
+SITE_URL is the public canonical origin. It defaults to the current Vercel address. Production pages, sharing metadata and sitemap use the same origin. Preview hostnames never become canonical addresses.
 
-## Production readiness
+SITE_ORIGIN is a separate server-only origin check for submission writes. When a custom domain launches, update both website origins, verify the domain and redeploy. Keep SHADOWROOT_OS_BASE_URL and SHADOWROOT_WEBSITE_INTAKE_SECRET private on the server. No website database connection or client service-role key is used.
 
-Use npm run verify:release for the complete release gate. GitHub Actions and Vercel run this before a release is accepted. npm run readiness:check is a separate private configuration check that never prints URLs or secrets and does not verify live delivery. See docs/PRODUCTION-READINESS.md for the visitor fallback behavior, executed checks and remaining OS activation steps.
+Do not deploy dist/ as the current app: it is an intermediate content export. The deployed runtime is Next.js, with .next/ generated by the release gate. Details: [deployment](docs/DEPLOYMENT.md), [launch status](docs/LAUNCH-4.6.md), [intake contract](docs/INTEGRATION.md).
+
+## Editing and boundaries
+
+Accepted content is authored in content.mjs and scripts/build.mjs, then compiled to server-rendered React content trees. The quote builder is in components/QuoteBuilder.tsx. Shared retained controllers initialise after hydration; keep normal document navigation until their lifecycle migration is complete. Server submission code lives in server/ and app/api/submissions/.
+
+Do not invent client results, product readiness, Academy accreditation, response-time promises or payment capability. The OS database/billing setup is deferred. Client engagements are names-only; URUU's current hosted screenshot remains pending. Historical verification documents retain their dates and are not evidence of every current production behaviour.

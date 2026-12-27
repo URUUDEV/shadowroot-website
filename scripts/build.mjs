@@ -18,10 +18,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { enhanceDocument, renderDiscovery, ecosystemMap, explorationIntro, experienceClosing } from './experience.mjs';
 import { company, services, products, academy, engagements, process as engineeringProcess, trust } from '../content.mjs';
+import {publicSite,robotsDocument} from '../config/public-site.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
-const baseURL = process.env.SITE_URL ? new URL(process.env.SITE_URL) : null;
-if (baseURL && !['https:', 'http:'].includes(baseURL.protocol)) throw new Error('SITE_URL must be an HTTP or HTTPS URL.');
+const publishing=publicSite();
+const baseURL=new URL(publishing.origin);
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const routeFile = route => route ? `${route}/index.html` : 'index.html';
 const paths = route => {
@@ -159,13 +160,15 @@ add('explore','Explore the Shadowroot ecosystem','Explore Shadowroot services, p
 
 const manifest=[];
 await buildOptimisedAssets(new URL('../',import.meta.url));
-const referencedAssets=new Set(['ubuntu-sans-license.txt','sankofa-display-license.txt','react-bits-license.txt','ubuntu-sans-latin.woff2','ubuntu-sans-latin-ext.woff2','sankofa-display-latin.woff2','sankofa-display-latin-ext.woff2','cinematic-grain.svg','ivory-material-cinema.webp']);
+// Include native React-only assets as well as references found in authored pages.
+const referencedAssets=new Set(['root-system.svg','ubuntu-sans-license.txt','sankofa-display-license.txt','react-bits-license.txt','ubuntu-sans-latin.woff2','ubuntu-sans-latin-ext.woff2','sankofa-display-latin.woff2','sankofa-display-latin-ext.woff2','cinematic-grain.svg','ivory-material-cinema.webp']);
 for(const page of pages) {
   const body=await page.render(paths(page.route));
   const themed=enhanceDocument(documentPage(page.route,page.title,page.description,body),{route:page.route,p:paths(page.route)});
   const cinematic=page.route===''?enhanceCinematicHome(themed,paths(page.route)):themed;
   const styled=enhanceInteractiveBits(polishDocument(enhanceBackgrounds(enhanceAtmosphere(cinematic,page.route,paths(page.route)),page.route,paths(page.route))),page.route);
-  const html=optimiseDocument(refineInterface(styled,page.route,paths(page.route)),page.route,paths(page.route));
+  let html=optimiseDocument(refineInterface(styled,page.route,paths(page.route)),page.route,paths(page.route));
+  if(!publishing.indexable)html=html.replace('</head>','<meta name="robots" content="noindex, nofollow"></head>');
   for(const match of html.matchAll(/assets\/([a-zA-Z0-9_.-]+)/g))referencedAssets.add(match[1]);
   const file=routeFile(page.route);
   await mkdir(path.dirname(path.join(root,file)),{recursive:true});
@@ -173,7 +176,7 @@ for(const page of pages) {
   manifest.push({route:page.route,file,title:page.title});
 }
 await writeFile(path.join(root,'build-manifest.json'),JSON.stringify(manifest,null,2));
-await writeFile(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\n'+(baseURL?`Sitemap: ${new URL('sitemap.xml',baseURL).href}\n`:''));
+await writeFile(path.join(root,'robots.txt'),robotsDocument(publishing));
 if(baseURL) await writeFile(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(page=>`<url><loc>${escape(new URL(page.route?page.route+'/':'',baseURL).href)}</loc></url>`).join('')}</urlset>`);
 else await rm(path.join(root,'sitemap.xml'),{force:true});
 const dist=path.join(root,'dist');

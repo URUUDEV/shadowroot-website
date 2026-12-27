@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.6.0 — 27 December 2026
+
+- Unified canonical origins and expanded social sharing metadata for every public page.
+- Added explicit preview indexing controls and publishing checks to the release gate.
+- Built a branded, script-free recovery page with useful next steps for broken links.
+- Added a read-only public launch check and refreshed the current deployment handover.
+
 ## 4.5.0 — 27 December 2026
 
 - Academy goal-to-pathway suggestions connected to existing services.
