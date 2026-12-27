@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import packageInfo from '../package.json';
 import {NotFoundContent} from './not-found';
 
-export const metadata:Metadata={title:'Page not found — Shadowroot',description:'Find your way back to Shadowroot services, project estimates and contact options.',robots:{index:false,follow:false}};
+export const metadata:Metadata={title:'Page not found — Shadowroot',description:'Find your way back to Shadowroot services, project estimates and contact options.'};
 
 // The public root layout lives under a dynamic segment. Unmatched URLs need
 // their own complete document so its language and styles do not rely on it.
