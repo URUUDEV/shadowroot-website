@@ -1,4 +1,4 @@
-# Shadowroot public website — 4.6
+# Shadowroot public website — 4.7 Academy review build
 
 A Next.js public website for Zambian small and growing businesses. The visual direction is open, borderless and cinematic, with self-hosted typography and reduced-motion alternatives.
 
@@ -37,7 +37,7 @@ This requests public pages, robots, sitemap, the sharing image, a missing page a
 - 28 prerendered public routes, with Node route handlers for same-origin submissions.
 - Service scope pages, a cinematic product showcase and honest development-stage labels.
 - A native React estimate builder: initial combined quotes K500–K20,000, renewals separate, domain quoted separately and admin approval required.
-- Three planned Academy pathways, a goal finder, resource search and two PDF downloads. Membership starts at K99/month; interest registration only.
+- Three Academy entry pathways and seven proposed next-step outlines for adults 18+, with a planned hybrid format, goal finder, course filter and aligned PDF downloads. K99/month remains a starting offer while benefits and inclusion are defined. This Academy expansion is prepared for review; interest registration only.
 - Accessible guided enquiries with consent, review, safe retry and an OS-issued receipt only after confirmed success. Manual email/WhatsApp handoffs remain available.
 - A useful branded 404, canonical sharing URLs, a sitemap and noindex rules for preview/development deployments.
 

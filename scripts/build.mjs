@@ -9,7 +9,7 @@ import {buildOptimisedAssets, optimiseDocument, optimisedFiles} from './optimise
 import { enhanceCinematicHome } from './cinematic.mjs';
 import { enhanceAtmosphere } from './atmosphere.mjs';
 import { enhanceBackgrounds } from './backgrounds.mjs';
-import { academyPilotPage } from './academy-pilot.mjs';
+import { academyPilotPage, academyProgrammePage } from './academy-pilot.mjs';
 import { startingPointsPage } from './project-starting-points.mjs';
 import { comparisonPage, shortlistButton, servicePreparation } from './service-decisions.mjs';
 import { productPreview } from './showcase.mjs';
@@ -17,7 +17,7 @@ import { readFile, writeFile, mkdir, cp, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { enhanceDocument, renderDiscovery, ecosystemMap, explorationIntro, experienceClosing } from './experience.mjs';
-import { company, services, products, academy, engagements, process as engineeringProcess, trust } from '../content.mjs';
+import { company, services, products, engagements, process as engineeringProcess, trust } from '../content.mjs';
 import {publicSite,robotsDocument} from '../config/public-site.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -86,8 +86,7 @@ function aboutPage(p) {
 }
 
 function academyPage(p,programme=false) {
-  if (!programme) return academyPilotPage(p,{masthead,briefButton,textLink,cta});
-  return masthead(p,{eyebrow:'SHADOWROOT ACADEMY',title:programme?'Secure Builder<br><em>Foundations.</em>':'Learn to build.<br><em>Build to solve.</em>',description:academy.description,image:'learning-path.svg',status:academy.status,actions:briefButton('Register your interest','academy')})+`<section class="section-shell section-space academy-programme"><div class="section-intro"><div><span class="eyebrow">A PRACTICAL LEARNING DIRECTION</span><h2>From understanding<br>to <em>building.</em></h2></div><p>Guided projects, structured practice and the habits behind a considered software build. The pilot programme is still being planned.</p></div><div class="programme-facts"><div><span>Delivery direction</span><strong>Online</strong></div><div><span>Proposed duration</span><strong>Eight weeks</strong></div><div><span>Cohort approach</span><strong>Small pilot group</strong></div><div><span>Current stage</span><strong>Interest registration</strong></div></div><p class="programme-notice">${academy.availability} No payment is collected on this website. No formal academic accreditation or recognised qualification is claimed.</p>${programme?'':textLink(p.link('academy/programmes/secure-builder-foundations'),'Read the programme direction')}</section><section class="curriculum-section section-space"><div class="section-shell"><div class="section-intro"><div><span class="eyebrow">CURRICULUM DIRECTION</span><h2>Learn the thinking.<br><em>Practise the craft.</em></h2></div><p>A proposed curriculum built around understanding what you create, rather than simply copying a finished answer.</p></div><div class="curriculum-grid">${academy.modules.map(([title,description])=>`<article><span class="curriculum-glyph" aria-hidden="true">✳</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></div></section><section class="section-shell section-space academy-readiness"><div><span class="eyebrow">IS THIS FOR YOU?</span><h2>Curiosity is<br><em>a good beginning.</em></h2></div><div><p>Tell us what you know, what you want to learn and what kind of projects interest you. Final entry requirements, equipment needs, instructor information and the programme schedule will be shared before enrolment opens.</p><p>Registering interest starts a conversation. It does not reserve a place or create a paid enrolment.</p>${briefButton('Talk to us about learning','academy')}</div></section><section class="faq section-shell section-space"><div><span class="eyebrow">ACADEMY QUESTIONS</span><h2>Before you <em>begin.</em></h2></div><div class="faq-list">${[['Is the programme open for payment?','No. This is interest registration only. Dates, fees and availability will be confirmed before applications or payments open.'],['Do I need previous coding experience?','Tell us your current experience when you register interest. Final prerequisites and equipment requirements will be confirmed with the programme information.'],['Will I receive an accredited qualification?','No academic accreditation or recognised qualification is advertised. Any attendance or completion documentation will be explained before enrolment.'],['Can younger learners enquire?','Younger learners and their guardians can ask about suitability. Any programme involving minors would need appropriate guardian involvement and safeguarding arrangements.']].map(([q,a])=>`<details><summary>${q}<span class="plus" aria-hidden="true"></span></summary><p>${a}</p></details>`).join('')}</div></section>`;
+  return programme?academyProgrammePage(p,{masthead,textLink}):academyPilotPage(p,{masthead,briefButton,textLink,cta});
 }
 
 function trustPage(p) {
@@ -146,8 +145,8 @@ add('about','Company & approach','About Shadowroot Security Technology, our purp
 add('work','Selected product work','Explore Shadowroot product interfaces: Virtual Ink, URUU OS, SiteGuard AI and Shadowroot OS.',p=>workShowcasePage(p)+cta(p));
 add('labs','Shadowroot Labs','Explore Virtual Ink, Uruu OS, Site Guard AI and Shadowroot OS, with clear development statuses.',p=>masthead(p,{eyebrow:'PRODUCTS + RESEARCH',title:'Beyond client work.<br><em>Building what comes next.</em>',description:'Product development and exploration, grounded in practical problems. See the direction, understand the current stage and start a conversation.',image:'controlled-intelligence.webp'})+labsSection(p)+`<section class="section-shell section-space labs-context"><h2>Ideas deserve<br><em>honest context.</em></h2><p>Every product direction has a different stage of development. We separate concept visuals, reported capabilities and confirmed availability, so you can understand what you are exploring.</p></section>`+cta(p));
 for(const product of products) add('labs/'+product.id,product.name+' — '+product.status,product.description,p=>productPage(product,p));
-add('academy','Shadowroot Academy','Practical technology learning: Digital Essentials, Web Builder Foundations and Automation & Responsible AI. Pilot courses in planning; register interest.',p=>academyPage(p));
-add('academy/programmes/secure-builder-foundations','Secure Builder Foundations','A proposed eight-week online programme in software development, responsible AI-assisted coding and security-first thinking.',p=>academyPage(p,true));
+add('academy','Shadowroot Academy','Explore ten proposed technology and business learning pathways for adults 18+. Hybrid learning in planning; register interest.',p=>academyPage(p));
+add('academy/programmes/secure-builder-foundations','Secure Builder Foundations','A proposed hybrid learning track for adults 18+: software development, responsible AI-assisted coding and security-aware practice.',p=>academyPage(p,true));
 add('trust','Trust & responsibility','Shadowroot principles for secure development, human oversight, confidentiality, ownership and quality.',trustPage);
 add('contact','Contact','Contact Shadowroot by WhatsApp or email, or prepare a useful project brief.',contactPage);
 add('start-a-project/ideas','Project starting points','Choose a project starting point, shape its scope ideas and prepare an editable Shadowroot enquiry.',p=>startingPointsPage(p));

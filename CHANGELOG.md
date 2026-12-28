@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.7.0 — Academy review build
+
+- Prepared ten course outlines for adult beginners and small-business teams, including seven proposed next-step tracks.
+- Aligned the catalogue, hybrid learning direction, programme page and interest-enquiry choices.
+- Kept ZMW 99/month as a starting offer with benefits and course inclusion explicitly unconfirmed.
+- Updated the designed draft prospectus and fillable interest form for review.
+
 ## 4.6.0 — 27 December 2026
 
 - Unified canonical origins and expanded social sharing metadata for every public page.

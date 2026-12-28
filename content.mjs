@@ -1,5 +1,6 @@
 // Source content stays separate from presentation. Only explicitly selected
 // public fields are emitted to the browser by scripts/build.mjs.
+import {academyCourses,academyPolicy,membershipFee} from './academy/catalogue.mjs';
 export const company = {
   name: 'Shadowroot Security Technology', location: 'Zambia',
   email: 'shadowrootsec@gmail.com', whatsapp: '260979501830', phone: '+260 979 501 830',
@@ -99,11 +100,11 @@ export const products = [
 ];
 
 export const academy = {
-  name:'Secure Builder Foundations',status:'Programme in planning',format:'Online',duration:'Proposed eight weeks',capacity:'Small pilot cohort',
-  description:'Practical software development, responsible AI-assisted coding and security-first thinking, brought together through a guided project.',
-  modules:[['Foundations that matter','Understand the web, development tools, project structure and the habits that make code easier to work with.'],['Build something useful','Explore full-stack development through a practical TaskHub project, with clear requirements and useful feedback.'],['Use AI with judgement','Practise AI-assisted coding while checking output, understanding changes and keeping decisions accountable.'],['Think beyond the demo','Explore security fundamentals, testing, documentation, deployment and a considered handover.']],
-  availability:'Register interest. Dates, fee basis, prerequisites and instructor details will be confirmed before applications or payment open.',
-  source:'Owner-supplied programme direction; schedule and fees unconfirmed',
+  name:'Shadowroot Academy',status:'Hybrid learning in planning',format:academyPolicy.delivery,duration:'Programme timelines to be confirmed',capacity:'To be confirmed',
+  description:'Practical digital and technology learning for adults 18+, including beginners and small-business teams, connected to useful projects.',
+  modules:academyCourses.map(course=>[course.name,course.outcome]),
+  availability:`Register interest. Starting membership offer: ZMW ${membershipFee}/month; benefits, course inclusion, dates and instructors remain to be confirmed.`,
+  source:'Owner-confirmed adult audience and hybrid direction; additional course outlines prepared for review',
 };
 
 export const engagements = ['Kiss Condoms','Evaregi Buildings','Prosperity Agencies'];

@@ -18,6 +18,12 @@ import {matchesResource,recommendPathway} from './academy/learning.mjs';
     });
     link.addEventListener('click',()=>{const target=document.querySelector(link.getAttribute('href'));target?.focus({preventScroll:true});});
   }
+  const courseTools=document.querySelector('[data-course-tools]');
+  if(courseTools){
+    const select=courseTools.querySelector('[data-course-filter]'),outlines=[...document.querySelectorAll('[data-course-topic]')],count=document.querySelector('[data-course-count]');
+    courseTools.hidden=false;
+    select.addEventListener('change',()=>{let visible=0;for(const course of outlines){course.hidden=select.value!=='all'&&course.dataset.courseTopic!==select.value;if(!course.hidden)visible++;}count.textContent=`${visible} proposed course outlines · ${select.selectedOptions[0].textContent}`;});
+  }
   const tools=document.querySelector('[data-resource-tools]');
   if(!tools)return;
   const search=tools.querySelector('[data-resource-search]'),buttons=[...tools.querySelectorAll('[data-resource-filter]')],cards=[...document.querySelectorAll('[data-resource-topic]')];

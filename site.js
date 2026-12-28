@@ -1,3 +1,4 @@
+import {academyInterestLines} from './academy/interest.mjs';
 import {contactPreferenceError,enquiryMessage,enquiryBrief,enquiryHandoff,submissionLabels} from './enquiry/brief.mjs';
 (() => {
   'use strict';
@@ -24,7 +25,7 @@ import {contactPreferenceError,enquiryMessage,enquiryBrief,enquiryHandoff,submis
   let relatedServices=[],activeStarter=null,pendingStarter=null,starterSnapshot=null,attachedEstimate=null,budgetBeforeEstimate='',estimateBudget='';
   const starterMap=new Map(JSON.parse($('#starter-data').textContent).map(starter=>[starter.id,starter]));
   const selectedServiceIds=value=>Array.isArray(value)?[...new Set(value.filter(id=>serviceMap.has(id)&&id!=='academy'))].slice(0,3):[];
-  const academyContext=d=>{const option=form.elements.academyCourse.selectedOptions[0];return d.service==='academy'&&option?.dataset.courseName?[`Academy programme: ${option.dataset.courseName}`,`Membership starting price / month: ZMW ${option.dataset.courseFee} per learner; dates and enrolment terms pending`]:[];};
+  const academyContext=d=>{const option=form.elements.academyCourse.selectedOptions[0];return d.service==='academy'?academyInterestLines({name:option?.dataset.courseName,stage:option?.dataset.courseStage,monthlyFee:form.querySelector('[data-academy-choice]').dataset.membershipFee}):[];};
   const serviceContext=d=>[...academyContext(d),...(activeStarter?[`Starting point: ${activeStarter.title}`]:[]),`Service: ${labelForService(d.service)}`,...(relatedServices.length?[`Related services: ${relatedServices.map(labelForService).join('; ')}`]:[]),...(attachedEstimate?['','Attached planning estimate:',attachedEstimate.summary,...(d.objective!==attachedEstimate.requirements?['Estimate business goal: '+attachedEstimate.requirements]:[])]:[])];
   const genericError='Unable to submit right now. Please try again shortly.';
   let availability='checking',checkingAvailability=null;

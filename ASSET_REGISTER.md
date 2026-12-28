@@ -61,3 +61,10 @@ Version 4.1 adds three original vector illustrations: `studio-build-system.svg`,
 # 4.4 interface captures
 
 Four WebP captures are used for the product showcase: `work-virtual-ink.webp`, `work-virtual-ink-studio.webp`, `work-siteguard.webp` and `work-shadowroot-os.webp`. Each is 1600 × 1000 pixels and below 200 KB; combined source size is below 400 KB. They come from the owner's current local interfaces, with sample content and development labels. Shadowroot OS uses an isolated synthetic workspace; SiteGuard's scanner is not run. Virtual Ink's studio image shows the flat layout view. These are interface previews, not evidence of production acceptance or delivered client results. URUU OS uses a typographic composition until an approved current interface capture is available. See `docs/SHOWCASE-4.4.md` for source and verification boundaries.
+
+# Academy review documents — 4.7
+
+- Updated `assets/shadowroot-academy-prospectus.pdf`: four-page review draft covering adult/hybrid direction, entry pathways, proposed courses and terms to confirm.
+- Updated `assets/shadowroot-academy-interest-form.pdf`: two-page editable form with nine logical fields and eleven programme-choice values (help choosing plus ten outlines).
+- Uses the official supplied wordmark and embedded Ubuntu typography, with a typographic layout replacing the earlier illustrative classroom photograph. Font licence files remain in assets.
+- All pages were rendered and reviewed. A synthetic saved/reopened proof checked the field tree, widget values and appearances. Proof files and renders remain outside deployment.

@@ -4,6 +4,11 @@ import {matchesResource,recommendPathway,learningGoals} from '../academy/learnin
 import {academyPilot,academyResources,pathwayServices,academyPilotPage} from '../scripts/academy-pilot.mjs';
 import {services} from '../content.mjs';
 import catalogue from '../commercial/catalogue.json' with {type:'json'};
+import {academyCourses,plannedCourses,academyPolicy} from '../academy/catalogue.mjs';
+import {academyInterestLines} from '../academy/interest.mjs';
+import {renderDiscovery} from '../scripts/enquiry.mjs';
+import {academyProgrammePage} from '../scripts/academy-page.mjs';
+import {skillTree} from '../scripts/experience.mjs';
 
 test('Learning suggestions stay within the planned pathways and real service catalogue',()=>{
   for(const goal of learningGoals){const result=recommendPathway(goal.id);assert(academyPilot.some(course=>course.id===result.course));assert(result.reason);}
@@ -12,6 +17,27 @@ test('Learning suggestions stay within the planned pathways and real service cat
   assert.deepEqual(new Set(Object.values(pathwayServices).flat()),new Set(services.map(service=>service.id)));
   const membership=catalogue.packages.find(item=>item.id==='academy-membership');
   for(const course of academyPilot)assert.equal(course.fee*100,membership.minMinor);
+});
+
+test('Ten proposed course outlines retain explicit preparation, practice and known service links',()=>{
+ assert.equal(academyCourses.length,10);assert.equal(plannedCourses.length,7);assert.equal(new Set(academyCourses.map(course=>course.id)).size,10);
+ assert.match(academyPolicy.audience,/18\+/);assert.match(academyPolicy.delivery,/Hybrid/);assert.match(academyPolicy.offer,/still being defined/);
+ for(const course of academyCourses){assert.equal(course.modules.length,4);assert(course.project&&course.preparation&&course.equipment);for(const id of course.services)assert(services.some(service=>service.id===id));if(course.stage==='planned')assert.equal(course.fee,undefined,'A draft course must not invent a tuition price');}
+});
+
+test('Programme choices and enquiry context include future outlines without promising enrolment or monthly inclusion',()=>{
+ const p={link:path=>'/'+path+'/',asset:name=>'/assets/'+name};const html=renderDiscovery(p);
+ for(const course of academyCourses){assert(html.includes('value="'+course.id+'"'));const lines=academyInterestLines({name:course.name,stage:course.stage,monthlyFee:99}).join('\n');assert(lines.includes(course.name));assert(lines.includes('course inclusion are still being defined'));assert(lines.includes('interest registration only'));assert(!lines.includes('undefined'));if(course.stage==='planned')assert(lines.includes('Proposed future course outline'));}
+ assert.deepEqual(academyInterestLines({}),[]);assert(!html.includes('data-course-fee='),'Programme options must not present the monthly offer as individual tuition');
+});
+
+test('The existing specialist programme uses the shared hybrid course outline',()=>{
+ const p={link:path=>'/'+path+'/',asset:name=>'/assets/'+name};const course=academyCourses.find(item=>item.id==='secure-builder-foundations');
+ const html=academyProgrammePage(p,{masthead:()=>'',textLink:()=>''});assert(html.includes('Hybrid online and in-person'));assert(html.includes(course.project));for(const[title]of course.modules)assert(html.includes(title));assert(html.includes('data-academy-course="secure-builder-foundations"'));
+});
+
+test('The retained specialist learning view stays scoped to its four modules as the catalogue grows',()=>{
+ const html=skillTree();assert.equal((html.match(/class="skill-module"/g)||[]).length,4);assert(html.includes('TaskHub'));assert(!html.includes('undefined'));
 });
 
 test('Resource search combines all query words and the selected topic without interpreting markup',()=>{

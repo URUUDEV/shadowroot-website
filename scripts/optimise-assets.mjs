@@ -4,6 +4,7 @@ import {build,transform} from 'esbuild';
 
 const styles=['styles.css','enhancements.css','experience.css','compact.css','reactbits.css','decisions.css','starters.css','identity.css','cinematic.css','atmosphere.css','backgrounds.css','journey.css','open-space.css','refined-interface.css','pill-nav.css','artwork.css','quote-experience.css','enquiry-experience.css','showcase-services.css'];
 styles.push('academy-experience.css');
+styles.push('academy-catalogue.css');
 styles.push('launch-polish.css');
 const scripts=['site.js','experience.js','compact.js','reactbits.js','decisions.js','cinematic.js','journey.js'];
 const banner='/* Shadowroot Security Technology. Includes React Bits adaptations, copyright 2026 David Haz; MIT + Commons Clause licence: assets/react-bits-license.txt. Font licences retained in assets/. */\n';
