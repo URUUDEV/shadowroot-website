@@ -9,6 +9,33 @@ import {academyInterestLines} from '../academy/interest.mjs';
 import {renderDiscovery} from '../scripts/enquiry.mjs';
 import {academyProgrammePage} from '../scripts/academy-page.mjs';
 import {skillTree} from '../scripts/experience.mjs';
+import {rootTeaching} from '../academy/teaching.mjs';
+
+test('ROOT retains the Academy teaching cycle and six fictional introductory missions',()=>{
+ assert.deepEqual(rootTeaching.steps.map(step=>step.letter),['R','O','O','T']);
+ assert.deepEqual(rootTeaching.steps.map(step=>step.name),['Recognize','Observe','Operate','Test & Transfer']);
+ assert.deepEqual(rootTeaching.missions.map(mission=>mission.id),['recognize','observe','operate','secure','test','transfer']);
+ assert(rootTeaching.missions[2].description.includes('HTML'));
+ assert(rootTeaching.missions[4].description.includes('working storage'));
+ assert(rootTeaching.missions[5].description.includes('fictional book-lending'));
+});
+
+test('Every practice outline links to one shared ROOT section without adding enrolment or grading',()=>{
+ const p={link:path=>'/'+path+'/',asset:name=>'/assets/'+name};
+ const helpers={masthead:()=>'',briefButton:()=>'',textLink:()=>'',cta:()=>''};
+ const overview=academyPilotPage(p,helpers),programme=academyProgrammePage(p,helpers);
+ for(const[html,count]of [[overview,10],[programme,1]]){
+  assert.equal((html.match(/id="academy-root-method"/g)||[]).length,1);
+  assert.equal((html.match(/class="course-root-link"/g)||[]).length,count);
+  assert.equal((html.match(/class="root-teaching-letter"/g)||[]).length,4);
+  assert.equal((html.match(/<h4>/g)||[]).length,6);
+  assert(html.includes('record progress or award a grade'));
+  assert(!html.includes('Applications open'));
+  assert(!html.includes('31 Dec'));
+  assert(!html.includes('Free cohort seats'));
+ }
+ assert(overview.includes('DRAFT PDF / 5 PAGES'));
+});
 
 test('Learning suggestions stay within the planned pathways and real service catalogue',()=>{
   for(const goal of learningGoals){const result=recommendPathway(goal.id);assert(academyPilot.some(course=>course.id===result.course));assert(result.reason);}

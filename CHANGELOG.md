@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.7.1 — ROOT teaching review
+
+- Added the Academy's original Recognize, Observe, Operate, Test & Transfer method to both Academy pages and all ten practice outlines.
+- Included the six introductory TaskHub missions as an expandable worked example.
+- Expanded the draft prospectus to five pages, retaining the current adult/hybrid planning and fee boundaries.
+
 ## 4.7.0 — Academy review build
 
 - Prepared ten course outlines for adult beginners and small-business teams, including seven proposed next-step tracks.

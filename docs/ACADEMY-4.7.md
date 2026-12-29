@@ -12,9 +12,11 @@ All ten choices are available in interest enquiries. The shared message names th
 
 ## Experience and documents
 
+Update 4.7.1 adds the original ROOT teaching method and six introductory missions from the owner's Academy source. See ACADEMY-ROOT.md for the pinned source and adaptation boundary. The prospectus now has five pages; the interest form is unchanged.
+
 The main page keeps three entry cards and the existing goal finder. Additional courses use native expandable outlines with a progressively enhanced direction filter. The existing specialist page reads the same catalogue. Without scripts, all outlines and public contact links remain readable.
 
-The prospectus is four pages and uses typographic layouts and the official wordmark instead of generated classroom photography. The two-page interest form has nine interactive fields, including an adult self-declaration; it does not request a date of birth or identity number. Saving the PDF does not send it. Its choice list contains the ten draft directions plus help choosing. The website still accepts no file uploads.
+The prospectus is five pages and uses typographic layouts and the official wordmark instead of generated classroom photography. The two-page interest form has nine interactive fields, including an adult self-declaration; it does not request a date of birth or identity number. Saving the PDF does not send it. Its choice list contains the ten draft directions plus help choosing. The website still accepts no file uploads.
 
 ## Review and release boundary
 

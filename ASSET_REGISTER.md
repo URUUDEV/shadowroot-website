@@ -68,3 +68,7 @@ Four WebP captures are used for the product showcase: `work-virtual-ink.webp`, `
 - Updated `assets/shadowroot-academy-interest-form.pdf`: two-page editable form with nine logical fields and eleven programme-choice values (help choosing plus ten outlines).
 - Uses the official supplied wordmark and embedded Ubuntu typography, with a typographic layout replacing the earlier illustrative classroom photograph. Font licence files remain in assets.
 - All pages were rendered and reviewed. A synthetic saved/reopened proof checked the field tree, widget values and appearances. Proof files and renders remain outside deployment.
+
+# ROOT teaching prospectus - 4.7.1
+
+The five-page Academy prospectus adds the original ROOT stages and six fictional TaskHub missions from the owner's Academy repository, pinned in docs/ACADEMY-ROOT.md. It retains the supplied wordmark, embedded Ubuntu font, adult/hybrid planning terms and starting monthly offer. No new photography, account functionality or personal information is added. All five pages are rendered and reviewed; the fillable interest form is unchanged.
