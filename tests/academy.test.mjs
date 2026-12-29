@@ -10,6 +10,8 @@ import {renderDiscovery} from '../scripts/enquiry.mjs';
 import {academyProgrammePage} from '../scripts/academy-page.mjs';
 import {skillTree} from '../scripts/experience.mjs';
 import {rootTeaching} from '../academy/teaching.mjs';
+import {rootPractice,rootPracticeFeedback} from '../academy/root-practice.mjs';
+import {rootMissionPreview} from '../scripts/root-preview.mjs';
 
 test('ROOT retains the Academy teaching cycle and six fictional introductory missions',()=>{
  assert.deepEqual(rootTeaching.steps.map(step=>step.letter),['R','O','O','T']);
@@ -28,13 +30,36 @@ test('Every practice outline links to one shared ROOT section without adding enr
   assert.equal((html.match(/id="academy-root-method"/g)||[]).length,1);
   assert.equal((html.match(/class="course-root-link"/g)||[]).length,count);
   assert.equal((html.match(/class="root-teaching-letter"/g)||[]).length,4);
-  assert.equal((html.match(/<h4>/g)||[]).length,6);
-  assert(html.includes('record progress or award a grade'));
+  assert.equal((html.match(/<h4\b/g)||[]).length,6);
+  assert(html.includes('not an official assessment, grade or learning record'));
   assert(!html.includes('Applications open'));
   assert(!html.includes('31 Dec'));
   assert(!html.includes('Free cohort seats'));
  }
  assert(overview.includes('DRAFT PDF / 5 PAGES'));
+});
+
+test('All six preview exercises have explanations and unknown choices yield no feedback',()=>{
+ assert.deepEqual(Object.keys(rootPractice),rootTeaching.missions.map(mission=>mission.id));
+ for(const mission of rootTeaching.missions){
+  const practice=rootPractice[mission.id];assert(practice.example&&practice.question&&practice.notePrompt);
+  assert.equal(practice.options.length,3);assert.equal(new Set(practice.options.map(option=>option.id)).size,3);
+  for(const option of practice.options){assert(option.label);assert.equal(rootPracticeFeedback(mission.id,option.id),option.feedback);assert(option.feedback.length>40);}
+  assert.equal(rootPracticeFeedback(mission.id,'<script>'),null);
+ }
+ for(const id of ['unknown','__proto__','constructor'])assert.equal(rootPracticeFeedback(id,'need'),null);
+});
+
+test('The preview renders a readable guide, bounded optional notes and escaped inert code',()=>{
+ const html=rootMissionPreview();
+ assert.equal((html.match(/data-root-mission=/g)||[]).length,6);
+ assert.equal((html.match(/data-root-choice/g)||[]).length,18);
+ assert.equal((html.match(/maxlength="600"/g)||[]).length,6);
+ assert(html.includes('data-root-controls hidden'));
+ assert.equal((html.match(/data-root-interaction hidden/g)||[]).length,6);
+ assert(html.includes('&lt;h1&gt;Club tasks&lt;/h1&gt;'));
+ assert(!/<(?:script|iframe|form|h1)\b/.test(html));
+ assert(html.includes('clear when you reload'));assert(html.includes('not an official assessment'));
 });
 
 test('Learning suggestions stay within the planned pathways and real service catalogue',()=>{

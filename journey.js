@@ -1,7 +1,9 @@
 import {matchesResource,recommendPathway} from './academy/learning.mjs';
+import {initRootPreview} from './academy/root-preview-client.mjs';
 
 // Page-local presentation only; no contact data, storage, or network requests.
 (() => {
+  initRootPreview(document);
   const finder=document.querySelector('[data-learning-finder]');
   if(finder){
     const goal=finder.querySelector('[data-learning-goal]'),result=finder.querySelector('[data-learning-result]'),link=finder.querySelector('[data-learning-link]');

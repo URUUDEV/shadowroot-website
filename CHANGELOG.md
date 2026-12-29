@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.8.0 — Guided ROOT learning preview
+
+- Added six freely selectable practice missions with examples, concept questions and explanatory feedback.
+- Added optional page-only notes, previous/next navigation and a clear action without creating learner records.
+- Kept all mission examples readable without scripts and rendered the HTML sample as inert text.
+
 ## 4.7.1 — ROOT teaching review
 
 - Added the Academy's original Recognize, Observe, Operate, Test & Transfer method to both Academy pages and all ten practice outlines.
